@@ -1,43 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/report/report.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/ressources/liens.html</loc>
+    <lastmod>2026-11-30T15:13:32.529Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/course/session4.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour5/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.529Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/course/installation.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour4/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.528Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/index.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour3/tp/tp3.html</loc>
+    <lastmod>2026-11-30T15:13:32.520Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour3/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.503Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/tp/tp2.html</loc>
+    <lastmod>2026-11-30T15:13:32.486Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/tp/tp2-complement-theorie.html</loc>
+    <lastmod>2026-11-30T15:13:32.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.463Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/cours/01-rehaussements.html</loc>
+    <lastmod>2026-11-30T15:13:32.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour1/tp/intro-tp1.html</loc>
+    <lastmod>2026-11-30T15:13:32.444Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour1/cours/02-images-satellites.html</loc>
+    <lastmod>2026-11-30T15:13:32.371Z</lastmod>
   </url>
   <url>
     <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/info/use_of_AI_declaration.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <lastmod>2026-11-30T15:13:32.371Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.370Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/donnees/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.368Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/examen/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.368Z</lastmod>
   </url>
   <url>
     <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/info/license.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <lastmod>2026-11-30T15:13:32.370Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/resources/links.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour1/cours/01-introduction-generale.html</loc>
+    <lastmod>2026-11-30T15:13:32.371Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/course/session1.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour1/index.html</loc>
+    <lastmod>2026-11-30T15:13:32.430Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/course/session2.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour1/tp/tp1.html</loc>
+    <lastmod>2026-11-30T15:13:32.445Z</lastmod>
   </url>
   <url>
-    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/course/session3.html</loc>
-    <lastmod>2026-11-18T09:50:50.543Z</lastmod>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/cours/02-signatures-transformations.html</loc>
+    <lastmod>2026-11-30T15:13:32.446Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/tp/intro-tp2.html</loc>
+    <lastmod>2026-11-30T15:13:32.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour2/tp/tp2-mise-en-page.html</loc>
+    <lastmod>2026-11-30T15:13:32.485Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour3/cours/01-classification.html</loc>
+    <lastmod>2026-11-30T15:13:32.487Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour3/tp/intro-tp3.html</loc>
+    <lastmod>2026-11-30T15:13:32.520Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour4/cours/01-datacubes-gee.html</loc>
+    <lastmod>2026-11-30T15:13:32.521Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/jour4/tp/tp4.html</loc>
+    <lastmod>2026-11-30T15:13:32.529Z</lastmod>
+  </url>
+  <url>
+    <loc>https://unige-cgeom.github.io/GEOTOOLS-RS1/ressources/contribuer.html</loc>
+    <lastmod>2026-11-30T15:13:32.529Z</lastmod>
   </url>
 </urlset>

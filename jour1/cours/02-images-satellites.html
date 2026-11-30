@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<link href="../../assets/unige-logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Grégory Giuliani">
+  <title>GEOTOOLS-RS – Principes physiques et images</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-47754013edda2cd24768e47643d04a6d.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section data-background-image="images/02-images-satellites/s001-1.jpg" data-background-opacity="0.35" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Principes physiques et images</h1>
+  <p class="subtitle">Satellites et capteurs</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Grégory Giuliani
+</div>
+</div>
+</div>
+
+</section>
+<section class="slide level2">
+
+<!-- Converti automatiquement depuis : 2.GEOTOOLS-RS Image&Satellites_2026.pdf -->
+</section>
+<section class="slide level2">
+<h2>The Big Challenge…</h2>
+
+<img data-src="images/02-images-satellites/s002-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Actionable Insights based on evidence</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s003-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p><strong>Each step up</strong> the pyramid answers questions about and <strong>adds value</strong> to the initial data.</p>
+</section>
+<section class="slide level2">
+<h2>To better understand these</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>changes…</p>
+<p>Our planet is under continuous observation from satellites</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s004-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Landsat acquisitions since 1972</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><a href="https://www.usgs.gov/landsat-missions/landsat-project-statistics" class="uri">https://www.usgs.gov/landsat-missions/landsat-project-statistics</a> <a href="https://landsat.usgs.gov/landsat-archive-dashboard" class="uri">https://landsat.usgs.gov/landsat-archive-dashboard</a></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s005-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Global Volumes of EO data</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Landsat:</strong> 600 images/day | 10+ million images | 4+ PB <strong>Sentinels:</strong> 30’000 images/day | 54+ million of images | 320 PB … and many other satellites (~70) are continuously observing the Earth</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s006-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>5 V’s of Big Data</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Diversity of Data types &amp; sources</p>
+<p>Extracting meaningful information Speed of Data Generation</p>
+<p>Accuracy of Data Amount of Data</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s007-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<p><img data-src="images/02-images-satellites/s008-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:40vh"> <img data-src="images/02-images-satellites/s008-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:40vh"></p>
+</section>
+<section class="slide level2">
+<h2>Increasing demand for free &amp; open satellite data</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s009-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p>Data delivered to 186 countries;</p>
+<p>Download: 53 images/day (2001) - 220’000 images/day (2017)</p>
+<p>User shift to multi-year scenes at same location</p>
+</section>
+<section class="slide level2">
+<h2>Primary usage of Landsat Data</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s010-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p>As of August 2022 <a href="https://www.usgs.gov/landsat-missions/landsat-project-statistics" class="uri">https://www.usgs.gov/landsat-missions/landsat-project-statistics</a></p>
+</section>
+<section class="slide level2">
+<h2>Monitoring the Earth in (near) real-time is now a reality!</h2>
+
+<img data-src="images/02-images-satellites/s011-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>How to transform this large amount</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>of data in useful</strong> <strong>information and</strong> <strong>support evidence-</strong> <strong>based decisions?</strong></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s012-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s013-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s014-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s015-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Rising waters in Lake Baringo (Kenya)</h2>
+<p><strong>Google Earth Engine – Sentinel-1 [August 2016 vs.&nbsp;September 2020]</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s016-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Rising waters in Lake Baringo (Kenya)</h2>
+<p><strong>Google Earth Engine – Landsat time-series [1984-2020]</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s017-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Rising waters in Lake Baringo (Kenya)</h2>
+<p><strong>Data Cube on Demand – Landsat &amp; Sentinel-2 [change in water surface]</strong></p>
+<p><img data-src="images/02-images-satellites/s018-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s018-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s019-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p>Un satellite artificiel est un objet fabriqué par l’homme, envoyé dans l’espace à l’aide d’un lanceur et gravitant autour d’une planète. [Wikipédia]</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s020-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s021-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s022-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>Satellites scientifiques Etude de la Terre et de l’espace proche Recherche en Physique fondamentale Satellites astronomiques</li>
+<li>Satellites de télécommunications</li>
+<li>Satellites d’observations</li>
+<li>Satellites de localisation et navigation</li>
+<li>Satellites militaires</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s023-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>‣1er satellite militaire: Corona (1959, USA)</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>1er satellite météo: TIROS-1 (1960, USA)</li>
+<li>1er satellite d’obs. de la Terre: Landsat-1 (1972, USA)</li>
+<li>1er satellite radar: GEOS-3 (1975, USA)</li>
+<li>1er satellite interplanétaire: Mariner 9 (1971, USA)</li>
+<li>1er télescope spatial: Hubble (1990, USA &amp; Europe)</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s024-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 smaller">
+<h2>Quelques dates clés</h2>
+<ul>
+<li><em>1827 :</em> première photographie par Niepce</li>
+<li><em>1858 :</em> première photo aérienne depuis un ballon par Nadar</li>
+<li><em>vers 1870 :</em> premières images haute altitude (10’000m) depuis ballons</li>
+<li><em>1906 :</em> première photo depuis une fusée (800m d’altitude)</li>
+<li><em>1914-18 :</em> développement de la photographie aérienne</li>
+<li><em>1936 :</em> première photo de la courbure terrestre (22’000m, ballon)</li>
+<li><em>1946 :</em> premières photo. de l’espace par des fusées V-2</li>
+<li><em>1960 :</em> lancement de TIROS 1 première image satellitaire</li>
+<li><em>années 1960 :</em> photo. satellites d’espionnage (Corona, KH)</li>
+<li><em>fin années 1960 :</em> photos depuis Apollo et Gemini</li>
+<li><em>1972</em> <em>:</em> lancement du Earth Resources Technology Satellite (ERTS), rebaptisé plus tard Landsat 1 ; photos de Skylab</li>
+<li><em>2014 :</em> WorldView 3 (30cm de résolution)</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Première image prise de l’espace</h2>
+
+<img data-src="images/02-images-satellites/s026-1.png" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Première image Landsat (1972)</h2>
+
+<img data-src="images/02-images-satellites/s027-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>WorldView 3</h2>
+
+<img data-src="images/02-images-satellites/s028-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s029-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s030-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Temporal resolution</h2>
+
+<img data-src="images/02-images-satellites/s031-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Temporal resolution…</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>…A game changer</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s032-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Temporal resolution…</h2>
+<p>…A game changer</p>
+<p><strong>Landsat 8</strong> <strong>Landsat 8 + Sentinel-2A&amp;B</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s033-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Avantages</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<ul>
+<li>synoptique : acquisition d’informations simultanées,</li>
+<li>répétitive : passage plus ou moins fréquent sur une même zone d’étude,</li>
+<li>multispectrale : capteurs vont du bleu à l’infrarouge thermique,</li>
+<li>numérique : donc relativement facile à traiter,</li>
+<li>transnationale : elle ne connaît pas les frontières.</li>
+</ul>
+</div><div class="column" style="width:35%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s034-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s035-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>\1. Energy Source or Illumination</h2>
+<p><img data-src="images/02-images-satellites/s036-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s036-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s036-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Earth Radiation Components</strong></p>
+<p>Incident energy from the sun is: Reflected (Solar Reflected Energy) Transmitted Absorbed</p>
+</section>
+<section class="slide level2">
+<h2>\2. Radiation and the Atmosphere</h2>
+<p><img data-src="images/02-images-satellites/s037-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s037-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s037-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Atmosphere</strong></p>
+<p>Clouds reflect visible solar radiation and emit infrared radiation into space and provide an indirect measure of precipitation Microwave frequencies are used to observe precipitation</p>
+</section>
+<section class="slide level2">
+<h2>\3. Interaction with the Target</h2>
+<p><img data-src="images/02-images-satellites/s038-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s038-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s038-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Electromagnetic Spectrum</strong></p>
+<p>Orbiting satellites carry sensors or instruments Sensors are calibrated to detect various wavelengths along the electromagnetic spectrum, often including visible light</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>In RS, we work on:</p>
+<ul>
+<li>Visible</li>
+<li>NIR (0.7-1.5 m)</li>
+<li>Medium IR(1.5-3.0 m)</li>
+<li>Thermal IR(3.0-15.0 m)</li>
+<li>Hyperfrequency (1mm-1m)</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s039-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s040-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s041-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s042-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Spectral resolution</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s043-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:30%;">
+<ul>
+<li>Vesuve ITA
+<ul>
+<li>Sentinel-2</li>
+</ul></li>
+<li>12-July-2017</li>
+<li>Red, green, blue</li>
+</ul>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Spectral resolution</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s044-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:30%;">
+<ul>
+<li>Vesuve ITA
+<ul>
+<li>Sentinel-2</li>
+</ul></li>
+<li>12-July-2017</li>
+<li>SWIR2, SWIR1, NIR</li>
+</ul>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s045-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s046-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p><a href="http://landsat.gsfc.nasa.gov/education/compositor/" class="uri">http://landsat.gsfc.nasa.gov/education/compositor/</a></p>
+</section>
+<section class="slide level2">
+<h2>\3. Interaction with the Target</h2>
+<p><img data-src="images/02-images-satellites/s047-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s047-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s047-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s047-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Vegetation</strong></p>
+<p>Healthy vegetation absorbs blue and red wavelengths but reflects green and infrared Since we can’t see infrared radiation, we see healthy vegetation as green</p>
+</section>
+<section class="slide level2">
+<h2>\3. Interaction with the Target</h2>
+<p><img data-src="images/02-images-satellites/s048-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s048-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s048-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s048-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Water</strong></p>
+<p>Longer visible wavelengths (green and red) and near-IR radiation are absorbed more by water than shorter visible wavelengths (blue) Water usually looks blue or blue-green Sediment in the upper layers of water will cause more reflectance and the water will appear brighter</p>
+</section>
+<section class="slide level2">
+<h2>\3. Interaction with the Target</h2>
+<p><img data-src="images/02-images-satellites/s049-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s049-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s049-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s049-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Soil</strong></p>
+<p>The spectral signature of soil is fairly constant over the range of wavelengths Reflectance is affected by moisture, texture, and mineral content</p>
+</section>
+<section class="slide level2">
+<h2>\3. Interaction with the Target</h2>
+<p><img data-src="images/02-images-satellites/s050-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s050-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s050-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Spectral Signatures</strong>Power of reflection (reflectance) or emission (emissivity) of objects</p>
+<p>as a function of wavelength</p>
+</section>
+<section class="slide level2">
+<h2>The reflectance curves depend on:</h2>
+<ul>
+<li>spectral resolution:
+<ul>
+<li>high spectral resolution sensor &gt; continuous signature,</li>
+<li>sensor with low spectral resolution &gt; discrete signature (this is the case for most sensors on board satellites, which record information in a limited number of channels).</li>
+</ul></li>
+<li>spatial resolution (for example, the reflectance of a forest varies depending on whether we consider a leaf, a tree, a patch of forest, a landscape, etc.)</li>
+</ul>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s052-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s053-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s054-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>\4. Energy Recording by Sensor</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li></li>
+<li></li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s055-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>\4. Energy Recording by Sensor</h2>
+
+<img data-src="images/02-images-satellites/s056-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>\4. Energy Recording by Sensor</h2>
+
+<img data-src="images/02-images-satellites/s057-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>\4. Energy Recording by Sensor</h2>
+
+<img data-src="images/02-images-satellites/s058-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>\4. Energy Recording by Sensor</h2>
+
+<img data-src="images/02-images-satellites/s059-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s060-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Types of Resolution</h2>
+<p><img data-src="images/02-images-satellites/s061-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s061-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s061-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s061-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s061-5.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s061-6.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Spatial Resolution</strong></p>
+<p>Spatial resolution refers to the size of the pixels that make up the remote sensing image Images with smaller pixels are said to have a higher spatial resolution, leading to clearer scenes, while images with smaller pixels have a lower spatial resolution</p>
+<p>1 x 1 m 4 x 4 m 20 x 20 m 30 x 30 m (SPOT) (Landsat TM)</p>
+</section>
+<section class="slide level2">
+<h2>Types of Resolution</h2>
+<p><img data-src="images/02-images-satellites/s062-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s062-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s062-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Temporal Resolution</strong></p>
+<p>Frequency at which images are recorded/ captured in a specific place on the Earth. The more frequently it is captured, the better or finer the temporal resolution is said to be. <strong>High temporal resolution</strong>: &lt; 24 hours - 3 days <strong>Medium temporal resolution</strong>: 4 - 16 days <strong>Low temporal resolution</strong>: &gt; 16 days</p>
+</section>
+<section class="slide level2">
+<h2>Resolution of Orbiting Satellites</h2>
+<p><img data-src="images/02-images-satellites/s063-1.png" class="quarto-figure quarto-figure-center" style="max-height:26vh"> <img data-src="images/02-images-satellites/s063-2.png" class="quarto-figure quarto-figure-center" style="max-height:26vh"> <img data-src="images/02-images-satellites/s063-3.png" class="quarto-figure quarto-figure-center" style="max-height:26vh"></p>
+</section>
+<section class="slide level2">
+<h2>Choosing Resolution</h2>
+<p><img data-src="images/02-images-satellites/s064-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s064-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s064-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Resolutions are the limiting factor in utilizing remote sensing data A high spatial resolution tends to be accompanied by a low temporal resolution and vice versa For example, Landsat 8 has a spatial resolution of 30 m and a temporal resolution of 16 days, while MODIS has a spatial resolution of 250 m to 1 km and a temporal resolution of 1 to 2 days Fortunately, with emerging technologies, trade-offs between the spatial and temporal resolutions are becoming less of an issue</p>
+</section>
+<section class="slide level2">
+<h2>Choosing Resolution</h2>
+<p><img data-src="images/02-images-satellites/s065-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s065-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s065-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s065-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>It is important to pick the most useful resolutions for your specific project High spatial resolutions are useful for small study areas or examining an area in fine detail High temporal resolutions are useful in dynamic, frequently changing environments and areas with high levels of cloud cover</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s066-1.png" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Resolution tradeoff</h2>
+<ul>
+<li>High spatial resolution is associated with low spectral resolution</li>
+<li>High spectral resolution is associated with low spatial resolution</li>
+<li>So…</li>
+<li>Emphasize most important resolution - directly related to the application - and accept other resolutions as given or;</li>
+<li>Don’t emphasize any particular resolution and accept medium, spectral, spatial, temporal resolution.</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Types of images</h2>
+<p>(with respect to spatial resolution)</p>
+<ul>
+<li>H resolution image:where pixels are smaller than the objects in the image</li>
+<li>L resolution image: where pixels are greater than the objects in the image</li>
+</ul>
+<p>Strahler, 1980</p>
+</section>
+<section class="slide level2">
+<h2>L image</h2>
+
+<img data-src="images/02-images-satellites/s069-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Dichotomy in Remote Sensing</h2>
+<p><img data-src="images/02-images-satellites/s070-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:47vh"> <img data-src="images/02-images-satellites/s070-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:47vh"></p>
+<p>physical landscape</p>
+<p>How to infer information about the landscape from a set of measurements that constitute an image?</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s071-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s072-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Remote Sensing Interpretation</h2>
+<p><img data-src="images/02-images-satellites/s073-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s073-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s073-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s073-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Remote sensing data comes in multiple images, each representing a different range, or band, of wavelengths The pixel values of the images represent the intensity of the energy from the source Multiple band images can be stacked and viewed at once The image on the left is a true color composite (colors on the image match real world colors and are the colors our eyes would see) and is created by stacking the red, green, and blue bands The image on the right is a false color composite (colors on the image do not match real world colors) and is created by stacking the near-infrared, red, and green bands</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s074-1.png" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Why digital image processing?</h2>
+<p>The use of computer algorithms to perform signal processing on digital images</p>
+<ul>
+<li>To extract information</li>
+<li>To evaluate a sensor</li>
+<li>To evaluate images statistically</li>
+<li>To assess/improve quality</li>
+<li>To make base data sets (e.g.&nbsp;for GIS)</li>
+<li>To make art <a href="http://www.remotesensingart.com" class="uri">http://www.remotesensingart.com</a></li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Digital image processing operations</h2>
+<ul>
+<li>Geometric transformation</li>
+<li>Color correction</li>
+<li>Image editing</li>
+<li>Image registration</li>
+<li>Image projection</li>
+<li>Compositing</li>
+<li>Image differencing</li>
+<li>Image segmentation</li>
+<li>Pattern recognition</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>What is an image? (What’s in an image?)</h2>
+<ul>
+<li>An image is a two-dimensional picture that has the</li>
+</ul>
+<p>same appearance to a subject (a person)</p>
+<ul>
+<li>A digital image is a discreet representation of an</li>
+</ul>
+<p>image using ones and zeros (binary) as used in computing</p>
+<ul>
+<li>A raster image is same as a digital image made up of</li>
+</ul>
+<p>a ﬁnite number of pixels</p>
+<ul>
+<li>A pixel is the smallest individual element in a digital</li>
+</ul>
+<p>image holding quantized values of brightness</p>
+<ul>
+<li>A pixel has both a position and a value consisting of</li>
+</ul>
+<p>a quantile (sample)</p>
+</section>
+<section class="slide level2">
+<h2>Remote Sensing raster (matrix) data format</h2>
+
+<img data-src="images/02-images-satellites/s078-1.png" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Les capteurs</h2>
+
+<img data-src="images/02-images-satellites/s079-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Les capteurs</h2>
+
+<img data-src="images/02-images-satellites/s080-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Les capteurs</h2>
+
+<img data-src="images/02-images-satellites/s081-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Les capteurs</h2>
+
+<img data-src="images/02-images-satellites/s082-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Classification</h2>
+<p><img data-src="images/02-images-satellites/s083-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s083-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s083-3.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Images can be classified into groups of similar pixel values These groups can represent certain land cover types or phenomena on the earth’s surface</p>
+<p>NASA Global Landcover Classification</p>
+</section>
+<section class="slide level2">
+<h2>Applications of Classification</h2>
+<p><img data-src="images/02-images-satellites/s084-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s084-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Classified images can be used to map landcover type Time-series of classified images can effectively highlight changes in the landscape, such as deforestation and land degradation</p>
+<p>MAAP GIF of deforestation classification in the cent ral Peruvian Amazon</p>
+</section>
+<section class="slide level2">
+<h2>Classification by indices</h2>
+<p>The indices (semi-empirical approach): with reference to the properties of the reflectance of plants, soils and water, look for a combination of bands that proves to be strongly correlated with the chosen indicator (e.g.&nbsp;biomass, phenology).</p>
+<p>NDVI = (NIR - red) / (NIR + Red)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s085-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:51vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Classification by indices</h2>
+<p>There are hundreds of indices available for vairous applications! <a href="https://github.com/awesome-spectral-indices/awesome-spectral-indices/blob/main/output/spectral-indices-table.csv">https://github.com/awesome-spectral-indices/awesome-spectral-</a> <a href="https://github.com/awesome-spectral-indices/awesome-spectral-indices/blob/main/output/spectral-indices-table.csv">indices/blob/main/output/spectral-indices-table.csv</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s086-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Classification: supervised vs unsupervised</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s087-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:59vh"></p>
+</figure>
+</div>
+<p>Supervised Unsupervised</p>
+</section>
+<section class="slide level2">
+<h2>Land Cover &amp; Land Use</h2>
+<ul>
+<li>Land cover indicates the visible surface of land (e.g.&nbsp;crops, grass, water, broad-leaved forest or built-up area).</li>
+<li>Land cover is commonly defined as the vegetation (natural or planted) or man-made constructions (buildings, etc.) which occur on the earth surface. Water, ice, bare rock, sand and similar surfaces also count as land cover.</li>
+<li>Land use indicates the socioeconomic purpose for which the land is used (e.g.&nbsp;agriculture, forestry, recreation or residential use).</li>
+<li>Land use is commonly defined as a series of operations on land, carried out by humans, with the intention to obtain products and/or benefits through using land resources.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s088-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:57vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2 smaller">
+<h2>Importance of Land Cover</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li><strong>Human activities have affected about 80% of the</strong> <strong>terrestrial land surface</strong>.</li>
+<li>Understanding of how people utilize the land for socio- economical activities (e.g., road infrastructure, agriculture) requires to <strong>precisely map the observed</strong> <strong>(bio)physical cover on the Earth’s surface</strong> (e.g., Land Cover).</li>
+<li>Land Cover (LC) can be considered as a <strong>major</strong> <strong>visible indicator of the human footprint</strong> and an essential component underpinning the development of any efficient and effective environmental and territorial policies.</li>
+<li>The importance of sustainable management of land resources is also recognized in regional and global policies such as the 2030 Agenda for Sustainable Development contains land-related targets and indicators under <strong>14 out of the 17 Sustainable</strong> <strong>Development Goals (SDGs)</strong>.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s089-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p><img data-src="images/02-images-satellites/s090-1.jpg" class="quarto-figure quarto-figure-center"> <img data-src="images/02-images-satellites/s090-2.png" class="quarto-figure quarto-figure-center"></p>
+</div><div class="column" style="width:30%;">
+<p>2018empty text</p>
+</div></div>
+<div class="source">
+<p>completeness of this information. Copyright, Swiss federal authorities. <a href="http://www.disclaimer.admin.ch/terms_and_conditions.html" class="uri">http://www.disclaimer.admin.ch/terms_and_conditions.html</a> Limitation of liability. Although every care has been taken by the Federal Authorities to ensure the accuracy of the information published, no warranty can be given in respect of the accuracy, reliability, up-to-dateness or www.geo.admin.ch is a portal provided by the Federal Authorities of the Swiss Confederation to gain insight on publicly accessible geographical information, data and services 0 <a href="https://s.geo.admin.ch/9c5630efcbPrinted" class="uri">https://s.geo.admin.ch/9c5630efcbPrinted</a> on 19.12.2022 15:42 MEZScale 1: 1’500’000 20 40 60km</p>
+</div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p><img data-src="images/02-images-satellites/s091-1.jpg" class="quarto-figure quarto-figure-center"> <img data-src="images/02-images-satellites/s091-2.png" class="quarto-figure quarto-figure-center"></p>
+</div><div class="column" style="width:30%;">
+<p>2018empty text</p>
+</div></div>
+<div class="source">
+<p>completeness of this information. Copyright, Swiss federal authorities. <a href="http://www.disclaimer.admin.ch/terms_and_conditions.html" class="uri">http://www.disclaimer.admin.ch/terms_and_conditions.html</a> Limitation of liability. Although every care has been taken by the Federal Authorities to ensure the accuracy of the information published, no warranty can be given in respect of the accuracy, reliability, up-to-dateness or www.geo.admin.ch is a portal provided by the Federal Authorities of the Swiss Confederation to gain insight on publicly accessible geographical information, data and services 0 <a href="https://s.geo.admin.ch/9c5630156dPrinted" class="uri">https://s.geo.admin.ch/9c5630156dPrinted</a> on 19.12.2022 15:41 MEZScale 1: 1’500’000 20 40 60km</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>What is classiﬁcation?</h2>
+<ul>
+<li>thematic information extraction</li>
+<li>pattern recognition</li>
+<li>grouping of like-value measurements (pixels)</li>
+<li>image categorization</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>What is classiﬁcation?</h2>
+<ul>
+<li>The intent of the classiﬁcation process is to categorize all</li>
+</ul>
+<p>pixels in a digital image into one of several land cover classes, or “themes”.</p>
+<ul>
+<li>In remote sensing, multispectral (or multi-anything) data</li>
+</ul>
+<p>are used to perform the classiﬁcation and it is this multi- variate pattern present within the data for each pixel is used as the numerical basis for categorization</p>
+<ul>
+<li>The objective of image classiﬁcation is to identify and</li>
+</ul>
+<p>portray, as a unique gray level (or color), the features occurring in an image in terms of the object or type of land cover these features actually represent on the ground.</p>
+</section>
+<section class="slide level2">
+<h2>What is classiﬁcation?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s094-1.png" class="quarto-figure quarto-figure-center" style="max-height:51vh"></p>
+</figure>
+</div>
+<p><a href="http://www.sc.chula.ac.th/courseware/2309507/Lecture/remote18.htm" class="uri">http://www.sc.chula.ac.th/courseware/2309507/Lecture/remote18.htm</a></p>
+</section>
+<section class="slide level2">
+<h2>Image classiﬁcation process</h2>
+<p>deﬁne the problem</p>
+<p>select class labels</p>
+<p>acquire data</p>
+<p>process data to extract thematic information</p>
+<p>perform accuracy assessment</p>
+<p>distribute results</p>
+</section>
+<section class="slide level2">
+<h2>deﬁning the problem</h2>
+<ul>
+<li>What is thematic information you wish to</li>
+</ul>
+<p>extract?</p>
+<ul>
+<li>What are the categories you need?</li>
+<li>What is the desired extent and temporal</li>
+</ul>
+<p>frequency?</p>
+<ul>
+<li>What is the desired accuracy?</li>
+<li>What are your resources?</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>selecting class labels</h2>
+<ul>
+<li>What are the categories you need?</li>
+<li>How detailed should they be?</li>
+<li>Do you have the information in satellite data to</li>
+</ul>
+<p>extract your desired labels?</p>
+<ul>
+<li>What scheme to use?</li>
+<li>What are your resources?</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>process data to extract thematic information</h2>
+<ul>
+<li>Which methods to use?</li>
+<li>How much do you know about your study site - a</li>
+</ul>
+<p>lot (supervised) - not so much (unsupervised - or exploratory analysis)</p>
+<ul>
+<li>If supervised, where does your training data come</li>
+</ul>
+<p>from? You generate it. You get it from somewhere.</p>
+<ul>
+<li>If unsupervised, how many spectral classes? How</li>
+</ul>
+<p>much variability in the landscape?</p>
+<ul>
+<li>Any ancillary information?</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>accuracy assessment</h2>
+<ul>
+<li>Which methods to use?</li>
+<li>Where will the “truth” data come from? From you</li>
+</ul>
+<p>on the ground, from an ancillary data, from other people, from another map?</p>
+<ul>
+<li>What is the expected accuracy?</li>
+<li>What is the desired accuracy?</li>
+<li>What are your resources?</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>distribute results</h2>
+<ul>
+<li>Map vs.&nbsp;area estimates? (are they the same?)</li>
+<li>Who is the audience? Technical person - include</li>
+</ul>
+<p>most information; End-user - provide the most important information</p>
+<ul>
+<li>What format (data type, data size?)</li>
+<li>Is the map registered to Earth coordinates to be</li>
+</ul>
+<p>used within a GIS?</p>
+<ul>
+<li>What is the accuracy of the map (or the product)</li>
+</ul>
+<p>you are delivering? If your audience don’t ask, you do!</p>
+</section>
+<section class="slide level2">
+<h2>DAVOS, Switzerland FAO LCCS Change (Woody Vegetation) 2003 – 2012</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s101-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:30%;">
+<p>Courtesy: R.Lucas</p>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>DAVOS, Switzerland Biomass Change (Woody Vegetation) 2003 – 2012</h2>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s102-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:30%;">
+<p>Courtesy: R.Lucas</p>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>EVIDENCE-BASED CHANGE DAVOS, Switzerland FAO LCCS</h2>
+<p><img data-src="images/02-images-satellites/s103-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s103-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Change Events</strong> <strong>(Woody Vegetation)</strong> <strong>2003 – 2012</strong></p>
+<p><strong><em>Deforestation</em></strong> Height change: Tall (trees) to short (shrubs, graminoids) or bare</p>
+<p>Change in Biomass: decrease between 2003-2012</p>
+<p><strong><em>Regrowth</em></strong> Height change: Short (shrubs and trees) to tall (trees)</p>
+<p>Change in Biomass: increase between 2003-2012</p>
+<p>Courtesy: R.Lucas</p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Current and Emerging Remote Sensing Technologies</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s104-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Landsat History</h2>
+<p><img data-src="images/02-images-satellites/s105-1.png" class="quarto-figure quarto-figure-center" style="max-height:26vh"> <img data-src="images/02-images-satellites/s105-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:26vh"> <img data-src="images/02-images-satellites/s105-3.png" class="quarto-figure quarto-figure-center" style="max-height:26vh"></p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s106-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s107-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Data Portals</h2>
+<p><img data-src="images/02-images-satellites/s108-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s108-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s108-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s108-4.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>USGS Earth Explorer Landsat, Sentinel, MODIS, etc. <a href="https://earthexplorer.usgs.gov/" class="uri">https://earthexplorer.usgs.gov/</a> ESA Sentinel Hub Sentinel-1, 2, 3 and 5P <a href="https://scihub.copernicus.eu/" class="uri">https://scihub.copernicus.eu/</a></p>
+<p>Earth</p>
+<p>FIRMS global fire data</p>
+<p>Explorer</p>
+<p><a href="https://earthdata.nasa.gov/earth-observation-" class="uri">https://earthdata.nasa.gov/earth-observation-</a> data/near-real-time/firms University of Maryland Global Forest Change data (produced by Hansen et al.&nbsp;2013) <a href="https://earthenginepartners.appspot.com/scien" class="uri">https://earthenginepartners.appspot.com/scien</a></p>
+<p>Sentinel Data Hub</p>
+<p>ce-2013-global-forest/download_v1.2.html</p>
+</section>
+<section class="slide level2">
+<h2>Open Source Software/Tools for Image Analysis</h2>
+<p><img data-src="images/02-images-satellites/s109-1.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s109-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s109-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s109-4.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s109-5.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>QGIS <a href="https://qgis.org/en/site/forusers/download.html" class="uri">https://qgis.org/en/site/forusers/download.html</a> Google Earth visualizations</p>
+<p>QGIS</p>
+<p><a href="https://earth.google.com/web/" class="uri">https://earth.google.com/web/</a> SNAP for ESA data and radar <a href="http://step.esa.int/main/toolboxes/snap/" class="uri">http://step.esa.int/main/toolboxes/snap/</a> Landsat explorer app</p>
+<p>Google Earth</p>
+<p><a href="http://landsatexplorer.esri.com/" class="uri">http://landsatexplorer.esri.com/</a> Advanced ARSET training <a href="https://arset.gsfc.nasa.gov/" class="uri">https://arset.gsfc.nasa.gov/</a></p>
+<p>SNAP</p>
+</section>
+<section class="slide level2">
+<h2>Google Earth Engine</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><a href="http://www.earthobservations/">https://earthengine.google.com</a></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s110-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Traditional remote sensing product process</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s111-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p>Same data used many times by different users! Long, difficult &amp; repetitive tasks for getting results!</p>
+<p>Courtesy of GeoScience Australia</p>
+</section>
+<section class="slide level2">
+<h2>New Data Cube remote sensing paradigm</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Various users needs the same data for various purposes… … we can serves all users with one infrastructure</p>
+<p>Courtesy of GeoScience Australia</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s112-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>What are Data Cubes?</h2>
+<p>Time-series multi-dimensional (space, time, data type) stack of spatially aligned pixels used for efficient and effective access and analysis.</p>
+<p>Courtesy of GeoScience Australia</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s113-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:59vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2">
+<h2>Sampling a Data Cube</h2>
+<p><img data-src="images/02-images-satellites/s114-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s114-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>A single time slice, similar to a Time standard <strong>“scene”</strong> can be used to assess a single point in time</p>
+<p>Pixels in the Data Cube are processed, aligned, and compressed and ready for data analysis</p>
+<p>Adapted from CEOS</p>
+</section>
+<section class="slide level2">
+<h2>Sampling a Data Cube</h2>
+<p><img data-src="images/02-images-satellites/s115-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s115-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Several time slices can be combined Time into one to form a “<strong>Mosaic</strong>”. This is often used to reduce clouds or create seasonal or annual images.</p>
+<p><strong>Typical Mosaics</strong> … Most/Least Recent Pixel, Mean/Median, Geomedian, Min/Max NDVI</p>
+<p>Adapted from CEOS</p>
+</section>
+<section class="slide level2">
+<h2>Sampling a Data Cube</h2>
+<p><img data-src="images/02-images-satellites/s116-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s116-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>Examples of <strong>Time</strong> <strong>Series</strong> analyses Time include: Land Change (PyCCD), Water Change (WOFS), Parameter variation along a transect (Hovmoller plot)</p>
+<p><strong>Time Series</strong> analyses consider the variation of data over time to assess change</p>
+<p>Adapted from CEOS</p>
+</section>
+<section class="slide level2">
+<h2>Analysis Ready Data are key to reduce the burden on EO data users!</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Spending more time in analyzing data than searching &amp; pre-processing data…</strong></p>
+<p>Giuliani G., Chatenoux B., Honeck E., Richard J.-P. (2018) Towards Sentinel 2 Analysis Ready Data: A Swiss Data Cube Perspective. <em>In:</em> <em>IGARSS</em> <em>2018</em> <em>-</em> <em>IEEE</em> <em>International</em> <em>Geoscience</em> <em>and</em> <em>Remote</em> <em>Sensing</em> <em>Symposium. Valencia (Spain). p.&nbsp;8668-8671</em></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s117-1.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>What are Data Cubes?</h2>
+<p>The <strong>Data Cube</strong> is a solution with value and impact to many global users of satellite data</p>
+<p><strong>Harness the Information Power &amp;</strong> <strong>Maximize the Societal Impact of Satellite Data</strong></p>
+<ul>
+<li>Users want free and open source solutions.</li>
+<li>Users want to minimize the time and capacity required</li>
+</ul>
+<p>to obtain and prepare satellite data</p>
+<ul>
+<li>Users want to perform time series analyses</li>
+<li>Users want to use multiple datasets together</li>
+<li>Users want to “own” the data and keep it locally</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s118-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:47vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Proven concept in Australia</p>
+<p>… to observe permanent and temporary water bodies</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s119-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s120-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2 notitle">
+<h2></h2>
+
+<img data-src="images/02-images-satellites/s121-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Switzerland is the 2 nd country in the World and 1 st in Europe …to use a Data Cube</h2>
+<p><img data-src="images/02-images-satellites/s122-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s122-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><strong>Pioneer &amp; Leading country</strong> on this technology for monitoring the environment!</p>
+</section>
+<section class="slide level2 smaller">
+<h2>SWISS DATA CUBE in Numbers</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Updated every week!</strong></p>
+<p><strong>A unique Analysis Ready Data Archive</strong></p>
+<p><strong>40</strong> years<strong>10</strong> sensors<strong>Official</strong> gov. data <strong>EO</strong> data products</p>
+<p>DEM; Climate models; Land Cover,… NDVI, NDWI, EVI, LAI, … time-series</p>
+<p><strong>&gt; 450</strong> million<strong>&gt; 3000</strong> billion<strong>10-30-90</strong>m</p>
+<p>~<strong>40</strong> millions CHFChatenoux B., Richard J.-P. Small D., Roeoesli C.,</p>
+<p>Wingate V., Poussin C., Rodila D., Peduzzi P., Steinmeier C., Ginzler C., Psomas A., Schaepman M., Giuliani G. (2021) The Swiss Data Cube: Analysis Ready Data archive using Earth Observations of Switzerland, <strong><em>Nature</em></strong> <a href="https://doi.org/10.1038/s41597-021-01076-6"><strong><em>Scientific Data</em></strong>. <em>8:295</em> https://doi.org/10.1038/s41597-</a> <a href="https://doi.org/10.1038/s41597-021-01076-6">021-01076-6</a></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s123-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 smaller scrollable">
+<h2>Environmental monitoring</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Collaborations</strong></p>
+<p><em>Supporting national &amp; cantonal monitoring activities</em> <em>Who already benefits (or is interested) by the SDC?</em></p>
+<ul>
+<li><em>National:</em> BAFU, swisstopo, FSO, …</li>
+<li>Snow cover change over the last 35+ years
+<ul>
+<li><em>Cantons:</em> Geneva, Vaud, Valais, Neuchâtel, Zurich, Ticino</li>
+</ul></li>
+<li>Impact of droughts on vegetation and rivers
+<ul>
+<li><em>International:</em> Australia<em>,</em> Brazil, Chile, UK, Greece, Israel,</li>
+</ul></li>
+<li>Identifying new protection areas with high archeological potential</li>
+<li>Identifying impervious areas to support climate action plans</li>
+</ul>
+<p>Armenia, …</p>
+<ul>
+<li>Contribution to air quality monitoring
+<ul>
+<li><em>Private sector:</em> Litix, WeGaw, PicTerra</li>
+</ul></li>
+<li>Identifying dust to better predict concentration of pollutants
+<ul>
+<li><em>Universities:</em> Bern, Basel, ETHZ, Lausanne, Geneva</li>
+</ul></li>
+</ul>
+<p><strong>SDG monitoring</strong> <strong>SwissEnvEO</strong></p>
+<p><em>Following progresses towards policy framework</em> *<a href="http://geonetwork.swissdatacube.org*" class="uri">http://geonetwork.swissdatacube.org*</a></p>
+<ul>
+<li>SDG 6.6.1: change in water extent 2TB of freely available satellite-derived national</li>
+<li>SDG 11.7.1: urban green areas time-series data products (NDVI, LAI, …) – FAIR</li>
+<li>SDG 15.3.1: land degradation compliant</li>
+</ul>
+<p><strong>Scientific impact</strong> <strong>Data &amp; Analysis services</strong></p>
+<p><em>Enhancing environmental monitoring</em> <em>Seamless access to the SDC content</em></p>
+<ul>
+<li>OGC: *<a href="https://ows.swissdatacube.org/*" class="uri">https://ows.swissdatacube.org/*</a></li>
+<li>25 publications</li>
+<li>&gt; 60 presentations
+<ul>
+<li>STAC: *<a href="https://explorer.swissdatacube.org/stac*" class="uri">https://explorer.swissdatacube.org/stac*</a></li>
+</ul></li>
+<li>&gt; 20 interviews, newspaper, …
+<ul>
+<li>Jupyter Hub: *<a href="https://jupyterhub.swissdatacube.org*/" class="uri">https://jupyterhub.swissdatacube.org*/</a></li>
+</ul></li>
+<li>&gt; 10 scientific projects supported</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s124-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Landsat 8 Cloud-free mosaic - 2016</h2>
+
+<img data-src="images/02-images-satellites/s125-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Bondo Landslide – 23 august 2017</h2>
+
+<img data-src="images/02-images-satellites/s126-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Leuk forest fire – 13 august 2003</h2>
+
+<img data-src="images/02-images-satellites/s127-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Observations de la Terre est utile pour la surveillance des ODDVegetation anomaly - Geneva</h2>
+<p><img data-src="images/02-images-satellites/s128-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s128-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s128-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p><a href="http://earthobservations.org/geo_sdgs.php" class="uri">http://earthobservations.org/geo_sdgs.php</a></p>
+</section>
+<section class="slide level2">
+<h2>Water quality (TSM) – Thun &amp; Brienz lakes 2016</h2>
+
+<img data-src="images/02-images-satellites/s129-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Water quality (TSM) – Thun &amp; Brienz lakes 2016</h2>
+
+<img data-src="images/02-images-satellites/s130-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>NO 2 concentration</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>January 2020April 2020</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s131-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Monitoring the various impact of climate change…</h2>
+
+<img data-src="images/02-images-satellites/s132-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Normalized Difference Water Index (NDWI)…</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>Water content of vegetation (2014 vs.&nbsp;2003)</p>
+<p>Giuliani G., Egger E., Italiano J., Poussin C., Richard J.-P., Chatenoux B. (2020) Essential Variables for environmental monitoring: What are the possible contributions of Earth Observation Data Cubes, Data 5:100 <a href="https://www.mdpi.com/2306-5729/5/4/100" class="uri">https://www.mdpi.com/2306-5729/5/4/100</a></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s133-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Trends in vegetation water content…</h2>
+<p><img data-src="images/02-images-satellites/s134-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s134-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s134-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>…drying conditions</p>
+<p>Poussin C., Massot A., Ginzler C., Weber D., Chatenoux B., Lacroix P., Piller T., Nguyen L., Giuliani G. (2021) Drying conditions in Switzerland - Indication from a 35-year Landsat trend analysis of vegetation water content estimates to support SDGsfactors, <strong><em>Big</em></strong> **<em>Earth Data .DOI: 10.1080/20964471.2021.1974681</em></p>
+</section>
+<section class="slide level2">
+<h2>Greening vegetation in Switzerland</h2>
+<p><img data-src="images/02-images-satellites/s135-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s135-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s135-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+<p>…a positive impact of climate change</p>
+<p>Obuchowicz C., Poussin C., Giuliani G., Change in observed long-term greening across Switzerland – Evidence from a three decades NDVI time-series and its relationship with climate and land cover factors, <strong><em>Big</em></strong> **<em>Earth Data .DOI: 10.1080/20964471.2023.2268322</em></p>
+</section>
+<section class="slide level2">
+<h2>Thermal mapping – 2021 vs 2023 (June-September)</h2>
+
+<img data-src="images/02-images-satellites/s136-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Local Climate Zones…</h2>
+<p>…a universal approach to describe and characterize the physical nature of cities for urban climatologists</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s137-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<p><img data-src="images/02-images-satellites/s138-1.png" class="quarto-figure quarto-figure-center" style="max-height:25vh"> <img data-src="images/02-images-satellites/s138-2.png" class="quarto-figure quarto-figure-center" style="max-height:25vh"> <img data-src="images/02-images-satellites/s138-3.jpg" class="quarto-figure quarto-figure-center" style="max-height:25vh"> <img data-src="images/02-images-satellites/s138-4.png" class="quarto-figure quarto-figure-center" style="max-height:25vh"></p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Water detection – Drought impact (2018)</strong></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s139-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2">
+<h2>Fractional Vegetation Cover…</h2>
+<p><img data-src="images/02-images-satellites/s140-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:40vh"> <img data-src="images/02-images-satellites/s140-2.jpg" class="quarto-figure quarto-figure-center" style="max-height:40vh"></p>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s141-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</figure>
+</div>
+<p>Mean FVC 2022 Standard Deviation FC - 2022</p>
+</section>
+<section class="slide level2">
+<h2>2005/2017 1995/2005</h2>
+
+<img data-src="images/02-images-satellites/s142-1.jpg" class="r-stretch quarto-figure quarto-figure-center"></section>
+<section class="slide level2">
+<h2>Snow Cover change for the last 20 years!</h2>
+<p>Permanent snow area decreased of 4% (2100km2) while surface where snow is rare has increased of 8% (5200km2).</p>
+<p><img data-src="images/02-images-satellites/s143-1.jpg" class="quarto-figure quarto-figure-center" style="max-height:60vh"> <img data-src="images/02-images-satellites/s143-2.png" class="quarto-figure quarto-figure-center" style="max-height:60vh"></p>
+</section>
+<section class="slide level2">
+<h2>GEOTOOLS-RS2: Towards EO Data Science</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<ul>
+<li>4 sessions
+<ul>
+<li><em>Session 1 - Vendredi 20 février 2026</em> Data Cube et Analyse d’images</li>
+<li><em>Session 2 - Vendredi 27 février 2026</em> Analyse de données spatio-temporelles</li>
+<li><em>Session 3 - Vendredi 6 mars 2026</em> Analyse de données SAR &amp; LiDAR</li>
+<li><em>Session 4 - Vendredi 13 mars 2026</em> Machine Learning, classification &amp; detection de changements</li>
+</ul></li>
+</ul>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s144-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+</section>
+<section class="slide level2 notitle">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p>MERCI / THANK YOU</p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/02-images-satellites/s145-1.jpg" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>GEOTOOLS-RS · Jour 1 · Principes physiques et images</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Menu des diapositives","width":"normal"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <!-- GEOTOOLS-RS : bouton de téléchargement PowerPoint dans le bandeau des diapositives -->
+    <script>
+    window.addEventListener("load", function () {
+      var footer = document.querySelector(".reveal .footer");
+      if (!footer) return;
+      var path = window.location.pathname;
+      if (!/\.html$/.test(path)) { path = path.replace(/\/?$/, "/index.html"); }
+      var a = document.createElement("a");
+      a.className = "geotools-dl";
+      a.href = path.replace(/\.html$/, ".pptx");
+      a.setAttribute("download", "");
+      a.title = "Télécharger ces diapositives au format PowerPoint";
+      a.textContent = "⬇ PowerPoint";
+      footer.appendChild(a);
+    });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copié");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copié");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/unige-cgeom\.github\.io\/GEOTOOLS-RS1\/");
+          const newWindowLabel = "(opens in a new tab)";
+          const newWindowNoteId = "quarto-ext-newwindow-label";
+          // Links reference one hidden label through aria-describedby, so the
+          // announcement never changes their accessible name.
+          var describeNewWindow = (link) => {
+            if (!window.document.getElementById(newWindowNoteId)) {
+              var newWindowNote = window.document.createElement("span");
+              newWindowNote.id = newWindowNoteId;
+              newWindowNote.hidden = true;
+              newWindowNote.textContent = newWindowLabel;
+              window.document.body.appendChild(newWindowNote);
+            }
+            var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+            if (!describedBy.includes(newWindowNoteId)) {
+              describedBy.push(newWindowNoteId);
+              link.setAttribute("aria-describedby", describedBy.join(" "));
+            }
+          }
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+                // target, if specified
+                link.setAttribute("target", "_blank");
+                if (link.getAttribute("rel") === null) {
+                  link.setAttribute("rel", "noopener");
+                }
+                describeNewWindow(link);
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
