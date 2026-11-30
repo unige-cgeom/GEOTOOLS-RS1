@@ -1,0 +1,322 @@
+---
+title: "TP4 — Validation des classifications"
+subtitle: "Jeu de données de référence, matrice de confusion et indices de performance"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-29
+date-format: "D MMMM YYYY"
+categories: ["Jour 4", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+{{< include ../../_partials/_problematique.qmd >}}
+
+Tout au long du TP, vous trouverez **des questions** afin d’aiguiller votre réflexion. Prenez le temps de réfléchir et de vous assurer que vous savez y répondre, cela vous sera utile pour votre examen final.
+
+## Objectifs et données du TD
+
+### Objectifs
+
+Lors des TP précédents, vous avez réalisé différentes classifications pour évaluer la surface des zones naturelles en 2021. Toutefois, vous ne savez pas encore quelle classification est la plus pertinente pour répondre à votre objectif. Une fois la meilleure classification sélectionnée, il faudra également discuter les résultats obtenus et identifier les pistes d'amélioration possibles.
+
+L'objectif principal de ce TD est d'apprendre à évaluer et comparer vos classifications afin de sélectionner la plus adaptée à votre objectif, puis de discuter les résultats de manière critique.
+
+Tâches à réaliser durant ce TD :
+
+-   Créer un jeu de données de référence
+
+-   Valider les différentes classifications
+
+-   Calculer les matrices de confusion et les indices de performance
+
+-   Interpréter les résultats pour sélectionner la meilleure classification
+
+-   Discuter et potentiellement nuancer les résultats obtenus
+
+### Données (disponibles dans data_tp)
+
+Les données de ce TP sont téléchargeables sur la page [Données](../../donnees/index.qmd).
+
+**Classifications à évaluer**
+
+**Pour ce TD, nous utiliserons des classifications réalisées par l'équipe enseignante (plutôt que vos propres classifications).** Cela permettra une discussion homogène en fin de séance. Les quatre classifications disponibles sont :
+
+-   **ML_sup** : classification supervisée par Maximum Likelihood
+
+-   **RF_sup** : classification supervisée par Random Forest
+
+-   **SVM_sup** : classification supervisée par Support Vector Machine
+
+-   **SVM_sup_PCA** : classification supervisée par Support Vector Machine appliquée sur une ACP
+
+-   **Iso3_unsup **: classification non supervisée
+
+**Données de référence**
+
+La validation de cartes thématiques nécessite un jeu de données de référence comprenant un nombre suffisant d'observations. Bien que la création d'un tel jeu soit abordée durant ce TD, un jeu de données prêt à l'emploi est mis à disposition pour optimiser le temps de travail :
+
+-   **Acatama_points** : couche de points comportant les champs suivants :
+
+    -   **Id** : identifiant unique de l'enregistrement
+
+    -   **label_ref** : classe de référence pour 2021, obtenue par interprétation visuelle d'images
+
+::: {.callout-warning title="Attention"}
+Ce TP va générer une grande quantité de fichiers provenant de processus similaires. Il est donc primordial que vous soyez organisé_e dans le nom que vous donnez à vos fichiers de sortie.
+:::
+
+## Création d’un jeu de données de référence
+
+Les jeux de données de références sont majoritairement obtenus suivant deux protocoles distincts : a) une **interprétation visuelle d’images** de très haute résolution et b) des **campagnes terrain**. Chaque protocole a ses avantages et inconvénients. Lors de ce TD nous réaliserons un protocole basé sur l’interprétation visuelle pour différentes raisons :
+
+-   Une campagne terrain asynchrone avec une classification (2026 vs 2021) entrainerait un **biais temporel** amenant des erreurs dans le jeu de données
+
+-   Pour de grands sites d’étude une campagne de terrain est **couteuse en ressources**
+
+-   Le jeu de données doit être fait rapidement (quelques heures) pour ce TP
+
+-   **Aucun matériel** excepté un PC n’est demandé pour créer ce type de jeu de données
+
+Si ce n’est déjà fait, ouvrez votre projet ArcGIS TP_GEOTOOLS_RS et ajoutez la couche ML_sup.tif à votre projet.
+
+### Création d’un jeu de données de référence avec un protocole ArcGIS
+
+**Génération de l’échantillon**
+
+Ouvrez la boîte de dialogue des géotraitements et recherchez l'outil **« Create Accuracy Assessment Points »**. Cet outil génère automatiquement un nombre de points selon une stratégie d'échantillonnage choisie, et récupère les valeurs de la classification pour chaque point.
+
+Paramètres à renseigner :
+
+-   Input raster : sélectionnez la couche de classification =\> ML_sup
+
+-   Output Accuracy assessment Points : enregistrez le résultat dans votre géodatabase
+
+-   Target Field : le champ pour mettre la valeur du pixel =\> Classified
+
+-   Number of Random Points =\> 100
+
+-   Sampling strategy =\> Stratified Random
+
+-   Run
+
+::: {.callout-warning title="Attention avec Arcgis et la validation"}
+Les outils de calcul de matrice de confusion d'ArcGIS utilisent **uniquement** les champs nommés **Classified** et **GrndTruth**. Aucun autre nom de champ ne sera accepté.
+
+-   **Classified** = valeur issue de la classification automatique
+
+-   **GrndTruth** = valeur de référence
+
+Si vous utilisez des données externes (non produites par ArcGIS), créez ces deux champs en respectant strictement l'orthographe (majuscules comprises) et le type de données (entier long).
+:::
+
+**Remplissage des valeurs de référence**
+
+Sélectionnez la couche de points et ouvrez sa table attributaire. Vous constaterez que le champ **Classified** (par l’outils Create Accuracy Assessment**)** est déjà renseigné, mais que **GrndTruth** ne contient que des valeurs « -1 ». Vous devez maintenant remplir ce champ en vous basant sur une interprétation visuelle d'images satellite.
+
+La classification ayant été réalisée sur une seule date, nous utiliserons l'image satellite correspondante comme support d'interprétation. Ajoutez à votre projet la couche **Composite_Bands_indices**. Pour des classifications annuelles ou pluriannuelles, il est recommandé d'utiliser des séries temporelles d'images satellites afin de prendre en compte les variations saisonnières et temporelles.
+
+Désélectionnez la couche **ML_sup** pour n'afficher que la couche de points et l'image Sentinel-2.
+
+Pour chaque point :
+
+1.  **Sélectionnez la ligne** correspondante dans la table attributaire (elle s'affiche en bleu cyan)
+
+2.  **Cliquez sur « Zoom to »** pour localiser le point sur l'image
+
+3.  **Double-cliquez sur la case du champ GrndTruth** et renseignez la valeur numérique de la classe observée. ⚠️ Utilisez la **valeur numérique**, pas le nom de la classe (e.g., 0 pour végétation, 1 pour eau, et 2 pour urbain)
+
+4.  **Répétez l'opération pour les 100 points**
+
+**Conseils pour l'interprétation :**
+
+-   Souvenez-vous qu'un point représente un pixel de **10 × 10 m**
+
+-   La classe doit correspondre au **thème majoritaire** présent dans le pixel
+
+-   Si la classe est difficile à déterminer, faites de votre mieux en tenant compte de cette logique de majorité
+
+-   Si un point est vraiment impossible à classifier, vous pouvez le passer, mais essayez d'en limiter le nombre
+
+⚠️ Votre couche passe automatiquement en mode édition. **Pensez à enregistrer régulièrement votre travail** via le menu **Edit** pour éviter toute perte de données.
+
+::: {.callout-warning title="Attention : Cohérence des valeurs numériques"}
+Les valeurs dans les champs **GrndTruth** et **Classified** doivent **utilier la même convention**.
+
+**Exemple :** Si 0 = végétation dans **Classified**, alors 0 = végétation dans **GrndTruth**.
+
+**Si cette correspondance n'est pas respectée, votre matrice de confusion sera inexploitable.**
+:::
+
+### Utilisation d’un jeu de données externe
+
+La couche que vous venez de créer permettrait théoriquement de calculer une matrice de confusion. Cependant, 10**0 points ne suffisent pas** pour obtenir une validation statistiquement pertinente, car l'échantillon n'est pas assez représentatif.
+
+Pour la suite du TD, vous utiliserez la couche **acatama_points**, que vous avez téléchargée depuis la page [Données](../../donnees/index.qmd), qui contient 1600 points avec des valeurs de référence obtenues par interprétation visuelle d'images satellites.
+
+Ajoutez la couche acatama_points à votre projet et ouvrez sa table attributaire. Vous constaterez que les champs Classified et GrndTruth sont absents, car cette couche n'a pas été créée avec ArcGIS.
+
+**Création des champs Classified et GrndTruth**
+
+Depuis la table attributaire, cliquez sur **Field : Add** pour ajouter les deux champs suivants :
+
+-   **Classified** (type de données : **Long**)
+
+-   **GrndTruth** (type de données : **Long**)
+
+Cliquez sur **Save** depuis le menu **Field** pour enregistrer les modifications.
+
+**Remplissage du champ GrndTruth**
+
+L'interprétation visuelle a déjà été effectuée et les valeurs sont stockées dans le champ **label_ref**. Il vous suffit de transférer ces valeurs vers le champ **GrndTruth**.
+
+Ouvrez la table attributaire de **acatama_points**
+
+Cliquez sur **Field : Calculate**
+
+Sélectionnez le champ **GrndTruth** à gauche du signe **=**
+
+Utilisez le bouton de sélection ![](images/tp4/fig01.png){height="1.2em"} pour choisir le champ **label_ref** : **!label_ref!** apparaît à droite du signe **=**
+
+Cliquez sur **Calculate** pour lancer le calcul
+
+**Remplissage du champ Classified**
+
+Le champ Classified doit contenir les valeurs thématiques issues de la classification (ici ML_sup). Il faut donc extraire les valeurs des pixels de la classification correspondant à chaque point. Pour cela on utilise l’outils « Extract Values to Point »
+
+Ouvrez l’outils « **Extract Values To Point** » depuis le menu geoprocessing.
+
+Paramètres à renseigner :
+
+-   Input point feature : acatama_points
+
+-   Input raster : ML_sup
+
+-   Output : accuracy_points_ML (enregistrez dans votre géodatabase)
+
+Cliquez sur Run.
+
+L'outil crée automatiquement une nouvelle couche avec un champ RASTVALUE contenant les valeurs extraites du raster. Ouvrez la table attributaire de cette nouvelle couche et, comme précédemment, utilisez l'outil **Calculate** pour transférer ces valeurs dans le champ Classified :
+
+![](images/tp4/fig02.png)
+
+## Matrice de confusion et indices
+
+Maintenant que vous disposez d'un échantillon statistiquement représentatif avec les champs **Classified** et **GrndTruth** correctement renseignés, vous pouvez calculer la matrice de confusion.
+
+Ouvrez le menu **Geoprocessing** et recherchez l'outil **« Compute Confusion Matrix »**
+
+Paramètres à renseigner :
+
+-   Input: accuracy_points_ML
+
+-   Output: matrice_ML_sup (enregistrez dans votre géodatabase)
+
+-   Cliquez sur Run
+
+ArcGIS génère une table contenant : 1) la **matrice de confusion** et 2) les **principaux indices de performance** calculés automatiquement.
+
+Ouvrez la table matrice_ML_sup pour consulter vos résultats. Vous devriez obtenir des valeurs similaires aux résultats suivants :
+
+|     |       | veg   | water | urban |
+|-----|-------|-------|-------|-------|
+| OA  | 0.953 |       |       |       |
+| UA  |       | 0.972 | 1     | 0.816 |
+| PA  |       | 0.971 | 0.964 | 0.835 |
+
+L’objectif global de la série de TD est d’estimer la proportion de zones naturelles en 2021. En plus des indices de performance, il est possible de calculer des **intervalles de confiance**.
+
+Un intervalle de confiance répond à la question suivante: "Si je répétais mon échantillonnage plusieurs fois, dans quelle plage se situerait ma vraie valeur ?"
+
+On s’intéresse à un intervalle de confiance à 95% et donc à un intervalle représentant 95 cas sur 100.
+
+On calcule l’erreur standard $ES = \sqrt{\left\lbrack \frac{p(1 - p)}{n} \right\rbrack}$avec p la proportion observée (ici UA) et n la taille de l’échantillon (somme de la ligne).
+
+Appliquez l’équation sur l’UA (p=UA) de la classe végétation. Vous devriez obtenir 0.458%
+
+On calcul ensuite la marge d’erreur $ME = z \cdot ES$avec un niveau de confiance z=1.96 (pour un Interval de Confiance de 95%). Vous devriez obtenir 0.899%
+
+Finalement on peut calculer un intervalle de confiance pour l’UA veg qui est de \[96.35% ; 98.15%\]
+
+**Répétition du protocole pour les autres classifications**
+
+Vous devez maintenant réaliser le même protocole pour les classifications suivantes :
+
+-   Random Forest (RF_sup)
+
+-   Support Vector Machine (SVM_sup)
+
+-   SVM avec ACP (SVM_sup_PCA)
+
+-   Classification non supervisée (iso3_unsup)
+
+-   Une classification réalisée par vos soins lors du précédent TD (celle que vous pensez être la plus pertinente.
+
+-   ML mais avec votre jeu de données de 100 points. Normalement les champs GrndTruth et Classified sont déjà présent. Il ne reste plus qu’à calculer la matrice de confusion (dernière étape)
+
+## Interprétation des résultats et discussion
+
+Vous trouverez ci-dessous les résultats que vous devriez obtenir pour chaque classification.
+
+|     |       | ML    |       |       |       | RF    |       |       |       | SVM   |       |       |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|
+|     |       | veg   | water | urban |       | veg   | water | urban |       | veg   | water | urban |
+| OA  | 0.953 |       |       |       | 0.939 |       |       |       | 0.943 |       |       |       |
+| UA  |       | 0.972 | 1     | 0.816 |       | 0.948 | 0.982 | 0.840 |       | 0.946 | 0.991 | 0.887 |
+| PA  |       | 0.971 | 0.965 | 0.836 |       | 0.979 | 0.991 | 0.667 |       | 0.986 | 1     | 0.662 |
+
+|     |       | SVM_PCA |       |       |       | iso3  |       |       |
+|-----|-------|---------|-------|-------|-------|-------|-------|-------|
+|     |       | veg     | water | urban |       | veg   | water | urban |
+| OA  | 0.940 |         |       |       | 0.739 |       |       |       |
+| UA  |       | 0.941   | 0.991 | 0.899 |       | 0.996 | 0.926 | 0.331 |
+| PA  |       | 0.989   | 0.991 | 0.624 |       | 0.682 | 1     | 0.943 |
+
+Les questions suivantes ont pour objectif de vous apprendre à lire et exploiter une matrice de confusion. **Réfléchissez-y individuellement ou en petit groupe.**
+
+Un point collectif sera organisé par les assistants pour discuter ensemble des éléments de réponse.
+
+::: {.callout-tip title="Question 1 — Différence entre User's Accuracy et Producer's Accuracy" icon=false}
+Pour la classification iso3, observez les résultats obtenus pour l’UA et PA pour la classe urban.
+
+Que pouvez-vous en déduire pour le model de classification iso3 ?
+:::
+
+::: {.callout-tip title="Question 2 — Analyse UA/PA pour la classe Water" icon=false}
+De la même manière, expliquez la différence entre UA et PA obtenue pour la classe water dans la classification ML.
+:::
+
+::: {.callout-tip title="Question 3 — Performance de la classe Urban" icon=false}
+Pourquoi, selon vous, les résultats sont généralement moins bons pour la classe urban quelque soit la classification utilisée ? Appuyez-vous sur les matrices de confusion en entier et non pas seulement sur les indices.
+
+Proposez des solutions théoriques pour améliorer cet aspect.
+:::
+
+::: {.callout-tip title="Question 4 — Sélection de la meilleure classification" icon=false}
+Au vu de l'ensemble des résultats obtenus, quelle classification vous paraît la plus pertinente pour répondre à la problématique (évaluation des surfaces de zones naturelles) ?
+:::
+
+::: {.callout-tip title="Question 5 — Utilisation de la matrice pour nuancer les résultats" icon=false}
+Peut-on utiliser les PA et UA et leurs intervalles de confiance pour améliorer l’estimation de la surface des zones naturelles? Si oui comment?
+:::
+
+::: {.callout-tip title="Question 6 — Comparaison avec vos propres classifications" icon=false}
+Comparez et expliquez les différences (si elles sont notables) entre les résultats obtenus pour la classification ML_sup fournie et votre classification ML_sup.
+:::
+
+::: {.callout-tip title="Question 7 — Comparaison avec des jeux de données différents" icon=false}
+Comparez les résultats obtenus pour la classification ML réalisé avec le jeu de données Arcgis (100 points) et externe (1600 points) ? Notez-vous des différences et si oui pourquoi ?
+:::
+
+::: {.callout-tip title="Question 8 — Conclusion" icon=false}
+Concluez sur votre objectif
+:::

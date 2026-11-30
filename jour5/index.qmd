@@ -1,0 +1,12 @@
+---
+title: "Jour 5 — Travail pratique libre"
+subtitle: "Vendredi 30 janvier 2026"
+---
+
+Toute la journée (9h15–18h) : travail pratique libre en salle informatique (1^er^ étage), avec l’encadrement des assistant·e·s (C. Planque, A. Lambiel, S. Chognard, M. Bonnier).
+
+C’est le moment idéal pour :
+
+- choisir et valider votre sujet d’examen et vos images (voir [Examen](../examen/index.qmd)) ;
+- terminer les TP de la semaine ;
+- commencer les traitements de votre travail individuel et la mise en page de vos cartes (voir la [fiche de mise en page](../jour2/tp/tp2-mise-en-page.qmd)).

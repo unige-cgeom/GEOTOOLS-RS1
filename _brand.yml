@@ -1,0 +1,53 @@
+# Identité visuelle du cours (appliquée au site web, aux diapositives et aux PDF)
+meta:
+  name: "GEOTOOLS-RS – Télédétection et traitement d'images"
+  link: https://unige-cgeom.github.io/GEOTOOLS-RS1/
+
+color:
+  palette:
+    unige-magenta: "#CF0063"
+    unige-slate: "#2C3E50"
+    unige-light: "#F6F7F9"
+  foreground: "#1F2328"
+  background: "#FFFFFF"
+  primary: unige-magenta
+  secondary: unige-slate
+  light: unige-light
+  dark: unige-slate
+
+logo:
+  images:
+    unige: assets/unige-logo.png
+    unige-blanc: assets/unige-logo-white.png
+
+typography:
+  # Police embarquée dans le dépôt (assets/fonts) : rendu identique hors ligne
+  # pour le site, les diapositives et les PDF. Licence SIL OFL 1.1.
+  fonts:
+    - family: Source Sans 3
+      source: file
+      files:
+        - path: assets/fonts/SourceSans3-Regular.ttf
+          weight: 400
+          style: normal
+        - path: assets/fonts/SourceSans3-It.ttf
+          weight: 400
+          style: italic
+        - path: assets/fonts/SourceSans3-Semibold.ttf
+          weight: 600
+          style: normal
+        - path: assets/fonts/SourceSans3-Bold.ttf
+          weight: 700
+          style: normal
+        - path: assets/fonts/SourceSans3-BoldIt.ttf
+          weight: 700
+          style: italic
+  base:
+    family: Source Sans 3
+    line-height: 1.5
+  headings:
+    family: Source Sans 3
+    weight: 700
+    color: unige-slate
+  link:
+    color: unige-magenta

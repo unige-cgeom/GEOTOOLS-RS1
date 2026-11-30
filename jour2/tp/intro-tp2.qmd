@@ -1,0 +1,35 @@
+---
+title: "TP2 — Introduction"
+subtitle: "Compositions colorées, rehaussements et indices spectraux"
+author: "G. Giuliani, C. Planque, S. Chognard, A. Lambiel, M. Bonnier"
+categories: ["Jour 2", "Introduction TP"]
+format:
+  geotools-revealjs:
+    footer: "GEOTOOLS-RS · Jour 2 · Introduction au TP2"
+    title-slide-attributes:
+      data-background-image: "../../assets/tp-background.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+  geotools-pptx: default
+---
+
+## Problématique des TP
+
+::: {.callout-important title="Fil rouge de la semaine" icon=false}
+« Un des objectifs du canton de Genève est de promouvoir les espaces végétalisés et les zones naturelles en milieu urbain. **Quelle proportion du territoire était recouverte en 2021 par des zones naturelles ?** »
+:::
+
+## Partie A : visualiser et comprendre les données téléchargées hier
+
+- Se familiariser avec les données téléchargées.
+- Créer des compositions colorées pour caractériser notre zone d’étude.
+- Comprendre comment utiliser le comportement spectral des objets pour nos futures analyses.
+
+## Partie B : manipuler les données pour nos futures analyses
+
+- Apprendre à calculer des indices multispectraux.
+- Choisir les indices multispectraux appropriés pour la phase de classification.
+
+::: {.callout-tip title="Documents du TP"}
+[TP2](tp2.qmd) · [Complément théorique](tp2-complement-theorie.qmd) · [Mise en page des cartes](tp2-mise-en-page.qmd)
+:::

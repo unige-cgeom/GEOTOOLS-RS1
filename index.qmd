@@ -1,113 +1,85 @@
 ---
-title: "GEOTOOLS-RS1"
-subtitle: "Introduction to Remote Sensing"
+title: "GEOTOOLS-RS"
+subtitle: "Télédétection et traitement d’images (T406034)"
 date: last-modified
-format:
-  html:
-    toc: true
-    toc-depth: 4
-
-author: 
+date-format: "D MMMM YYYY"
+author:
   - name: "Grégory Giuliani"
     orcid: 0000-0002-1825-8865
-    affiliation:
-      - name: "Institute for Environmental Sciences, University of Geneva"
-        city: "Geneva"
+    affiliation: "Institut des sciences de l’environnement, Université de Genève"
   - name: "Carole Planque"
     orcid: 0000-0002-3007-3441
-    affiliation:
-      - name: "Institute for Environmental Sciences, University of Geneva"
-        city: "Geneva"
+    affiliation: "Institut des sciences de l’environnement, Université de Genève"
   - name: "Sébastien Chognard"
     orcid: 0009-0009-3062-4029
-    affiliation:
-      - name: "Institute for Environmental Sciences, University of Geneva"
-        city: "Geneva"
+    affiliation: "Institut des sciences de l’environnement, Université de Genève"
   - name: "Audrey Lambiel"
     orcid: 0000-0002-1512-3623
-    affiliation:
-      - name: "Institute for Environmental Sciences, University of Geneva"
-        city: "Geneva"
+    affiliation: "Institut des sciences de l’environnement, Université de Genève"
   - name: "Mona Bonnier"
     orcid: 0009-0006-5711-4916
-    affiliation:
-      - name: "Institute for Environmental Sciences, University of Geneva"
-        city: "Geneva"
+    affiliation: "Institut des sciences de l’environnement, Université de Genève"
 ---
 
-## Welcome to the GEOTOOLS-RS1 Course!
+## Bienvenue
 
-Briefly describe what the course is about.
+Ce site rassemble l’ensemble du matériel du cours **GEOTOOLS-RS : télédétection et traitement d’images**, donné dans le cadre du [Certificat complémentaire en géomatique](https://www.unige.ch/cgeom/) de l’Université de Genève ([descriptif du cours](https://pgc.unige.ch/main/teachings/details/2026-T406034?year=2026&fac=default-value)).
 
-## Learning Objective
+Chaque journée combine une partie **théorique le matin** et des **travaux pratiques (TP) l’après-midi**. Les supports de cours peuvent être consultés en ligne ou téléchargés au format PowerPoint ; les fiches de TP peuvent être lues en ligne ou téléchargées en PDF et en Word.
 
-Define what students will gain by following this course
+## Objectifs
 
-## Course Structure
+- Comprendre la télédétection comme source importante de données pour la géomatique.
+- Connaître les principes fondamentaux des prises de vue depuis l’espace, les méthodes de traitement et d’analyse des images à des fins de cartographie et de modélisation du territoire.
+- Comprendre les caractéristiques des données de télédétection et les différences entre les types d’images, afin de les sélectionner et de les interpréter de manière pertinente.
+- Être capable de chercher des images, de les importer dans un SIG et de les traiter pour produire des cartes de couverture du sol.
 
-::: {.callout-note icon=false}
-### Monday March 23 - Rue des Maraîchers Building - Room 102 (morning) & 605 (afternoon)
-**Matin** Intro to SPACE-GEOLOGY
-- Introduction générale (Gregory Giuliani)
-- Principes physiques et images - Satellites et capteurs (Gregory Giuliani)
-- Introduction aux TP (Carole Planque, Sébastien Chognard, Audrey Lambiel et Mona Bonnier)
-**Après-midi** Lecture: GIS & Remote Sensing in Earth Sciences (G. Giuliani)
-- Acquisition d'images satellitaires
-- Introduction à la télédétection sur ArcGIS pro
-- Création de mosaic de rasters
+## Informations pratiques
+
+| | |
+|---|---|
+| **Enseignant·e·s** | Grégory Giuliani [GG], Carole Planque [CP], Sébastien Chognard [SC], Audrey Lambiel [AL], Mona Bonnier [MB] |
+| **Lieu et horaires** | Université de Genève, 66 boulevard Carl-Vogt — salle CV001 (cours) et salles informatiques (TP), du lundi 26 au vendredi 30 janvier 2026, dès 9h15 |
+| **Logiciel** | ArcGIS Pro |
+| **Zone d’étude** | Arc lémanique — [données de la zone d’étude](donnees/index.qmd) |
+| **Évaluation** | Présentation orale individuelle — [consignes de l’examen](examen/index.qmd) |
+| **Glossaire** | [Glossaire des termes de télédétection (Ressources naturelles Canada)](ressources/liens.qmd) |
+
+## Programme
+
+::: {.day-block}
+### [Lundi 26 janvier — Jour 1](jour1/index.qmd)
+**Matin** — Introduction générale [GG] · Principes physiques et images, satellites et capteurs [GG] · Introduction aux TP [CP, AL, SC, MB]
+
+**Après-midi** — Acquisition d’images Landsat et Sentinel-2 (TP1 A) · Création de mosaïques de rasters (TP1 B)
 :::
 
-::: {.callout-note icon=false}
-### Tuesday March 24 - Rue des Maraîchers Building - Room 605 (all day)
-**Matin** Intro to SPACE-GEOLOGY
-- Introduction générale (Gregory Giuliani)
-- Principes physiques et images - Satellites et capteurs (Gregory Giuliani)
-- Introduction aux TP (Carole Planque, Sébastien Chognard, Audrey Lambiel et Mona Bonnier)
-**Après-midi** Lecture: GIS & Remote Sensing in Earth Sciences (G. Giuliani)
-- Acquisition d'images satellitaires
-- Introduction à la télédétection sur ArcGIS pro
-- Création de mosaic de rasters
+::: {.day-block}
+### [Mardi 27 janvier — Jour 2](jour2/index.qmd)
+**Matin** — Structures de fichiers raster et rehaussements d’images [GG] · Signatures spectrales et transformations multispectrales [GG] · Introduction aux TP [CP, AL, SC, MB]
+
+**Après-midi** — Compositions colorées, rehaussements, comportement spectral et indices (TP2 et complément théorique)
 :::
 
-::: {.callout-note icon=false}
-### Wednesday March 25 - Rue des Maraîchers Building - Room 606 (all day)
-**Matin** Intro to SPACE-GEOLOGY
-- Introduction générale (Gregory Giuliani)
-- Principes physiques et images - Satellites et capteurs (Gregory Giuliani)
-- Introduction aux TP (Carole Planque, Sébastien Chognard, Audrey Lambiel et Mona Bonnier)
-**Après-midi** Lecture: GIS & Remote Sensing in Earth Sciences (G. Giuliani)
-- Acquisition d'images satellitaires
-- Introduction à la télédétection sur ArcGIS pro
-- Création de mosaic de rasters
+::: {.day-block}
+### [Mercredi 28 janvier — Jour 3](jour3/index.qmd)
+**Matin** — Classifications non supervisées et supervisées [GG] · Introduction aux TP [CP, AL, SC, MB]
+
+**Après-midi** — Classifications, évaluation et statistiques de surface (TP3)
 :::
 
-::: {.callout-note icon=false}
-### Thursday March 26 - Rue des Maraîchers Building - Room 201 (all day)
-**Matin** Intro to SPACE-GEOLOGY
-- Introduction générale (Gregory Giuliani)
-- Principes physiques et images - Satellites et capteurs (Gregory Giuliani)
-- Introduction aux TP (Carole Planque, Sébastien Chognard, Audrey Lambiel et Mona Bonnier)
-**Après-midi** Lecture: GIS & Remote Sensing in Earth Sciences (G. Giuliani)
-- Acquisition d'images satellitaires
-- Introduction à la télédétection sur ArcGIS pro
-- Création de mosaic de rasters
+::: {.day-block}
+### [Jeudi 29 janvier — Jour 4](jour4/index.qmd)
+**Matin** — Validation (OA/UA/PA, matrice de confusion) [SC] · Data cubes et Google Earth Engine [GG] · Introduction aux TP [CP, AL, SC, MB]
+
+**Après-midi** — Validation des classifications (TP4) · Google Earth Engine
 :::
 
-::: {.callout-note icon=false}
-### Friday March 27 - Rue des Maraîchers Building - Room 102 (all day)
-**Matin** Intro to SPACE-GEOLOGY
-- Introduction générale (Gregory Giuliani)
-- Principes physiques et images - Satellites et capteurs (Gregory Giuliani)
-- Introduction aux TP (Carole Planque, Sébastien Chognard, Audrey Lambiel et Mona Bonnier)
-**Après-midi** Lecture: GIS & Remote Sensing in Earth Sciences (G. Giuliani)
-- Acquisition d'images satellitaires
-- Introduction à la télédétection sur ArcGIS pro
-- Création de mosaic de rasters
+::: {.day-block}
+### [Vendredi 30 janvier — Jour 5](jour5/index.qmd)
+Toute la journée (9h15–18h) : travail pratique libre en salle informatique avec les assistant·e·s [CP, AL, SC, MB]
 :::
 
+## Plus d’informations
 
-## More information
- 
-GEOTOOLS-RS1 is a 3 ECTS course given by the University of Geneva, as part of the [Complementary Certificate of Geomatics](https://www.unige.ch/cgeom/), the [Master in Environmental Sciences](https://www.unige.ch/muse/en), and the [Master in Earth Sciences](https://www.unige.ch/sciences/en/enseignements/formations/masters/earth). 
-
-For questions, please write to [gregory.giuliani@unige.ch](mailto:gregory.giuliani@unige.ch)
+GEOTOOLS-RS est un cours de l’Université de Genève proposé dans le cadre du [Certificat complémentaire en géomatique](https://www.unige.ch/cgeom/). Pour toute question : [gregory.giuliani@unige.ch](mailto:gregory.giuliani@unige.ch).

@@ -1,0 +1,70 @@
+---
+title: "Examen"
+subtitle: "Consignes de l’évaluation du cours GEOTOOLS-RS (T406034)"
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+## Règles générales
+
+- **Examen oral individuel** durant la session d’examens (1^er^ au 20 juin 2026) ; durée : 15 minutes (10 minutes de présentation et 5 minutes de questions).
+- **Rendu des travaux : lundi 25 mai 2026** sur la plateforme [Moodle](https://moodle.unige.ch/) (dans l’espace de téléversement des travaux).
+- Les travaux sont évalués selon les critères suivants :
+  - qualité et quantité du travail de traitement des images : **50 %** ;
+  - qualité de la présentation (introduction, méthodologie et résultats, discussion, références bibliographiques) : **25 %** ;
+  - réponses aux questions durant l’examen oral : **25 %**.
+
+::: {.callout-important title="Question générale devant guider votre travail" icon=false}
+**Les données et les traitements sont-ils pertinents par rapport à mes objectifs d’analyse ?**
+:::
+
+## Instructions
+
+1. Définir un sujet de travail et choisir une ou deux images satellitaires à télécharger sur un site web tel que [Copernicus Browser](https://browser.dataspace.copernicus.eu), [EarthExplorer](https://earthexplorer.usgs.gov/), [GloVis](https://glovis.usgs.gov/) ou [LandsatLook](https://landsatlook.usgs.gov/).
+2. Valider votre choix de sujet et d’images par e-mail avec l’équipe enseignante en précisant :
+   - une courte description de votre sujet ;
+   - un ou plusieurs aperçus d’image permettant d’en évaluer la qualité.
+
+   Un retour sur votre proposition sera donné dès que possible.
+
+   ::: {.callout-note title="NB"}
+   Veillez à bien copier tous les membres de l’équipe enseignante : le professeur Grégory Giuliani et les quatre assistant·e·s, Carole Planque, Audrey Lambiel, Mona Bonnier et Sébastien Chognard.
+   :::
+
+3. Les traitements d’images effectués en fonction de votre sujet doivent **au minimum** inclure :
+   - les rehaussements nécessaires ;
+   - une transformation multispectrale (indices) ;
+   - une composition colorée en vraies couleurs et une en fausses couleurs ;
+   - une cartographie thématique réalisée par classification supervisée d’images.
+
+   ::: {.callout-warning title="Important"}
+   Ces étapes doivent servir à répondre à la problématique choisie : le choix des méthodes à appliquer doit donc être pertinent.
+   :::
+
+4. Préparer une présentation à l’aide du [modèle PowerPoint du cours](template_geotools_rs.pptx){download=""}.
+
+## Structure attendue de la présentation
+
+| Partie | Attendus |
+|---|---|
+| **Introduction** — sujet, problématique et objectifs | Présenter le sujet, la problématique (question centrale de l’étude) et les objectifs (buts précis permettant d’y répondre). L’évaluation tient compte de la pertinence du sujet, de l’utilisation de sources fiables, du lien avec les enjeux environnementaux, sociétaux et/ou économiques, et de la cohérence entre problématique et objectifs. |
+| **Données** — source, caractéristiques, niveau de traitement… | Présenter les données de manière claire et détaillée et justifier vos choix. |
+| **Méthodologie** — traitements effectués | Une méthodologie rigoureuse, bien justifiée et adaptée au sujet. |
+| **Résultats** — 4 cartes | Résultats présentés de manière claire et structurée, avec des cartes lisibles et des légendes cohérentes et explicites. |
+| **Discussion** | Mettre en évidence les bénéfices, les limites et les perspectives ; montrer en quoi les résultats répondent à la problématique. |
+| **Conclusion** | Revenir sur les objectifs initiaux et apporter une réponse synthétique et argumentée à la problématique. |
+| **Références** — au moins 3 articles scientifiques | Style de citation officiel (p. ex. APA), au minimum trois références issues d’articles scientifiques. |
+
+- Rédiger de manière simple, directe et personnelle.
+- Utiliser les références et informations fournies au cours.
+
+::: {.callout-note title="Vérifications"}
+Seront vérifiés : 1. le plagiat et 2. de manière aléatoire, les références scientifiques citées. L’utilisation de l’IA générative est acceptée pour autant qu’elle respecte la [prise de position de l’Université de Genève](https://www.unige.ch/universite/politique-generale/prise-de-position-sur-lintelligence-artificielle/). En cas de recours à une IA, vous demeurez entièrement responsable de la validité et de la fiabilité des informations utilisées.
+:::
+
+## Sources d’inspiration pour le choix du sujet
+
+- [Atlas of our changing environment (PNUE)](https://wedocs.unep.org/communities/e03d662e-a075-4072-b226-470770fd6198)
+- [NASA — Global Climate Change : Images of Change](https://climate.nasa.gov/images-of-change)

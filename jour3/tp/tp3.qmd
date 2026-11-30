@@ -1,0 +1,442 @@
+---
+title: "TP3 — Classifications et statistiques de surface"
+subtitle: "Classifications non supervisées, supervisées et ACP"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-28
+date-format: "D MMMM YYYY"
+categories: ["Jour 3", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+{{< include ../../_partials/_problematique.qmd >}}
+
+Tout au long du TP, vous trouverez **des questions** afin d’aiguiller votre réflexion. Prenez le temps de réfléchir et de vous assurer que vous savez y répondre, cela vous sera utile pour votre examen final.
+
+## Objectifs
+
+-   Visualiser le comportement spectral des objets
+
+-   Comprendre le fonctionnement des différents types de classifications
+
+-   Optimiser les classifications
+
+-   Réaliser des statistiques de surfaces
+
+## Données
+
+Pour cet exercice, une image Sentinel-2 Level-2 acquise le 6 septembre 2021 sur la région de Genève est utilisée. Sentinel-2 est une mission d’observation de la Terre de l’Agence spatiale européenne (ESA), développée dans le cadre du programme Copernicus. Elle repose sur une constellation de deux satellites (Sentinel-2A et Sentinel-2B) placés sur une orbite polaire héliosynchrone, déphasés de 180°, lancés respectivement en 2015 et 2017. Cette configuration permet un temps de revisite d’environ 5 jours à l’équateur, et de 2 à 3 jours aux latitudes moyennes. Les produits Level-2 sont fournis en réflectance de surface, i.e., après correction des effets atmosphériques.
+
+Le choix de cette image est motivé par plusieurs considérations. Une acquisition au début du mois de septembre est particulièrement adaptée à la détection de la végétation en milieu urbain, la végétation étant encore pleinement développée, ce qui favorise un fort contraste spectral avec les surfaces artificielles. Les conditions d’éclairement restent également favorables, limitant l’impact des ombres urbaines. Le capteur Sentinel-2 a été privilégié par rapport à Landsat en raison de sa meilleure résolution spatiale (10-20 m vs 30 m), plus adaptée à l’analyse des milieux urbains hétérogènes caractérisés par de nombreux objets de petite taille. De plus, Sentinel-2 dispose de plusieurs bandes spectrales spécifiquement dédiées à l’étude de la végétation, améliorant les capacités de discrimination des couverts végétalisés (Figure 1). Parmi les images disponibles sur la période considérée, celle-ci a été retenue car elle ne présente aucune couverture nuageuse sur la zone d’intérêt.
+
+![](images/tp3/fig01.jpg)
+
+![](images/tp3/fig02.jpg){width="75%"}
+
+## Préparation des données
+
+Pour cet exercice, vous allez utiliser les bandes B02, B03, B04, B08, B11, B12 des données Sentinel-2 pour la zone Genève, ainsi que les indices NDVI, NDBI, et mNDWI calculés lors du TP2 pour cette zone.
+
+::: {.callout-tip title="Question" icon=false}
+-   A quelle zone du spectre correspondent les bandes B02, B03, B04, B08, B11, B12 Sentinel-2 ? Quelles seraient les bandes utilisées si nous avions décidé de travailler à partir des données Landsat-8 ? (Aidez-vous de Figure 1)
+
+-   Quel type d’informations nous donneront les indices NDVI, NDBI et mNDWI ?
+:::
+
+Démarrer votre projet :
+
+-   Lancez ArcGIS Pro et réouvrir le projet "TP\_**GEOTOOLS_RS**"
+
+### Importer les données
+
+Commencez par importer les bandes S2_B02_clipped, S2_B03_clipped, S2_B04_clipped, S2_B08_clipped, S2_B11_clipped, S2_B12_clipped et les produits NDVI, NDBI et mNDWI créés dans le TP précédent.
+
+![](images/tp3/fig03.png){width="40%"}
+
+Depuis le ‘Catalog’, naviguez jusqu’à la base de données ‘**TP_GEOTOOLS_RS**’, et ajoutez à votre carte les images suivantes :
+
+-   Les bandes B02, B03, B04, B08, B11, et B12 clippées
+
+-   NDVI
+
+-   NDBI
+
+-   mNDWI
+
+NB : Si ces images étaient déjà présentes sur votre carte, ne conservez que ces 9 éléments et retirer tout le reste.
+
+### Création d’une composite
+
+Avant de commencer les manipulations, on souhaite obtenir une image multi-bandes afin de mener les opérations de classifications. Pour cela, nous allons créer une image composite contenant toutes les bandes et indices nécessaires (i.e., **2-3-4-8-11-12-ndvi-ndbi-mndwi**). Pour cela :
+
+![](images/tp3/fig04.png){width="35%"}
+
+- Créez maintenant une image composite comme vu dans le TP 2 (Analysis → Tools → Composite bands → avec les bandes **2-3-4-8-11-12-ndvi-ndbi-mndwi**).
+
+-   Nommez la couche de sortie ‘**Composite_Bands_indices**’ dans ‘Output raster’, puis lancez la création de composite.
+
+La composite nouvellement crée s’affiche automatiquement.
+
+![](images/tp3/fig05.jpg)
+
+**ATTENTION** : lorsque nous regroupons des couches dans une composite le nom des bandes est perdu. Elles vont être automatiquement renommées en tant que Band_1, Band_2…. C’est à l’utilisateur de se souvenir de l’ordre des couches ! Si vous le souhaitez, vous pouvez les renommer dans le ‘Catalog’.
+
+![](images/tp3/fig06.png){width="35%"}![](images/tp3/fig07.png){width="35%"}![](images/tp3/fig07.png){width="35%"}![](images/tp3/fig07.png){width="35%"}![](images/tp3/fig07.png){width="35%"}- Dans le ‘Catalog’, renommez respectivement vos bandes en B02, B03, B04, B08, B11, B12, NDVI, NDBI, mNDWI (clic droit sur la bande puis ‘**Rename**’).
+
+-   Supprimez toutes les couches de votre projet (inclus la composite) par un clic-droit sur les couches sélectionnées puis ‘Remove’.
+
+-   Réimportez la couche ‘**Composite_Bands_indices**’ avec les bandes renommées.
+
+Par défaut les trois premières bandes de la composite (B02, B03, B04) sont utilisées avec un réhaussement automatique ‘Percent Clip’. Vous pouvez utiliser un autre type d’étirement comme par exemple ‘Standard Deviation’ ou dans le menu déroulant Statistics, sélectionnez ‘Custom’.
+
+Vous pouvez également ajustez les paramètres **d'Enhancement** dans la section **Rendering** sous l'onglet **Raster Layer** jusqu'à ce que le résultat vous convienne.
+
+![](images/tp3/fig08.jpg)
+
+::: {.callout-note title="Note"}
+Suivant le rendu de votre image, vous pourriez avoir besoin de modifier l'étirement des pixels dans la catégorie "stretch type".
+:::
+
+-   Dans **Symbology**, réorganisez désormais vos bandes pour voir l’image en mode **NDVI-4-3**.
+
+![](images/tp3/fig09.jpg)
+
+## Comportement spectral des objets
+
+Les nuages de points (Scatter plots) des images sont communément utilisés pour examiner l’association entre les bandes d'image et leur relation par rapport aux entités et aux matériaux d'intérêt. Les valeurs de pixels d'une bande (variable 1) sont affichées le long de l’axe x, et celles d'une autre bande (variable 2) sont affichées le long de l'axe y. Les entités et matériaux de l'image ayant des comportements spectraux similaires (e.g., eau, végétation, bâti) ont tendance à se regrouper dans le nuage de points. Ceci est très utile avant de réaliser une classification supervisée ou non supervisée car cela permet d’identifier des groupes, aussi appelés classes.
+
+-   Pour créer un nuage de points dans ArcGIS, sélectionnez l'image multi-bandes ‘Composite_Bands_indices’ puis allez dans le menu **Data** → **create chart** → **Scatter Plot**
+
+![](images/tp3/fig10.png){width="40%"}
+
+-   Affichez le nuage de points de la bande représentant le mNDWI (en abscisse) et de la bande qui capture le NDBI (en ordonnée)
+
+![](images/tp3/fig11.jpg)
+
+-   Zoomer sur une zone qui comprend des types de surface aux profils différents (e.g., eau, urbain, végétation.
+
+-   Cliquez sur ![](images/tp3/fig12.png){height="1.2em"} pour filtrer les points du graphique avec les pixels visibles sur la carte.
+
+![](images/tp3/fig13.jpg)
+
+-   Sur le graphique, sélectionnez les points en utilisant l’outil de votre choix, ils seront mis en évidence en bleu ciel sur le graphique et sur la carte.
+
+![](images/tp3/fig14.jpg)
+
+Après avoir un peu exploré cet outil, vous pourrez remarquer les points suivants :
+
+![](images/tp3/fig15.png)
+
+**NB :** les annotations ont été rajoutées à la main sur le graphique
+
+Dans le nuage de points ci-dessus, les classes de couvert non-végétalisé et sec (e.g., bâti) se situent généralement dans coin en haut à gauche, tandis que les classes de végétation développée se situent en bas. L’eau est proche de l’extrémité droite (zone non végétalisée et humide).
+
+-   Affichez maintenant le nuage de points des **bandes dans le Bleu (B02) et le Vert (B03)**.
+
+![](images/tp3/fig16.jpg)
+
+-   De même qu’avec les bandes mNDWI et NDBI, explorez la relation entre les bandes B02 et B03 avec l’outil de sélection.
+
+**NB :** Vous pourrez remarquer que dans le nuage de points ci-dessus, les pixels se trouvent sur une ligne droite montrant une **très forte corrélation entre les deux bandes** du visible. Les zones végétalisées et l'eau sont généralement plus sombres et donc situées à proximité de l'origine. Des classes plus claires (par exemple les zones urbanisées) sont situées sur la partie supérieure de la ligne.
+
+-   Désélectionnez maintenant les points au moyen du bouton **clear** (pour rappel : onglet **Map** → **Selection** → **Clear**).
+
+::: {.callout-note title="Note"}
+Avant de réaliser une classification il peut être également utile d’analyser les profils spectraux des différents types de couverture du sol (e.g., végétation dense, végétation en croissance, sol nu, bâtiments, eau). Pour cela vous pouvez aller dans le menu Data \> Create chart \> Spectral Profile.
+:::
+
+::: {.callout-warning title="ATTENTION – BUG"}
+Il se peut que l’utilisation du module de signatures spectrales plante ArcGIS et votre ordinateur. Assurez-vous de bien enregistrer votre projet pour ne pas tout perdre si ce bug se produit…
+:::
+
+## Classifications
+
+Les méthodes de classification d'images consistent à grouper des pixels similaires afin de cartographier et quantifier les caractéristiques de la couverture terrestre (végétation, urbain, eau ...), en utilisant généralement des statistiques de réflectance. Il existe deux types de méthode, classification par pixel, ou par objet. Dans ce TP nous n’aborderons que la classification par pixel. Deux grandes catégories de classification par pixel existent la classification non-supervisée et la classification supervisée.
+
+### Classification non-supervisée
+
+Dans cette méthode, les pixels sont regroupés en fonction des propriétés de réflectance de chaque pixel, en fonction d'un nombre prédéfini de clusters (groupe, classe). Dans cette méthode, l'utilisateur n'a qu'à décider du **nombre de classes** à générer et des **bandes à utiliser**. Après avoir effectué la classification, l'utilisateur doit étiqueter chaque groupe en fonction de la classe respective qu'il représente. (Si plusieurs groupes représentent la même classe, ils peuvent être fusionnés.)
+
+Dans ArcGis Pro, les classifications non supervisées sont effectuées en utilisant une classification "Iterative Self Organising (ISO) Cluster". L'utilisateur peut spécifier le nombre maximum de classes, le nombre d'itérations et le nombre minimum de points de données par classe. En spécifiant ces facteurs, en particulier le nombre de classes, la probabilité de sur- ou sous-estimation est réduite.
+
+Nous allons commencer par réaliser une classification non-supervisée en **3 classes**.
+
+-   Sélectionnez votre image composite ‘Composite_Bands_indices’ et allez vers **Imagery** → **Classification tools** → **Classify**. Une fenêtre **Image classification** s'ouvre.
+
+    ![](images/tp3/fig17.png){width="45%"}
+
+-   Dans ‘**Classifier’**, sélectionnez la méthode ‘**ISO Cluster’**.
+
+    ![](images/tp3/fig18.png){width="35%"}
+
+-   Définissez **3 classes** et laissez les autres options par défaut pour que le classificateur n'itère que 20 fois au maximum (ce paramètre empêche le processus de durer trop longtemps ou d'être potentiellement coincé dans un cycle infini dans lequel le seuil de convergence n'est jamais atteint).
+
+    ![](images/tp3/fig19.png){width="35%"}
+
+-   Dans ‘**Output dataset’**, sélectionnez l'emplacement de sortie de votre fichier et sauvez le sous *iso3_unsup.*
+
+    ![](images/tp3/fig20.png){width="30%"}
+
+-   Cliquez sur **Run** et observez le résultat.
+
+::: {.callout-warning title="ATTENTION – BUG"}
+Il se peut qu’un nom trop long empêche la classification de se faire. Dans ce cas, changez le nom de l’output dataset de sorte qu’il contienne moins de caractères et relancez le processus.
+:::
+
+![](images/tp3/fig21.jpg)
+
+::: {.callout-tip title="Question" icon=false}
+Observez le résultat de la classification non-supervisée.
+
+-   A quoi correspondent les classes 0, 1, et 2 ?
+
+-   Quels problèmes rencontrez-vous ?
+
+-   Est-ce que cette carte permettrait de répondre à la problématique ? Si oui, pourquoi ? Si non, pourquoi ?
+:::
+
+**NB :** Pour identifier à quoi correspondent les différentes classes, aidez-vous de l'image composite de départ.
+
+Vous allez maintenant définir des labels pour les classes de la couche nouvellement créée en lieu et place des valeurs 0, 1, 2 affichées. Pour cela :
+
+-   Ouvrez la fenêtre **Symbology** de votre image classifiée
+
+-   Changez les couleurs et les labels (en double cliquant sur les rectangles de couleurs ou le champ label) pour définir les 3 classes comme suit :
+
+![](images/tp3/fig22.png){width="40%"}
+
+-   Value 0 vegetation
+
+-   Value 1 water
+
+-   Value 2 other
+
+![](images/tp3/fig23.jpg)
+
+**Composite Sentinel-2 (NDVI-4-3) (A) et classification ISO non supervisée (B)**
+
+En comparant l'image classée avec l'image originale, vous pouvez constater que la classification est loin d’être parfaite. De l’eau apparait par exemple en ville à la place de certaines routes. De plus, il est très difficile de mettre un label clair sur la classe 2 qui regroupe à la fois des zones urbaines et des zones de sol nu/faiblement végétalisées dans les champs cultivés.
+
+En utilisant une classification supervisée, nous pouvons améliorer cette classification en définissant les classes dont nous avons besoin pour répondre à notre problématique et en fournissant des données d'échantillon d'entraînement pour informer l'algorithme.
+
+### Classification supervisée
+
+Lors d’une classification supervisée, l’opérateur désigne des zones d'entraînement qui sont utilisées pour définir les signatures spectrales de la couverture du sol. Ensuite, les signatures spectrales collectées par l'ensemble des données d'apprentissage permettront de classer l'image en assignant chaque pixel à la classe qui a la plus grande similarité spectrale. **Pour nous aider à identifier les objets, nous affichons une composite ou un indice qui met bien en évidence les phénomènes que nous voulons cartographier**. Dans notre cas, la composite fausse couleur NDVI-4-3.
+
+Visuellement, dans cette composite fausse couleur NDVI-4-3, les pixels contenant une forte densité de végétation apparaissent en rouge, les zones naturelles avec une faible densité de végétation en beige, l’eau en noir et les zones urbaines en gris.
+
+#### Définir les classes
+
+Dans ArcGis Pro, il est possible de définir et spécifier son propre schéma de classification, c'est-à-dire le nombre et la hiérarchie des classes à utiliser par le classificateur.
+
+Comme précédemment nous allons créer 3 classes mais allons chercher à améliorer le problème rencontré avec la classification non-supervisée afin de répondre aux objectifs et la problématique de départ. Pour cela nous créerons trois classes, i.e., a) ‘**vegetation’** qui inclura les zones naturelles plus ou moins végétalisées (inclus les champs labourés), ‘**water**’ qui comprendra les zones naturelles aquatiques (inclus lacs, rivières, étangs), et une classe ‘**urban**’ qui se composera de toutes les zones construites/artificialisées (i.e., bâtiments, routes, asphalte, etc.).
+
+-   Assurez-vous que votre image composite (Composite_Bands_indices) soit sélectionnée et naviguez vers **Imagery** → **Classification tools** → **Training samples manager**.
+
+    ![](images/tp3/fig24.jpg){width="35%"}
+
+-   Le menu du Training samples manager contient déjà quelques catégories de couverture végétale. Sélectionnez et supprimez chacune d'entre elles (clic droit → supprimer) ou créer un nouveau schéma ![](images/tp3/fig25.png){height="1.2em"}.
+
+-   Renommez votre nouveau schéma
+
+-   Ensuite, faites un clic droit sur votre nouveau schéma et cliquez sur l'icône **+** pour **créer une nouvelle classe**
+
+![](images/tp3/fig26.png){width="35%"}
+
+-   Associez une catégorie de classe à son code correspondant comme suit :
+
+![](images/tp3/fig27.png){width="15%"}
+
+vegetation → 0
+
+water → 1
+
+urban → 2
+
+-   Ajoutez une couleur pour chaque classe, et cliquez sur OK. Répétez le processus pour les trois classes mentionnées ci-dessus (attention à faire le clic droit depuis ‘New schema’ et **pas** depuis la nouvelle classe créée, sinon il crée des sous-classes).
+
+**NB** : veillez à ce que la valeur attribuée soit identique aux valeurs obtenues lors de la classification non-supervisée.
+
+![](images/tp3/fig28.png){width="35%"}
+
+-   Quand vous êtes satisfait.e. de votre schéma, sauvegardez-le (n’oubliez pas de choisir avec soin l’endroit où vous l’enregistrez).
+
+#### Echantillons d'entraînement (Training samples)
+
+Les classifications supervisées sont potentiellement plus précises que les classifications non-supervisées car l'utilisateur a un plus grand contrôle sur le processus de classification. Cependant, la marge d'erreur peut être importante si les échantillons d'entraînement fournis ne représentent pas précisément les classes d'occupation du sol.
+
+**NB :** Un jeu de données d'échantillons d'entraînement doit comporter un **nombre significatif** de pixels pour fournir suffisamment d'informations à notre classificateur d'images. Les échantillons doivent être **purs** et être **représentatifs** **de la diversité** existante sur la zone d’étude. Par exemple, veillez à bien intégrer dans votre échantillon ‘vegetation’ différents types de végétation et différents niveaux d’intensité et de couvert végétalisé, des arbres, des prairies, des cultures au pic de croissance, des cultures en cours de développement, des parcs, etc. De même pour ‘water’ et ‘urban’. Il vaut mieux avoir un très grand nombre de petits échantillons, qu’un faible nombre d’échantillons de grande taille.
+
+![](images/tp3/fig29.png){width="45%"}
+
+-   Dans le "Training samples manager" que vous avez utilisé pour créer votre schéma de classification, cliquez sur chaque classe, sélectionnez l'option "**polygon**", et dessinez un polygone sur une petite zone de l’image composite qui appartient à cette classe.
+
+-   Double-cliquez sur un point pour terminer votre polygone. Lorsque vous relâchez chaque polygone, il apparaît en dessous dans la liste des données d'entraînement, sous la classe concernée, avec la proportion de pixels dans cet échantillon.
+
+-   Répétez l’opération afin d’obtenir **au moins 20 échantillons** **par classe**. Plus le nombre d’échantillons est important, meilleurs seront les résultats de votre classification.
+
+**NB :** n’hésitez pas à vous aider de l’image NDVI si besoin en la rajoutant depuis ‘Catalog’.
+
+::: {.callout-note title="Note"}
+Sur ArcGIS, l’entrainement ne se fait qu’au moyen de polygones, il n’est **pas possible** de générer des **points** d’entrainements.
+:::
+
+![](images/tp3/fig30.jpg)
+
+![](images/tp3/fig30.jpg){width="25%"}
+
+-   Lorsque vous avez au moins 20 échantillons pour chaque classe, **enregistrez** les échantillons de données d'entraînement dans le dossier de votre choix.
+
+**Attention** : Assurez-vous de sauvegarder les échantillons et non les catégories !
+
+#### Classification
+
+Tout d'abord, on va commencer par ajouter les données d'échantillon **précédemment créées** au projet.
+
+-   Allez dans **Map** → **Add data** et sélectionnez le shapefile des échantillons que vous venez de sauvegarder. Faites un **Refresh** (F5) si nécessaire pour que le fichier .shp contenant les échantillons s’affiche. De manière alternative, vous pouvez utiliser la fonction ‘drag and drop’ pour ajouter le .shp à votre projet.
+
+-   Vous pouvez changer la symbologie pour afficher les classes dans le même style que celui défini dans vos échantillons **Training samples** (clic droit sur la couches shp → **Symbology** → **'Unique values'** dans Primary symbology → **'Classvalue’** dans Field, puis arrangez la légende selon votre choix).
+
+**Faites bien attention à ce que les valeurs et les labels soient correctement remplis dans la table d'attributs. Pour rappel :**
+
+![](images/tp3/fig27.png){width="15%"}
+
+vegetation → 0
+
+water → 1
+
+urban → 2
+
+-   Sélectionnez votre image composite ‘Composite_Bands_indices’ et naviguez vers **Imagery →** **Classification tools → Classify**.
+
+**NB :** Dans cet exercice, nous allons utiliser la méthode de classification **Maximum Likelihood**, qui a été vue en cours, ainsi que deux autres méthodes **Random Trees** et **Support Vector Machine** (SVM) afin de voir la différence.
+
+-   Dans **Classifier**, sélectionnez **Maximum Likelihood**
+
+-   Sélectionnez ensuite votre shapefile dans ‘Training samples’ et choisissez l'output d'export de votre fichier. Exécutez votre classification.
+
+-   Répétez ce processus de classification supervisée pour les deux autres méthodes de classifications (**Random Trees** et **SVM**) et observez les différences de résultat.
+
+![](images/tp3/fig31.jpg)
+
+**Classifications obtenues en utilisant la méthode a) non supervisée ‘ISO’ à 3 classes et b) Maximum Likelihood, c) Random Trees, et d) Support Vector Machine.**
+
+::: {.callout-tip title="Question" icon=false}
+Observez le résultat des classifications supervisées.
+
+-   Quelle différence principale notez-vous entre les supervisées et la classification non-supervisée ‘ISO’?
+
+-   Quelle méthode de classification supervisée utiliseriez-vous afin de répondre à la problématique et aux objectifs fixés pour ce TP ?
+
+-   Pensez-vous que votre classification peut être améliorée ? Comment ?
+:::
+
+#### Classification optimisée par Analyse en Composantes Principales (ACP).
+
+L'Analyse en Composantes Principales (ACP) est une transformation d'images basée sur des traitements statistiques. Elle permet de réduire la redondance et la corrélation des données. Généralement, l'information d'une image multi-spectrale se concentre dans les 2-3 premières composantes d'une ACP. Ce procédé consiste à maximiser la quantité d'information des données originales dans un nombre restreint de composantes.
+
+-   Depuis ‘Catalog’, naviguez jusqu’à la base de données ‘**TP_GEOTOOLS_RS**’, et ajoutez à votre carte les bandes S2_B02_clipped, S2_B03_clipped, S2_B04_clipped, et S2_B08_clipped.
+
+-   Réalisez ensuite l’ACP :
+
+-   Analysis -\> Tools -\> Principal Components.
+
+    ![](images/tp3/fig32.png){width="45%"}
+
+-   Ajoutez les quatre rasters (B02 … B08) en tant que "Input raster bands".
+
+-   Choisissez un nom pour votre raster de sortie ‘Output multiband raster’, par exemple "PCA".
+
+-   Choisissez un nom pour le fichier de statistiques de sortie, par exemple "PCA_stats.TXT".
+
+**NB :** Notez bien le chemin d'accès que vous propose automatiquement ArcGIS, il vous servira à ouvrir le fichier plus tard.
+
+-   Terminez en cliquant sur "Run".
+
+Observez la couche qui est apparue dans votre projet : il s'agit d'une composition RGB des trois premières composantes.
+
+![](images/tp3/fig33.jpg)
+
+-   "View" -\> "Catalog Pane", puis naviguez dans votre geodatabase et déroulez le fichier "PCA" : importez et examinez les différentes bandes. Lorsque vous avez terminé, vous pouvez les supprimer de la carte.
+
+-   Ouvrez le fichier de statistiques de sortie "PCA_stats.TXT". Observez la catégorie "Eigenvalues and eigenvectors".
+
+::: {.callout-tip title="Question" icon=false}
+-   Quel pourcentage de l'information est expliqué par chacune des composantes principales ? Aidez-vous de la section "Percent and accumulative Eigenvalues" pour répondre à la question.
+
+-   Est-ce judicieux de ne choisir que les trois premières couches PC pour expliquer l’information?
+:::
+
+![](images/tp3/fig34.png){width="40%"}
+
+-   Répétez le processus de classification supervisée sur la couche ‘PCA’ en choisissant la méthode **SVM** et observez les différences de résultat avec la classification obtenue précédemment en utilisant cette méthode sur des données non synthétisées.
+
+![](images/tp3/fig35.jpg)
+
+**Zoom sur une zone de Genève avec en a) la composition RGB des trois premières composantes, et les classifications obtenues en utilisant la méthode Support Vector Machine sur b) la composite ‘Composite_Bands_indice’ et c) le produit de l’ACP.**
+
+::: {.callout-tip title="Question" icon=false}
+-   Quel est l’intérêt de l’utilisation de l’ACP dans ce cas précis ?
+
+-   Que suggèreriez-vous afin d’améliorer encore plus les résultats ?
+:::
+
+## Statistiques de surface
+
+Dans cette section, vous allez générer des statistiques de surface sous forme de tableau pour chaque classification réalisée.
+
+::: {.callout-warning title="ATTENTION - BUG"}
+Si la couche raster classifiée n’affiche pas de champ ‘COUNT’, vous pouvez vous référer à la section ‘Méthode alternative du calcul de surface’ p23.
+:::
+
+-   Ouvrez la table d'attributs de la couche classifiée de votre choix .
+
+-   Ajoutez un champ "**area**" de type numérique (Big integer, au cas où les surfaces calculées soient de grandes valeurs) et sauvegardez les changements avec le bouton **Save** situé dans l'onglet **Fields en haut de votre menu**).
+
+![](images/tp3/fig36.png){width="80%"}
+
+-   Ouvrez la fenêtre **Properties** de votre couche, et examinez la taille du pixel (généralement donnée en mètres sous **Source → Raster Information**).
+
+-   Pour obtenir la surface de chaque classe dans la table d'attributs, il vous suffit de multiplier le nombre de pixels contenu dans le champ **Count** par la surface d'un pixel (Cell size X \* Cell size Y)
+
+::: {.callout-tip title="Question" icon=false}
+Quelle est la surface d’un pixel dans la couche classifiée ?
+:::
+
+-   Ouvrez la calculatrice de champs ![](images/tp3/fig37.png){width="15%"}
+
+-   Sélectionnez le champ "area" que vous venez de créer.
+
+-   Calculez la surface comme suit : = !COUNT! \* (cellsize^2^)
+
+-   Calculez la surface de chaque classe pour chaque méthode et comparez les résultats.
+
+::: {.callout-tip title="Question" icon=false}
+-   Quelle est l’unité des surfaces affichées dans le champ “area” ?
+
+-   Quelle proportion de la zone d’étude était recouverte en 2021 par des zones naturelles selon les différentes méthodes ?
+:::
+
+**Méthode alternative du calcul de surface**
+
+![](images/tp3/fig38.png){width="35%"}
+
+-   Utilisez l’outil **Tabulate Area (Spatial Analyst Tools)** et renseigner les champs comme l’exemple ci-contre (nom de la couche de classifiée de votre choix) :
+
+-   Une nouvelle table est créée (située au bas de votre panneau Content) avec les champs ‘Count’ et ‘Area’
+
+    ![](images/tp3/fig39.png){width="50%"}
+
+**NB :** Dans le cas où le champ ‘Count’ n’apparaitrait toujours pas, vous pouvez l’obtenir en divisant la valeur ‘Area’ par la surface du pixel de l’image (dans notre cas 10m \*10m = **100** m^2^).
+
+**Bien joué !**

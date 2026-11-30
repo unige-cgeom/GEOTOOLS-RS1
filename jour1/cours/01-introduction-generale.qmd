@@ -1,0 +1,162 @@
+---
+title: "Introduction générale"
+subtitle: "Présentation du cours et consignes"
+author: "Grégory Giuliani"
+categories: ["Jour 1", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/01-introduction-generale/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 1 · Introduction générale"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 1.GEOTOOLS-RS_Introduction_generale_2026.pdf -->
+
+## GEOTOOLS-RS : télédétection et traitement d'images
+
+T406034 | Descriptif: <https://pgc.unige.ch/main/teachings/details/T406034>
+
+**Enseignants** : Gregory Giuliani,, Carole Planque, Sébastien Chognard, Audrey Lambiel, Mona Bonnier
+
+**Lieu et horaires** : Université de Genève, Cours: CV 001 (RDC); TP: salles CV04 et CV101 (salles informatique RDC & 1er étage), du lundi 26 au vendredi 30 janvier 2026 à partir de 9h15
+
+**Les matins** sont consacrés à la théorie en salle de cours
+
+**Les après-midis** se déroulent sous forme de travaux pratiques sur ordinateur
+
+## Objectifs
+
+- Télédétection comme source importante de données pour la géomatique
+- Introduction:
+  - aux principes fondamentaux des prises de vue depuis l'espace
+  - aux méthodologies de traitement et d'analyse des images
+  - à des fins de cartographie et de modélisation du territoire
+- Comprendre les caractéristiques des données fournies par la télédétection et les différences entre les types d'images disponibles, afin de pouvoir les sélectionner et les interpreter de manière pertinente.
+- Être capables de chercher des images sur internet, de les importer dans un SIG et de les traiter afin de créer des cartes de couverture du sol
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://www.copernicus.eu/en/media/image-day-gallery/fires-devastate-los-angeles-california-usa>
+:::
+::: {.column width="60%"}
+![](images/01-introduction-generale/s004-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://www.copernicus.eu/en/media/image-day-gallery/wildfires-continue-ravage-los-angeles-> lifi
+:::
+::: {.column width="60%"}
+![](images/01-introduction-generale/s005-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/01-introduction-generale/s006-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s007-1.png){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s008-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s009-1.png){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s010-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s011-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s012-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s013-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s014-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s015-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s016-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/01-introduction-generale/s017-1.jpg){fig-align="center" .r-stretch}
+
+## Programme
+
+![](images/01-introduction-generale/s018-1.png){fig-align="center" .r-stretch}
+
+## Evaluation du cours {.smaller}
+
+- Présentation orale individuelle (durant la session d’examen de Juin)
+- propositions de sujet à déposer dès que souhaité sur la plateforme Moodle <https://moodle.unige.ch/> (dans l’espace de téléversement des travaux) + e-mail de notification de dépôt à envoyer aux enseignants
+- rendu des travaux : lundi 25 mai 2026 sur la plateforme Moodle <https://moodle.unige.ch/> (dans l’espace de téléversement des travaux)
+- critères d’évaluation
+  - qualité et quantité du travail de traitement des images : 50%
+  - qualité de la présentation (introduction, présentation de la méthodologie et résultats, discussions, références bibliographiques) : 25%
+  - réponses aux questions durant l’examen oral : 25%
+
+## Evaluation du cours – traitements demandés
+
+:::: {.columns}
+::: {.column width="65%"}
+1. une transformation multispectrale \> par ex. calcul d’un indice de végétation
+2. les rehaussements nécessaires \> améliorer les contrastes des images
+3. une composition colorée \> combiner plusieurs images
+4. une cartographie thématique réalisée par classification d’images \> transformer les images en cartes
+:::
+::: {.column width="35%"}
+![](images/01-introduction-generale/s020-1.jpg){fig-align="center"}
+:::
+::::
+
+## Evaluation du cours – slides
+
+- Un template vous est fourni sur Moodle
+- Bien structurer votre présentation avec les points suivants:
+  - introduire votre sujet et vos objectifs
+  - choisir vos données et les décrire (source caractéristiques) ;
+  - décrire votre méthodologie (traitements effectués) ;
+  - présenter les résultats de vos analyses (3 cartes minimum) ;
+  - discuter vos résultats (bénéfices, limitations, perspectives) ;
+  - conclure en répondant à vos questions de départ ;
+  - indiquer au moins 3 références bibliographiques (articles scientifiques).
+
+## Exemples de sujets {.smaller}
+
+- Étude sur l’expansion urbaine de la ville de Las Vegas entre 1984 et 2018
+- Etude sur l’expansion urbaine de la ville de Shanghai et son influence sur la zone alentours entre 1988 et 2017
+- Using remote sensing with Landsat 8 images to characterise a fire event in Jagumba region, Australia
+- Etude sur l'évolution du territoire urbain de Kuala Lumpur, Malaisie
+- Etude des changements dans le paysage de Manaus : consequences d'une urbanisation non- planifiée
+- Landslide’s hazard analysis in Guatemala
+- Les constructions hydroélectriques : quels impacts? Le cas du Barrage des Trois-Gorges en Chine
+- Etude de l’effet de la fonte des glaciers sur plusieurs lacs du plateau de l’Aksai Chin, Chine
+- La mine aurifère de Sadiola (Mali): changements dans le paysage (1988 - 2019)
+- Étude du changement de l’occupation du sol par télédétection : Delta du Mékong, Vietnam
+- …

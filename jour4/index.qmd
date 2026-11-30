@@ -1,0 +1,44 @@
+---
+title: "Jour 4 — Validation, data cubes et Google Earth Engine"
+subtitle: "Jeudi 29 janvier 2026"
+---
+
+Validation des classifications (précision globale, précision utilisateur et producteur, matrice de confusion), data cubes et Google Earth Engine.
+
+## Matin — cours
+
+:::: {.resource-grid}
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Data cubes et Google Earth Engine
+
+Grégory Giuliani — Earth Observation Data Cubes, analyse de séries temporelles, Google Earth Engine
+
+::: {.actions}
+[Diapositives en ligne](cours/01-datacubes-gee.qmd) [PowerPoint](cours/01-datacubes-gee.pptx)
+:::
+:::
+::::
+
+## Après-midi — travaux pratiques
+
+:::: {.resource-grid}
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### TP4 — Validation des classifications
+
+Création d’un jeu de données de référence, matrice de confusion, indices de performance et intervalles de confiance.
+
+::: {.actions}
+[Lire en ligne](tp/tp4.qmd) [PDF](tp/tp4.pdf) [Word](tp/tp4.docx)
+:::
+:::
+::::
+
+Les classifications à évaluer et les points de référence sont disponibles sur la page [Données](../donnees/index.qmd).
+
+::: {.callout-note title="À compléter"}
+La partie de cours sur la validation (S. Chognard) et le TP Google Earth Engine sont encore à créer : ajoutez-les dans `jour4/cours/` et `jour4/tp/` puis référencez-les ici (voir [Mettre à jour le cours](../ressources/contribuer.qmd)).
+:::

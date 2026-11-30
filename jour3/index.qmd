@@ -1,0 +1,52 @@
+---
+title: "Jour 3 — Classification"
+subtitle: "Mercredi 28 janvier 2026"
+---
+
+Classifications non supervisées et supervisées, optimisation par analyse en composantes principales et statistiques de surface.
+
+## Matin — cours
+
+:::: {.resource-grid}
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Classifications non supervisées et supervisées
+
+Grégory Giuliani — principes, algorithmes (ISO, maximum de vraisemblance, Random Forest, SVM), échantillons d’entraînement
+
+::: {.actions}
+[Diapositives en ligne](cours/01-classification.qmd) [PowerPoint](cours/01-classification.pptx)
+:::
+:::
+
+::: {.resource-card .cours}
+[Introduction aux TP]{.kind}
+
+#### Introduction au TP3
+
+C. Planque, S. Chognard, A. Lambiel, M. Bonnier — objectifs et déroulement de l’après-midi
+
+::: {.actions}
+[Diapositives en ligne](tp/intro-tp3.qmd) [PowerPoint](tp/intro-tp3.pptx)
+:::
+:::
+::::
+
+## Après-midi — travaux pratiques
+
+:::: {.resource-grid}
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### TP3 — Classifications et statistiques de surface
+
+Nuages de points, classification ISO, classifications supervisées, ACP et calcul des surfaces par classe.
+
+::: {.actions}
+[Lire en ligne](tp/tp3.qmd) [PDF](tp/tp3.pdf) [Word](tp/tp3.docx)
+:::
+:::
+::::
+
+

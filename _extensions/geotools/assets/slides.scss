@@ -1,0 +1,137 @@
+/*-- scss:defaults --*/
+// Couleurs Université de Genève (identiques à _brand.yml et aux modèles Office)
+$unige-magenta: #CF0063;
+$unige-slate:   #2C3E50;
+$unige-grey:    #6c757d;
+// Police (nom entre guillemets : « 3 » n'est pas un identifiant CSS valide)
+$font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+$font-family-base: $font-family-sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$presentation-heading-font: $font-family-sans-serif;
+$mainFont: $font-family-sans-serif;
+$headingFont: $font-family-sans-serif;
+
+$body-bg: #ffffff;
+$body-color: #1f2328;
+$link-color: $unige-magenta;
+$presentation-heading-color: $unige-slate;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 28px;
+$presentation-h1-font-size: 2.0em;
+$presentation-h2-font-size: 1.35em;
+$presentation-h3-font-size: 1.1em;
+$presentation-title-slide-text-align: left;
+$code-block-font-size: 0.6em;
+
+/*-- scss:rules --*/
+// --- titres de diapositive
+.reveal .slide h2 {
+  margin-bottom: 0.6em;
+}
+.reveal .slides section .notitle > h2,
+.reveal h2:empty { display: none; }
+
+// --- listes : puces magenta
+.reveal ul li::marker { color: $unige-magenta; }
+.reveal ol li::marker { color: $unige-magenta; font-weight: 700; }
+
+// --- images
+.reveal .slide img { border-radius: 2px; }
+.reveal .quarto-figure-center > figure > p,
+.reveal .quarto-figure-center > p { text-align: center; }
+
+// --- sources / crédits en bas de diapositive
+.reveal .source {
+  font-size: 0.45em;
+  color: $unige-grey;
+  line-height: 1.25;
+  margin-top: 0.4em;
+}
+.reveal .source a { color: $unige-grey; text-decoration: underline; }
+
+// --- police (le nom « Source Sans 3 » doit être entre guillemets en CSS)
+// Fichiers copiés dans _site/assets/fonts (voir resources dans _quarto.yml)
+@font-face { font-family: "Source Sans 3"; src: url("../../../../assets/fonts/SourceSans3-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../../assets/fonts/SourceSans3-It.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../../assets/fonts/SourceSans3-Semibold.ttf"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../../assets/fonts/SourceSans3-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url("../../../../assets/fonts/SourceSans3-BoldIt.ttf"); font-weight: 700; font-style: italic; }
+:root {
+  --r-main-font: "Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif;
+  --r-heading-font: "Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif;
+}
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal p, .reveal li {
+  font-family: "Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif;
+}
+
+// --- bandeau UNIGE en pied de page (comme le modèle PowerPoint)
+// (!important : surcharge la feuille footer.css chargée après le thème)
+.reveal .footer, .reveal .footer.footer-default {
+  position: fixed !important;
+  left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: auto !important;
+  height: 38px;
+  line-height: 38px;
+  margin: 0 !important;
+  padding: 0 330px 0 60px;
+  // logo blanc UNIGE à droite (chemin relatif à site_libs/revealjs/dist/theme/)
+  background: $unige-magenta url("../../../../assets/unige-logo-white.png") no-repeat right 14px center / auto 26px !important;
+  color: #fff;
+  font-size: 15px !important;
+  text-align: left !important;
+  z-index: 20 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reveal .footer a { color: #fff; }
+.reveal .slide-logo {
+  position: fixed !important;
+  bottom: 5px !important;
+  right: 14px !important;
+  max-height: 28px !important;
+  height: 28px !important;
+  z-index: 30 !important;
+}
+.reveal .slide-number, .reveal.has-logo .slide-number {
+  top: auto !important;
+  bottom: 9px !important;
+  right: 120px !important;
+  background: transparent !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  z-index: 30 !important;
+}
+.reveal .slide-number a { color: #fff !important; }
+.reveal .slide-menu-button { bottom: 5px !important; left: 12px !important; z-index: 30 !important; }
+.reveal .slide-menu-button .fas, .reveal .slide-menu-button a { color: #fff !important; }
+.reveal .controls { bottom: 50px !important; }
+.reveal .progress { bottom: 38px !important; color: $unige-magenta; }
+
+// bouton « télécharger PowerPoint » (ajouté dans le bandeau par slides-download.html)
+.reveal .footer .geotools-dl {
+  position: absolute;
+  top: 7px; right: 200px;
+  z-index: 31;
+  font-size: 13px;
+  line-height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 3px;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+.reveal .footer .geotools-dl:hover { background: rgba(255,255,255,.15); }
+@media print { .geotools-dl { display: none; } }
+
+// --- diapositive de titre
+#title-slide {
+  text-align: left;
+  .title { color: $unige-magenta; font-size: 2.2em; margin-top: 1.5em; }
+  .subtitle { color: $unige-slate; font-size: 1.2em; }
+  .quarto-title-authors { justify-content: flex-start; }
+  .quarto-title-author-name { color: $unige-slate; }
+}
+
+// --- callouts plus compacts
+.reveal .callout { font-size: 0.8em; }

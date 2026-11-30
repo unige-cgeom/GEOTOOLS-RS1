@@ -1,0 +1,88 @@
+---
+title: "Jour 2 — Rehaussements et transformations multispectrales"
+subtitle: "Mardi 27 janvier 2026"
+---
+
+Structures de fichiers raster, rehaussements d’images, signatures spectrales et transformations multispectrales (indices, analyse en composantes principales).
+
+## Matin — cours
+
+:::: {.resource-grid}
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Structures raster et rehaussements d’images
+
+Grégory Giuliani — codage des images, histogrammes, étirements, filtres, compositions colorées
+
+::: {.actions}
+[Diapositives en ligne](cours/01-rehaussements.qmd) [PowerPoint](cours/01-rehaussements.pptx)
+:::
+:::
+
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Signatures spectrales et transformations multispectrales
+
+Grégory Giuliani — descripteurs statistiques, comportement spectral, indices de végétation
+
+::: {.actions}
+[Diapositives en ligne](cours/02-signatures-transformations.qmd) [PowerPoint](cours/02-signatures-transformations.pptx)
+:::
+:::
+
+::: {.resource-card .cours}
+[Introduction aux TP]{.kind}
+
+#### Introduction au TP2
+
+C. Planque, S. Chognard, A. Lambiel, M. Bonnier — objectifs et déroulement de l’après-midi
+
+::: {.actions}
+[Diapositives en ligne](tp/intro-tp2.qmd) [PowerPoint](tp/intro-tp2.pptx)
+:::
+:::
+::::
+
+## Après-midi — travaux pratiques
+
+:::: {.resource-grid}
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### TP2 — Compositions colorées, rehaussements et indices
+
+Visualisation des bandes, clip, histogrammes, compositions colorées, filtres, comportement spectral et calcul d’indices (NDVI, BAI, mNDWI, NDBI).
+
+::: {.actions}
+[Lire en ligne](tp/tp2.qmd) [PDF](tp/tp2.pdf) [Word](tp/tp2.docx)
+:::
+:::
+
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### TP2 — Complément théorique
+
+Propriétés optiques des surfaces, signatures spectrales, histogrammes, rehaussements et compositions colorées.
+
+::: {.actions}
+[Lire en ligne](tp/tp2-complement-theorie.qmd) [PDF](tp/tp2-complement-theorie.pdf) [Word](tp/tp2-complement-theorie.docx)
+:::
+:::
+
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### Fiche — Mise en page des cartes
+
+Préparer une carte propre (légende, nord, échelle) dans ArcGIS Pro pour la présentation finale.
+
+::: {.actions}
+[Lire en ligne](tp/tp2-mise-en-page.qmd) [PDF](tp/tp2-mise-en-page.pdf) [Word](tp/tp2-mise-en-page.docx)
+:::
+:::
+::::
+
+Ressources complémentaires : [Awesome Spectral Indices](https://awesome-ee-spectral-indices.readthedocs.io/) · [Analyse en composantes principales — aide ArcGIS](https://pro.arcgis.com/fr/pro-app/latest/tool-reference/spatial-analyst/principal-components.htm).

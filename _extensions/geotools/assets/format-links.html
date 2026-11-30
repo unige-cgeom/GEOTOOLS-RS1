@@ -1,0 +1,19 @@
+<!-- GEOTOOLS-RS : libellés clairs pour les téléchargements PDF / Word des TP -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.querySelector(".quarto-alternate-formats");
+  if (!box) return;
+  var h = box.querySelector("h2"); if (h) h.textContent = "Télécharger ce TP";
+  var seen = {};
+  box.querySelectorAll("li").forEach(function (li) {
+    var a = li.querySelector("a"); if (!a) return;
+    var href = a.getAttribute("href");
+    if (seen[href]) { li.remove(); return; }
+    seen[href] = true;
+    var icon = a.querySelector("i");
+    var label = /\.pdf$/i.test(href) ? "PDF" : (/\.docx$/i.test(href) ? "Word" : a.textContent);
+    a.textContent = " " + label; if (icon) a.prepend(icon);
+    a.setAttribute("download", "");
+  });
+});
+</script>

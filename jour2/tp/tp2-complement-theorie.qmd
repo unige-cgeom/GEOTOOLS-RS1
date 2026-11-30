@@ -1,0 +1,183 @@
+---
+title: "TP2 — Complément théorique"
+subtitle: "Propriétés optiques, signatures spectrales, histogrammes et compositions colorées"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-27
+date-format: "D MMMM YYYY"
+categories: ["Jour 2", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+## Les propriétés optiques des surfaces naturelles
+
+### La lumière solaire
+
+La lumière blanche du soleil est polychromatique. Elle est constituée d’un ensemble d’ondes électromagnétiques comprises dans les fenêtres de l’ultraviolet, le visible et l’infrarouge. Dans la fenêtre du visible, une couleur différente est associée à chaque longueur d’onde (rouge à 700 nanomètres – abrévié en nm –, jaune à 580 nm, vert à 530 nm, etc.). Les bandes du visible peuvent être observées lorsqu’un rayon de soleil traverse des gouttes de pluie, la réfraction et la dispersion de la lumière par les gouttes d’eau forme un arc en ciel. En traversant ce nouveau milieu, les ondes sont déviées selon des directions différentes en fonction de leurs longueurs d’onde.
+
+![](images/tp2-complement-theorie/fig01.jpg){width="70%"}
+
+Source : <http://biologyboom.com/quality-of-light/>
+
+### La couleur d’un objet
+
+La couleur d’un objet dépend de trois facteurs :
+
+-   la source de lumière
+
+-   les caractéristiques physiques de l’objet
+
+-   l’observateur ou le capteur
+
+Dans certains cas la matière peut être source de lumière colorée (fluorescence), mais en général les couleurs résultent de l’interaction des ondes lumineuses avec les objets. Un objet éclairé va absorber ou réfléchir une partie des longueurs d’onde de la lumière incidente. Par exemple, la végétation nous apparaît verte car les feuilles contiennent de la chlorophylle qui absorbe fortement les rayons bleus et rouges et réfléchit dans le vert. L’eau semble bleue, car elle absorbe fortement les grandes longueurs d’ondes et diffuse dans le bleu.
+
+En télédétection, un capteur embarqué sur un satellite mesure séparément la quantité de lumière du soleil réfléchie par la terre selon différentes gammes du spectre électromagnétique.
+
+Chaque bande est donc une représentation graphique des enregistrements du capteur en intensité de gris pour une gamme du spectre donnée.
+
+![](images/tp2-complement-theorie/fig02.jpg){width="65%"}
+
+::: figure-caption
+Figure 1 Représentation du spectre électromagnétique du rayonnement solaire
+:::
+
+**avec superposition de certaines bandes LANDSAT 8 (Source : [http://aqt.phido.ca/index.php?p=148&l=fr)](http://aqt.phido.ca/index.php?p=148&l=fr)**
+
+| **Landsat 8** | **Panchro (B8)** | **B1 (violet)** | **B2 (bleu)** | **B3 (vert)** | **B4 (rouge)** | **B5 (PIR)** | **B6 (SWIR1)** | **B7 (SWIR2)** |
+|---------|---------|---------|--------|--------|---------|--------|--------|--------|
+| **λ (µm)**    | 0.50 - 0.68      | 0.43 - 0.45     | 0.45 - 0.51   | 0.53 - 0.59   | 0.64 - 0.67    | 0.85-0.88    | 1.57-1.65      | 2.11-2.29      |
+
+Pour plus d’information sur l’utilisation des bandes pour la cartographie de la couverture du sol, voir les liens suivants :
+
+[https://www.usgs.gov/faqs/what-are-best-landsat-spectral-bands-use-my-research?qt-](https://www.usgs.gov/faqs/what-are-best-landsat-spectral-bands-use-my-research?qt-news_science_products=0&qt-news_science_products) [news_science_products=0#qt-news_science_products](https://www.usgs.gov/faqs/what-are-best-landsat-spectral-bands-use-my-research?qt-news_science_products=0&qt-news_science_products)
+
+https://landsat.usgs.gov/spectral-characteristics-viewer
+
+## Signatures spectrales
+
+De par leurs propriétés à réfléchir, absorber ou transmettre les rayonnements électromagnétiques, chaque surface possède ainsi une signature spectrale qui lui est propre et qui permettra son identification sur les images satellitaires.
+
+***Signature spectrale = quantité d'énergie émise ou réfléchie en fonction de la longueur d'onde*** Ci-dessous une figure illustrant le comportement spectral du sol, de l’eau et de la végétation. Noter que l’eau absorbe complètement le PIR alors que la végétation le réfléchit.
+
+![](images/tp2-complement-theorie/fig03.jpg){width="80%"}
+
+::: figure-caption
+Figure 2 Signatures spectrales du sol, de la végétation et de l’eau. (Source [https://seos-project.eu/)](https://seos-project.eu/)
+:::
+
+![](images/tp2-complement-theorie/fig04.png)![](images/tp2-complement-theorie/fig05.png){width="50%"}
+
+::: figure-caption
+Figure 3 Signatures spectrales : gazon, eau, désert, érable, sapin. (Source https://landsat.usgs.gov/spectral-characteristics- viewer)
+:::
+
+## Les histogrammes
+
+L’information contenue dans une image peut être représentée sous forme d’histogramme, avec en abscisse la valeur des pixels (par exemple 0-255 pour une image 8 bits) et en ordonnées le nombre de pixels affichant cette valeur. L’histogramme cumulé consiste à associer à chaque niveau de gris le nombre de pixels qui ont une valeur inférieure ou égale à cette valeur.
+
+***Histogramme = représentation graphique d’une image par la répartition des valeurs des pixels***
+
+| Image | Histogramme | Histogramme cumulé |
+|:---:|:---:|:---:|
+| ![](images/tp2-complement-theorie/fig06.png){width="94%"} | ![](images/tp2-complement-theorie/fig07.png){width="94%"} | ![](images/tp2-complement-theorie/fig08.png){width="94%"} |
+
+| Image (sombre) | Histogramme | Histogramme cumulé |
+|:---:|:---:|:---:|
+| ![](images/tp2-complement-theorie/fig09.png){width="94%"} | ![](images/tp2-complement-theorie/fig10.png){width="94%"} | ![](images/tp2-complement-theorie/fig11.png){width="94%"} |
+
+## Rehaussement des images
+
+### Modification de la luminance/brillance d’une image
+
+La luminance est définie comme la moyenne de tous les pixels de l’image.
+
+Pour l’augmenter ou la diminuer il suffit de décaler l’histogramme.
+
+![](images/tp2-complement-theorie/fig12.png){width="15%"}![](images/tp2-complement-theorie/fig13.jpg){width="15%"}![](images/tp2-complement-theorie/fig14.png){width="55%"}![](images/tp2-complement-theorie/fig15.png){width="20%"}![](images/tp2-complement-theorie/fig16.jpg){width="15%"}
+
+### Egalisation d’histogramme (equalization)
+
+L’égalisation d’histogramme tente d’harmoniser les niveaux de gris (luminosité), en tendant vers un même nombre de pixel pour chaque niveau.
+
+![](images/tp2-complement-theorie/fig17.png){width="55%"}
+
+### Etirement d’histogramme (streching)
+
+L’étirement d’histogramme consiste à normaliser l’image en ajustant l’échelle des niveaux de gris de sorte qu’elle occupe tout l’intervalle disponible.
+
+![](images/tp2-complement-theorie/fig09.png){width="20%"}![](images/tp2-complement-theorie/fig10.png){width="30%"}![](images/tp2-complement-theorie/fig18.png){width="20%"}![](images/tp2-complement-theorie/fig19.png){width="30%"}
+
+## Compositions colorées RVB (Rouge-Vert-Bleu)
+
+### La synthèse additive des couleurs
+
+La composition colorée utilise la synthèse additive des couleurs.
+
+Ce principe consiste à produire toutes les couleurs à partir de trois couleurs primaires^1^ ; rouge, vert et bleu (système RVB).
+
+![](images/tp2-complement-theorie/fig20.jpg){width="35%"}
+
+::: figure-caption
+Figure 4 : <http://www.toutes-les-couleurs.com/couleurs-primaires.php>
+:::
+
+^1^ Une couleur est dite primaire lorsqu’aucune des trois couleurs ne peut être synthétisée par la combinaison des deux autres.
+
+Les couleurs complémentaires (cyan, magenta et jaune) sont produites par la superposition de 2 couleurs primaires (par exemple : vert + bleu = cyan). Le blanc est obtenu lorsqu’on additionne les 3 couleurs primaires mais également en superposant une couleur primaire à sa couleur complémentaire (par exemple vert + magenta = blanc).
+
+### La composition colorée
+
+Une composition colorée consiste à affecter aux trois couleurs primaires RGB trois images de longueur d’onde différentes mais acquises au même moment sur une même région.
+
+On parlera de composition colorée dite naturelle ou **'vraies couleurs'** lorsqu’on affecte aux bandes spectrales acquises dans les longueurs d'onde du bleu, du vert et du rouge, les trois couleurs primaires correspondantes. En revanche, une image résultant d’une assignation sans correspondance des bandes spectrales avec les couleurs primaires est appelée image en **'fausses couleurs'**, puisque la couleur des objets affichés n’aura pas ou peu de ressemblance avec sa couleur réelle.
+
+A noter qu’on utilise le terme d’image **pseudo-couleur** lorsqu’on réalise une image couleur à partir d’une seule bande spectrale. On parle également de composition colorée **diachronique** en utilisant des bandes spectrales acquises à des dates différentes.
+
+Ci-dessous vous trouverez des exemples de composition colorée Composition colorée images en **vraies couleurs**
+
+![](images/tp2-complement-theorie/fig21.png){width="30%"}![](images/tp2-complement-theorie/fig22.jpg){width="35%"}
+
+Composition colorée images en **fausses couleurs**
+
+![](images/tp2-complement-theorie/fig23.png){width="30%"}![](images/tp2-complement-theorie/fig24.jpg){width="35%"}
+
+![](images/tp2-complement-theorie/fig25.png){width="30%"}![](images/tp2-complement-theorie/fig26.jpg){width="35%"}
+
+Table de correspondance des bandes de Landsat 8 et Sentinel-2
+
+| **Bandes Landsat 8** | **Bandes Sentinel-2** | **Description**               |
+|-------------------|-----------------|------------------------------------|
+| Bande 1              | Bande 1               | Aérosol côtier                |
+| Bande 2              | Bande 2               | Bleu                          |
+| Bande 3              | Bande 3               | Vert                          |
+| Bande 4              | Bande 4               | Rouge                         |
+| Bande 5              | **Bande 8**           | Proche Infrarouge (PIR)       |
+| Bande 6              | **Bande 11**          | Short Wave Infra-Red (SWIR) 1 |
+| Bande 7              | **Bande 12**          | Short Wave Infra-Red (SWIR) 2 |
+| /                    | Bande 8a              | Vegetation Red Edge (\~PIR)   |
+
+Combinaisons de bandes fréquentes pour Landsat 8 et Sentinel-2
+
+| **Composites**                                 | **Landsat 8** |          |          | **Sentinel-2** |          |          |
+|------------------------------|--------|-------|-------|--------|-------|-------|
+|                                                | **Rouge**     | **Vert** | **Bleu** | **Rouge**      | **Vert** | **Bleu** |
+| Vraies couleurs                                | 4             | 3        | 2        | 4              | 3        | 2        |
+| Infrarouge fausses couleurs                    | 5             | 4        | 3        | 8              | 4        | 3        |
+| Urbain fausses couleurs                        | 7             | 6        | 4        | 12             | 11       | 4        |
+| Agriculture                                    | 6             | 5        | 2        | 11             | 8        | 2        |
+| Pénétration atmosphérique                      | 7             | 6        | 5        | 12             | 11       | 8a       |
+| Végétation saine                               | 5             | 6        | 2        | 8              | 11       | 2        |
+| Terre/Eau                                      | 5             | 6        | 4        | 8              | 11       | 4        |
+| Vraies couleurs avec atténuation atmosphérique | 7             | 5        | 3        | 12             | 8        | 3        |
+| Short-wave Infrared                            | 7             | 5        | 4        | 12             | 8        | 4        |
+| Analyses de la végétation                      | 6             | 5        | 4        | 11             | 8        | 4        |

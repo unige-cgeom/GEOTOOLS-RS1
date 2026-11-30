@@ -1,0 +1,495 @@
+---
+title: "TP1 — Acquisition d’images satellitaires"
+subtitle: "A : téléchargement d’images Landsat et Sentinel-2 · B : création de mosaïques"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-26
+date-format: "D MMMM YYYY"
+categories: ["Jour 1", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+{{< include ../../_partials/_problematique.qmd >}}
+
+## Objectifs de l’exercice
+
+-   Rechercher et télécharger des images satellite Sentinel-2 ou Landsat.
+
+-   Comprendre les différences entre les satellites et les niveaux de rectifications proposés. Pour expliquer vos choix lors du travail individuel attendu.
+
+-   Prendre en main les applications permettant le téléchargement et la visualisation des données satellitaires Sentinel-2 et Landsat.
+
+-   Organiser les dossiers contenant vos images en vue de la réalisation de votre travail individuel.
+
+## Détails de l’examen pour la validation du cours GEOTOOLS-RS
+
+Une description détaillée est disponible sur la page [Examen](../../examen/index.qmd) et sur Moodle.
+
+La validation du cours s’effectuera cette année par un **examen oral individuel**, organisé durant la **session d’examens du 1er au 20 juin 2026**. L’épreuve aura une durée totale de **15 minutes**, réparties en **10 minutes de présentation** suivie de **5 minutes de questions**.
+
+Les travaux devront être **remis au plus tard le lundi 25 mai 2026** via la plateforme **Moodle** (<https://moodle.unige.ch/>), dans l’espace dédié au dépôt des travaux. Il est nécessaire d’effectuer un travail individuel. **Nous vous rappelons que le plagiat est absolument à éviter et interdit. Veuillez lire attentivement ce qui suit.** Le copier-coller de sources externes, même d’une partie, constitue du plagiat, si la partie incorporée n’est pas convenablement citée, entourée de guillemets, et par la suite expliquée et commentée dans vos propres mots. D’autres utilisations de matériel externe, ou même de vos propres travaux, peuvent constituer du plagiat. Renseignez-vous sur <https://www.unige.ch/universite/politique-generale/plagiat/etudiants/>. Cela vous servira dans tout votre cursus académique.
+
+Pour réaliser le travail attendu, vous définirez un sujet de travail et choisirez des images satellites à télécharger sur les sites web de votre choix (**Portail Copernicus Browser, Portail USGS, GloVis, EarthExplorer, LandsatLook, …**), puis effectuerez les traitements d’images utiles à votre sujet d’étude.
+
+Quelques sources d’inspiration pour le choix du sujet :
+
+-   Atlas of our changing environment: <https://wedocs.unep.org/communities/e03d662e-a075-4072-b226-470770fd6198>
+
+-   NASA – GLOBAL CLIMATE CHANGE / Images of Change: <https://climate.nasa.gov/images-of-change>
+
+## Avant de commencer le TP
+
+Pour les travaux pratiques, suivez les instructions ci-après afin de télécharger les images qui vous seront utiles pour toutes les séances (TP1 à TP4) ! Ainsi, veillez à bien organiser vos TP pour pouvoir retrouver et réutilisez vos résultats tout au long de cette semaine. Ce TP a principalement été créé pour vous aider dans le choix et le téléchargement d’images pour votre travail individuel (examen). Néanmoins, cet exercice permet également de vous introduire la visualisation d’images satellitaires (composition colorée, indices).
+
+**Dans les TP de ce cours, et de manière générale en géomatique, il est primordial de bien gérer son espace de travail, afin de retrouver vos données d’une séance à l’autre.**
+
+Nous vous conseillons :
+
+-   De créer un dossier de travail général pour ce cours, par exemple « GEOTOOLS_RS »
+
+-   De créer un sous-dossier, par exemple « data », avec vos données brutes (les images satellitaires que vous allez télécharger puis utiliser pour vos analyses)
+
+-   De toujours donner des noms explicites à vos fichiers et d’éviter les espaces (utilisez « \_ » ou «-») et caractères spéciaux/accents dans leur nom
+
+N’oubliez pas que le disque H:/ est un drive auquel vous avez accès depuis n’importe quel ordinateur, en vous connectant simplement sur votre session. Cependant, il arrive que ArcGIS bug lorsque l’on ne travaille pas en local (c’est-à-dire lors que les fichiers avec lesquels vous travaillez sont enregistrés sur le disque dur de votre machine). Une alternative est de travailler sur le disque C:/ de l’ordinateur. Attention, celui-ci :
+
+-   Est propre à la machine que vous utilisez. Ainsi, si vous allez sur une autre machine, vous ne retrouverez pas vos dossiers
+
+-   Est effacé régulièrement
+
+Dans tous les cas, une bonne pratique est de sauvegarder régulièrement son travail sur un disque dur ou une clé USB.
+
+## Le programme Landsat
+
+Le programme **Landsat** est le premier programme spatial d’observation de la Terre à vocation civile. Il a été développé par la **NASA** afin de répondre aux besoins de l’**US Geological Survey (USGS)** et du **département américain de l’Agriculture**, notamment pour le suivi des ressources naturelles et des surfaces continentales.
+
+Depuis le lancement de **Landsat-1 en 1972**, **neuf satellites Landsat** ont été mis en orbite jusqu’en **2021**, constituant la plus longue série continue d’observations satellitaires de la surface terrestre. Cette continuité temporelle exceptionnelle fournit une base de données unique permettant d’analyser l’évolution de la couverture et de l’occupation des sols sur plus de **50 ans** (urbanisation, déforestation, agriculture, glaciers, ressources en eau, etc.).
+
+Le lancement de **Landsat 9 en septembre 2021** assure la continuité du programme et complète cette collection historique, en offrant des données compatibles avec celles des missions précédentes.
+
+Enfin, depuis **janvier 2009**, l’ensemble des images Landsat — archives et données récentes — est **librement accessible et gratuitement distribuée en ligne**, sous forme d’images radiométriquement et géométriquement corrigées. Cette politique d’accès ouvert a considérablement favorisé la recherche scientifique, la gestion environnementale et les applications opérationnelles à l’échelle mondiale.
+
+![](images/tp1/fig01.png){width="90%"}
+
+::: figure-caption
+Figure 1 : Cinquante ans de missions Landsat (Wikipédia)
+:::
+
+## Le programme COPERNICUS
+
+Le programme **Copernicus** est le programme européen d’observation de la Terre à vocation civile. Il est mis en œuvre par la **Commission européenne**, en partenariat avec l’**Agence spatiale européenne (ESA)**, afin de répondre aux besoins des politiques publiques européennes et internationales en matière d’environnement, de sécurité et de développement durable.
+
+Reposant sur une constellation de satellites appelés **Sentinels**, Copernicus fournit des données continues, homogènes et de haute qualité sur l’atmosphère, les océans, les surfaces continentales et le changement climatique. Depuis le lancement de **Sentinel-1A en 2014**, plusieurs familles de satellites Sentinel (Sentinel-1, -2, -3, -5P, -6) ont été mises en orbite, assurant une couverture globale et une forte revisite temporelle.
+
+Les satellites **Sentinel-2**, dédiés à l’observation des surfaces continentales, jouent un rôle majeur dans le suivi de la végétation, de l’occupation des sols, de l’agriculture, des zones urbaines et des ressources en eau, avec une résolution spatiale élevée et une revisite fréquente.
+
+![](images/tp1/fig02.jpg)
+
+::: figure-caption
+Figure 2 : *Dates de lancement de différents satellites Sentinel déjà mis en orbite pour le programme Copernicus* (<https://un-regard-sur-la-terre.org>)
+:::
+
+### Application 1 : Google Earth Engine
+
+Un exemple d’utilisation de ces images satellites est le produit développé par Google Earth Engine, que l’on reverra dans un TP additionnel. Le produit ‘Timelapse’ fournit à l’échelle globale une image animée illustrant les changements survenus sur notre planète depuis 1984 jusqu’en 2022. Cet outil combine plus de 15 millions d’images satellites collectées par différents satellites. La majorité des images sont issues du programme Landsat, mais depuis 2015 les images Sentinel-2 du programme européen d’observation de la terre (Copernicus) ont également été intégrées à cette base de données.
+
+**Visualisez quelques exemples (e.g., Las Vegas, Dubaï, Rondonia) ou n’importe quel lieu qui vous intéresse sur le globe en cliquant sur le bandeau bleu “Google Earth”.**
+
+<https://earthengine.google.com/timelapse/>
+
+![](images/tp1/fig03.jpg){width="70%"}
+
+### Choix des images
+
+Le choix des images satellites est une étape primordiale pour garantir la qualité et la fiabilité de l’analyse. Il dépend à la fois de la problématique étudiée, mais aussi de la disponibilité et de la qualité des images sélectionnées.
+
+Il est essentiel de porter une attention particulière à la qualité générale des images, notamment à leur **résolution**, à leur **niveau de bruit** et à leur **taux de couverture nuageuse**. La **date d’acquisition** constitue également un critère déterminant : certains phénomènes observés sont fortement dépendants de la saison (couverture du sol, état de la végétation) ou du moment de la journée (marées, ombres portées).
+
+Dans le cadre d’analyses temporelles visant la **détection des changements**, il est donc indispensable de comparer des images acquises dans des conditions similaires, en particulier à la même saison, afin de limiter les variations naturelles et de mieux isoler les évolutions réelles du territoire.
+
+Il convient enfin de rappeler que les images **Landsat** et **Sentinel-2**, utilisées dans ce travail, proviennent de **capteurs optiques**. À ce titre, leur acquisition dépend de la **lumière solaire** et elles sont fortement sensibles à la **présence de nuages**, de la même manière que l’œil humain ne peut observer la surface terrestre qu’en conditions de visibilité suffisantes. Cette contrainte doit être prise en compte lors du choix des images et de l’interprétation des résultats.
+
+### Description des bandes spectrales
+
+Notez que la numérotation des bandes ainsi que les longueurs d’onde enregistrées varient en fonction du satellite utilisé.
+
+Le lien suivant pour **la description des bandes de tous les satellites Landsat :**
+
+<https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites> .Et/ou l’Annexe sur Moodle ‘Description des bandes LANDSAT’).
+
+Dans les travaux pratiques avec *ArcGis Pro*, nous utiliserons des images Landsat 8 ainsi que des images Sentinel-2. Vous trouverez ci-dessous la description des bandes des satellites Landsat 8-9 comparées aux bandes du satellite Sentinel-2.
+
+![](images/tp1/fig04.png){width="85%"}
+
+::: figure-caption
+Figure 4 : Répartition des bandes spectrales des satellites Landsat 8-9 et Sentinel-2 (Sigurdsson et al., 2022)
+:::
+
+**Tableau 1 Description des bandes Landsat 8 et 9 comparées à Sentinel-2**
+
+| Description | Landsat 8-9 | Longueur d'onde (µm) | Résolution (m) | Sentinel-2 | Longueur d'onde (µm) | Résolution (m) |
+|---|---|---|---|---|---|---|
+| **Aérosol côtier** | Bande 1 | 0.435 - 0.451 | 30 | Bande 1 | 0.421 - 0.457 | 60 |
+| **Bleu** | Bande 2 | 0.452 - 0.512 | 30 | Bande 2 | 0.439 - 0.535 | 10 |
+| **Vert** | Bande 3 | 0.533 - 0.590 | 30 | Bande 3 | 0.537 - 0.582 | 10 |
+| **Rouge** | Bande 4 | 0.636 - 0.673 | 30 | Bande 4 | 0.646 - 0.685 | 10 |
+| **Vegetation Red Edge (VRE)\*** | – | – | – | Bande 5 | 0.694 - 0.714 | 20 |
+| **VRE** | – | – | – | Bande 6 | 0.731 - 0.749 | 20 |
+| **VRE** | – | – | – | Bande 7 | 0.768 - 0.796 | 20 |
+| **Proche infrarouge (PIR)** | – | – | – | Bande 8 | 0.767 - 0.908 | 10 |
+| **Proche infrarouge (PIR)** | Bande 5 | 0.85 - 0.88 | 30 | Bande 8a | 0.848 - 0.881 | 20 |
+| **Vapeur d'eau** | – | – | – | Bande 9 | 0.931 - 0.958 | 60 |
+| **Cirrus** | Bande 9 | 1.36 - 1.38 | 30 | Bande 10 | 1.338 - 1.414 | 60 |
+| **Infrarouge court (SWIR) 1** | Bande 6 | 1.57 - 1.65 | 30 | Bande 11 | 1.539 - 1.681 | 20 |
+| **Infrarouge court (SWIR) 2** | Bande 7 | 2.11 - 2.29 | 30 | Bande 12 | 2.072 - 2.312 | 20 |
+| **Panchromatique** | Bande 8 | 0.50 - 0.68 | 15 | – | – | – |
+| **Infrarouge thermique (TIRS) 1** | Bande 10 | 10.60 - 11.19 | 100 (30) | – | – | – |
+| **Infrarouge thermique (TIRS) 2** | Bande 11 | 11.50 - 12.51 | 100 (30) | – | – | – |
+
+*Source <https://www.gisagmaps.com/landsat-8-sentinel-2-bands/>*
+
+*\* VRE = pic de réflectance de la chlorophylle*
+
+*(N.B. les bandes TIRS sont acquises à 100 m. de résolution, puis ré-échantillonnées à 30 m)*
+
+::: {.callout-note title="À noter : choisir le bon capteur"}
+Pour choisir des images satellites adaptées à une problématique donnée, il est essentiel de sélectionner le capteur optique approprié. Ce choix repose principalement sur trois critères : la résolution spatiale, la résolution spectrale et la résolution temporelle du satellite.
+
+La résolution spatiale correspond à la taille du plus petit détail observable au sol. Elle est exprimée en mètres : plus la résolution spatiale est fine, plus l’image est détaillée.
+
+-   Sentinel-2 : 10 m
+
+-   Landsat 8 : 30 m
+
+La résolution spectrale désigne la capacité d’un capteur à mesurer l’énergie réfléchie par les surfaces dans différentes longueurs d’onde du spectre électromagnétique. Plus un satellite dispose de bandes spectrales, plus il peut distinguer précisément les types de surfaces (eau, végétation, sols, zones bâties).
+
+-   Sentinel-2 : 13 bandes spectrales
+
+-   Landsat 8 : 11 bandes spectrales
+
+La résolution temporelle correspond à la fréquence de revisite d’un satellite, c’est-à-dire au temps écoulé entre deux acquisitions successives d’une même zone. Une résolution temporelle élevée permet un suivi plus fréquent des phénomènes observés.
+
+-   Sentinel-2 : environ 5 jours
+
+-   Landsat 8 : environ 16 jours
+:::
+
+::: {.callout-warning title="Attention"}
+Les bandes spectrales de Sentinel-2 et de Landsat ne couvrent pas exactement les mêmes longueurs d’onde, ce qui peut influencer les comparaisons entre images.
+:::
+
+### Combinaisons de bandes les plus fréquentes
+
+Nous utilisons différentes combinaisons de bandes pour faire ressortir les éléments/phénomènes (parfois invisibles à l’œil nu) qui nous intéressent dans une image. Par exemple, certaines compositions colorées mettront en évidence des phénomènes géologiques, des variations agricoles ou des caractéristiques végétales…
+
+**\*Ne pas confondre avec les indices multispectraux.**
+
+**Tableau 2 : Exemples de compositions colorées [(https://www.usgs.gov/media/images/common-landsat-band-combinations](https://www.usgs.gov/media/images/common-landsat-band-combinations))**
+
+| Composite | Landsat 8, path 46 row 27, 23 août 2020 | Bandes affichées en RVB |
+|---|:---:|---|
+| Vraies couleurs | ![](images/tp1/fig05.jpg){width="60%"} | Sentinel-2 : 4,3,2 · Landsat 8/9 OLI : 4,3,2 · Landsat 7 ETM+ : 3,2,1 · Landsat 4-5 TM : 3,2,1 · Landsat 1-5 MSS : n/a |
+| Infrarouge fausses couleurs | ![](images/tp1/fig06.jpg){width="60%"} | Sentinel-2 : 8,4,3 · Landsat 8/9 OLI : 5,4,3 · Landsat 7 ETM+ : 4,3,2 · Landsat 4-5 TM : 4,3,2 · Landsat 4-5 MSS : 3,2,1 · Landsat 1-3 MSS : 6,5,4 |
+
+![](images/tp1/fig07.png)
+
+### Système de notation pour les scènes Landsat (Path and Row)
+
+Le *Worldwide Reference System* (WRS) est un système de notation global pour localiser les scènes Landsat (path/row). Landsat 1, 2, 3 utilisent le WRS-1 alors que Landsat 4, 5, 7, 8 utilisent le WRS-2.
+
+En cliquant sur le lien suivant vous trouverez un convertisseur de WRS-2 Path/Row aux coordonnées Latitude- Longitude, et inversement.
+
+<https://landsat.usgs.gov/landsat_acq#co%20nvertPathRow>
+
+Pour plus d’information visitez la page suivante :
+
+<https://landsat.gsfc.nasa.gov/the-worldwide-reference-system/>
+
+![](images/tp1/fig08.png){width="65%"}
+
+::: figure-caption
+Figure 5 : Mer Morte path 174 – row 38 (WRS-2)
+:::
+
+### Niveaux de rectification
+
+Les images satellites ne sont pas directement exploitables pour l’analyse scientifique après leur acquisition. Elles nécessitent des corrections successives, notamment géométriques et atmosphériques, afin que les valeurs des pixels représentent fidèlement la surface terrestre. Les niveaux **Level-1** (Landsat L1 et Sentinel-2 L1C), bien que correctement géoréférencés, restent influencés par l’atmosphère et ne permettent qu’une visualisation qualitative.
+
+À l’inverse, les niveaux **Level-2** (Landsat 8–9 L2 et Sentinel-2 L2A) intègrent une correction atmosphérique fournissant la réflectance de surface, rendant les données comparables dans le temps et l’espace et adaptées aux analyses quantitatives (NDVI, NDBI, etc.). Pour cette raison, **seules les images Level-2 seront utilisées dans ce TP**, comme résumé dans le tableau ci-dessus.
+
+**Tableau 3 : Tableau comparatif des niveaux de rectifications des images satellites Landsat 8-9 et Sentinel-2.**
+
+| **Satellite** | **level** | **Corrigé géométriquement** | **Atmosphère corrigée** | **Utilisable pour analyses** |
+|---------------|---------------|---------------|---------------|---------------|
+| Landsat 8/9   | L1        | Oui                         | Non                     | Non                          |
+| Landsat 8/9   | L2        | Oui                         | Oui                     | Oui                          |
+| Sentinel 2    | L1C       | Oui                         | Non                     | Non                          |
+| Sentinel 2    | L2A       | Oui                         | Oui                     | Oui                          |
+
+Pour plus d’informations <https://www.usgs.gov/core-science-systems/nli/landsat/landsat-levels-processing>
+
+**orthorectification** : <https://www.cesbio.cnrs.fr/multitemp/lortho-rectification-comment-ca-marche/>
+
+## Visualisation et téléchargement d’images satellitaires
+
+Il existe un grand nombre de plateformes de recherche et de téléchargement d’images satellitaires, notamment celles fournies par l’USGS.
+
+-   EarthExplorer: <https://earthexplorer.usgs.gov/>
+
+-   GloVis: <https://glovis.usgs.gov/>
+
+-   LandsatLook <https://landsatlook.usgs.gov/explore>
+
+Pour l’exercice qui suit, nous utiliserons l’outil européen Copernicus Browser, intégré au Copernicus Data Space Ecosystem. Cette plateforme constitue aujourd’hui l’outil de référence pour l’accès et la visualisation des données d’observation de la Terre du programme Copernicus.
+
+-   Copernicus Browser: <https://browser.dataspace.copernicus.eu>
+
+Cette plateforme permet de **rechercher, visualiser, comparer et télécharger des images satellites**, en particulier celles issues des missions **Sentinel** (notamment Sentinel-2). Un **compte utilisateur gratuit** permet d’accéder à des fonctionnalités avancées, telles que l’export de données, la personnalisation des visualisations et l’accès à des outils d’analyse supplémentaires.
+
+## Application 2 : Copernicus Browser
+
+Copernicus Browser donne accès aux archives des missions **Sentinel**, notamment : Sentinel-1 (radar), Sentinel-2 (optique, niveaux 1 et 2) Sentinel-3, Sentinel-5P, Sentinel-6; Ainsi qu’à des données complémentaires, dont les archives **Landsat 8 et Landsat 9** (niveaux 1 et 2), mises à disposition en collaboration avec l’USGS.
+
+L’outil permet de parcourir et de comparer les images à leur résolution native. Dans le cadre de ce cours, il est recommandé de privilégier les images Sentinel via cette plateforme, mieux adaptées aux objectifs pédagogiques.
+
+Pour effectuer une recherche, il est nécessaire de :
+
+-   Définir une **zone d’intérêt**,
+
+-   Sélectionner une **période d’acquisition**,
+
+-   Et appliquer des **critères** tels que **la couverture nuageuse**.
+
+Copernicus Browser propose également plusieurs options avancées, comme la comparaison d’images, la visualisation à l’aide de combinaisons de bandes spectrales préconfigurées ou la création de compositions personnalisées.
+
+Une courte vidéo de présentation est disponible pour une prise en main de l’outil :
+“A short guide to Copernicus Browser” sur youtube.
+
+### Création d’un compte utilisateur
+
+### Procédure gratuite
+
+1.  Créez un compte Copernicus sur le site suivant (Appuyer sur Login): <https://browser.dataspace.copernicus.eu>
+
+2.  Vérifiez votre e-mail en cliquant sur le bouton/lien que <noreply@dataspace.copernicus.eu> vous a envoyé sur votre boîte mail.![](images/tp1/fig09.png){width="15%"}
+
+3.  **Accédez au portail Copernicus :** <https://dataspace.copernicus.eu/browser>
+
+4.  Connectez-vous.
+
+### Partie Visualisation
+
+Partie **visualize** de la plateforme :
+
+![](images/tp1/fig10.png){width="40%"}
+
+Vous avez la possibilité d’explorer plusieurs thèmes différents sur des lieux prédéfinis en affichant des **compositions colorées** et des **indices** appropriés en fonction de la problématique à illustrer. Ces deux techniques de télédétection seront explorées, et le jargon associé expliqué en détail, dans les prochains TP(s).
+
+Voici un exemple des feux survenus en Australie en janvier 2019 (exemple disponible sur la plateforme).
+
+-   Dans l’onglet ‘Configuration’ choisir le thème ‘Wildfires’, puis dans l’onglet ‘Highlights’ choisir ‘Wildfires in Australia’ (05.01.2019).
+
+![](images/tp1/fig11.jpg)
+
+-   Puis dans l’onglet ‘layers panel’, prenez les temps de regarder les différentes couches proposées, leurs descriptions, et les “more here”.
+
+![](images/tp1/fig12.jpg){width="85%"}
+
+![](images/tp1/fig13.jpg){width="85%"}
+
+-   Vous pouvez aussi visualiser les autres exemples “highlights” proposés par l’application dans la configuration “Wild Fire”, mais aussi n’importe quel autre feu.
+
+-   Dans la barre de recherche taper “ Saint-Maximin-la-Sainte-Baume, France” via “google search” et choisissiez la date 29-07-2017.
+
+![](images/tp1/fig14.jpg){width="85%"}
+
+### Zone d’étude
+
+La zone d’étude peut être définie directement dans la fenêtre de visualisation en zoomant et en se déplaçant à l’aide de la souris. Elle peut également être localisée via la barre de recherche en saisissant le nom du lieu, ou encore délimitée manuellement en dessinant la zone souhaitée à l’aide de l’outil polygone.
+Désormais, il est aussi possible de charger une zone d’intérêt sous forme de fichier vectoriel (polygone ou multipolygones), notamment aux formats KML ou SHP, permettant ainsi l’import de géométries plus complexes.
+
+Zoomer sur la ville de Genève et le Léman, ou importer le fichier “AOI_2026” (que vous avez téléchargé depuis la page Moodle) contenant la zone d’étude via l’onglet polygone. Et retournez dans la configuration par défaut. A noté que le fichier AOI_2026 a été préalablement créer sur Argis et enregistrer en .geojson.
+
+Appuyer sur la flèche déroulante à droite et cliquez sur l’onglet : time range. Vous pouvez choisir une période d’intérêt, modifier le pourcentage de couverture nuageuse et également changer le satellite (flèche déroulante plus bas) et prendre une “Layer au choix”. A noté que les dates en bleues foncées sont celles ou une image est disponible (pour rappel : temps de revisite de Sentinel 2 environ 5 jours).
+
+![](images/tp1/fig15.png){width="40%"}![](images/tp1/fig16.png){width="50%"}
+
+![](images/tp1/fig17.png){width="55%"}
+
+Nous vous conseillions de regarder le Léman entre aout 2021 et octobre 2021, un phénomène a été observé sur le lac à cette période.
+
+![](images/tp1/fig18.jpg){width="90%"}
+
+Ensuite appuyer sur l’onglet “timelapse” à droite de votre écran et faites défiler les images de votre période d’intérêt. Répéter l’opération en changeant les critères (ex : prenez landsat 8 et 9 dans les données complémentaires des satellites).
+
+![](images/tp1/fig19.jpg){width="25%"}![](images/tp1/fig20.jpg){width="65%"}
+
+### Combinaisons de bandes et indices
+
+-   Dans la partie “layers” nous avons la possibilité de visualiser les images sélectionnées selon différentes combinaisons de bandes et d’indices (vraies couleurs, pansharpened (pour Landsat), fausses couleurs infrarouge, NDVI, NDWI…).
+
+::: {.callout-note title="Note : Pansharpened (pansharpening)"}
+Technique de fusion d’images qui combine la bande panchromatique (noir et blanc, haute résolution spatiale) avec les bandes multispectrales (couleur, résolution plus faible) afin d’obtenir une image couleur plus détaillée. Elle est surtout utilisée avec Landsat, qui possède une bande panchromatique. Le pansharpening améliore la visualisation, mais n’est pas recommandé pour les analyses quantitatives.
+:::
+
+*Veuillez-vous référer au tableau 1 pour la description des bandes de Sentinel-2 et Landsat 8-9, puis au tableau 2 pour des exemples de combinaisons de bandes les plus fréquentes.*
+
+*Dans “Custom” vous pouvez également personnaliser la composition colorée que vous souhaitez visualiser (Cliquez et faites glisser les bandes sur les champs RVB).*
+
+-   Dans l’illustration ci-dessous nous avons visualiser une image Sentinel-2 (niveau L1C).
+
+![](images/tp1/fig21.jpg){width="90%"}
+
+### Téléchargement d’images
+
+Cette partie pourra vous servir de référence pour télécharger et organiser vos données brutes qui seront ensuite utilisées pour votre travail. N’hésitez pas à vous référer à cette méthodologie pour simplifier votre flux de travail.
+
+Toujours sur la plateforme Copernicus EO browser :
+
+-   Cliquez sur l’onglet Search.
+
+-   Cherchez votre zone d’intérêt grâce à la barre de recherche en haut à droite de l’écran. Pour la suite des Tp(s), importer le fichier “AOI_2026.geojson” si vous ne l’avez pas fait plus haut contenant la zone d’étude via l’onglet polygone.
+
+-   Renseignez vos critères de recherche, à savoir les satellites à utiliser, la quantité de nuages maximale souhaitée pour chaque satellite, et les plages de date et d’heure. On vous demande ici de télécharger les images Sentinel-2 (au level 2A pour rappel) du 6 septembre 2021.
+
+-   Cliquez sur le bouton vert **Search**.
+
+-   Une liste d’images satellite apparaîtra. Pour en télécharger une, cliquez sur le petit bouton de téléchargement. Une barre de progression apparaîtra. A sa complétion, une archive .zip sera téléchargée. Vous pouvez également allez dans le “Workspace” pour télécharger plusieurs images.
+
+![](images/tp1/fig22.jpg)
+
+-   Comme vous pouvez le voir notre zone est grande et donc à cheval sur plusieurs scènes (tuiles) du satellite ici Sentinel-2. Il nous faudra téléchargés les différentes images pour reconstituer soit moïsaiquer l’intégralité de notre zone (cf. TP1 B Mosaïque)
+
+-   Avant de télécharger une image, nous vous recommandons fortement de l’inspecter. Cliquez sur le bouton vert **Visualize** pour accéder à cette interface. Vérifiez des aspects-clé tels que la couverture nuageuse, la résolution, la qualité de l’image, et si votre phénomène d’intérêt est clairement visible sur l’image.
+
+-   Pendant le téléchargement, créez un dossier dans votre dossier de travail GEOTOOLS_RS, par exemple **images_brutes** ou **data** si ce n’est pas déjà fait, il contiendra vos données brutes téléchargées.
+
+Une fois l’archive zip téléchargée, rendez-vous dans les téléchargements, déplacez l’archive dans le dossier qui contient votre données brutes (ou dans le sous-dossier de l’image correspondante), double clique sur le dossier et extraire les données puis accédez, dans l’ordre, aux dossiers suivants :
+
+1.  Double-cliquez sur l’archive zip elle-même
+
+2.  Puis, sur le seul dossier présent (avec un nom à rallonge)
+
+3.  Puis, sur le dossier intitulé GRANULE
+
+4.  Puis, sur le seul dossier présent (avec un autre nom à rallonge)
+
+5.  Enfin, sur le dossier intitulé IMG_DATA.
+
+Vous verrez apparaître de nombreux fichiers, dont le nom se termine par B01, B02, B03, etc… Ces fichiers sont vos bandes de l’image satellite et sont classés dans trois sous-dossiers en fonction de leur résolution spatiale.
+
+Dans un second temps nous vous demandons de télécharger les images Landsat 8/9 du 06/09/2021 également au level 2. Pour télécharger les données Landsat, vous devez changer de plateforme et aller sur celle de l’USGS (<https://earthexplorer.usgs.gov/>), un compte EROS est nécessaire (<https://ers.cr.usgs.gov/>).
+
+*N.B. Veuillez noter que, pour les images Landsat, le portail USGS demande un bon nombre d'informations sensibles pour l'accès aux données, que ne vous demande pas Copernicus, et la protection de vos données personnelles est globalement mieux respectée en Europe qu'aux Etats-Unis.3*
+
+Marche à suivre une fois le compte créé :
+
+-   "Search Criteria", dans l’onglet “Geojson/KML/Shapefile Upload” importer le fichier “AOI_2026”.
+
+-   Ensuite choisissez votre “Date Range” et votre “Cloud cover”. Faites Attention les dates sont demandées en mm/dd/yyyy et non en dd/mm/yyyy.
+
+-   Enfin Appuyer sur “Data Sets “ en bas pour choisir votre satellite.
+
+![](images/tp1/fig23.jpg)
+
+-   Choisissez Landsat 8/9 de la Collection 2 Level-2 et appuyer sur “Results”.
+
+-   Télécharger vos images comme pour Sentinel 2, prenez seulement les fichiers du dossier “Level-2 Surface Reflectance Bands”.
+
+-   Normalement vous devez avoir deux images Sentinel-2 et deux images Landsat de téléchargées.
+
+![](images/tp1/fig24.png){width="60%"}
+
+A ce stade, vous devez donc avoir dans votre dossier images_brutes (ou data) deux sous dossiers, un contenant vos bandes Sentinel 2 et l’autre contenant vos bandes Landsat 8. Si ce n’est pas le cas, appelez un.e assistant.e.
+
+## TP1 B : Réaliser une mosaïque d’images
+
+### Objectifs de l’exercice
+
+-   Créer une mosaïque d’images, très utile lorsque votre zone d’étude chevauche deux tuiles d’images satellite.
+
+### Quand utiliser les mosaïques ?
+
+Lorsque votre zone d’étude se situe sur la frontière entre deux tuiles d’images satellite, et que vous souhaiteriez combiner les données de deux images satellites en une seule, l’outil de création de mosaïques peut être intéressant.
+
+### A quoi faut-il faire attention ?
+
+Prêtez une attention particulière aux *dates et autres caractéristiques* de vos images satellites avant de les fusionner. Si vous utilisez des images de satellites différents, notez à quelles longueurs d’onde correspondent vos bandes. Même idée si vous utilisez des images avec des dates différentes. Cela pourrait influencer vos traitements futurs.
+
+Il faut également porter attention au système de coordonnées de référence (CRS) ainsi qu’à la projection de vos bandes, qui doit être identique pour tous les éléments.
+
+### Démarrer ArcGIS
+
+1.  Démarrez ArcGIS
+
+2.  Créez un nouveau projet de type Map
+
+3.  Spécifiez son nom (Name) et le chemin d’accès où le projet sera enregistré (Location). Cochez ‘Create a new folder for this project’.
+
+![](images/tp1/fig26.png){width="75%"}
+
+4.  Créez une connexion au dossier contenant les rasters, afin d’y accéder plus facilement pour la suite. Dans la fenêtre ‘Catalog’ à droite, vérifiez que vous êtes bien sur l’onglet ‘Project’, puis clic droit sur ‘Folders’ \> ‘Add Folder Connection’.
+
+![](images/tp1/fig27.png){width="60%"}
+
+5.  Naviguez vers le dossier contenant vos rasters, sélectionnez-le et confirmez.
+
+6.  En dépliant la catégorie ‘Folders’, vous verrez apparaître le dossier contenant le projet ArcGIS que vous venez de créer, ainsi que le dossier contenant vos rasters. Vous pouvez déplier ce dossier afin d’afficher la liste des fichiers qu’il contient.
+
+### Créer une Mosaique
+
+1.  Ouvrir vos 4 images (Landsat et Sentinel-2) de la bande B02 dans ARGIS, elles vont apparaitre à gauche dans map. Sur chacune d’elle clic droit puis “Properties”, dans “Source” retenez les informations sur le projected coordinate system (**PCS**), pixel type et le pixel depth : informations importantes pour la suite.
+
+![](images/tp1/fig28.jpg)
+
+::: {.callout-note title="À noter"}
+Un CRS (Coordinate Reference System) en géomatique est le système qui permet de définir comment des positions sur la Terre sont représentées par des coordonnées (latitude/longitude ou coordonnées projetées). Il précise l’origine, l’orientation et l’unité des coordonnées, afin que les données spatiales soient correctement localisées et superposées sur une carte.
+
+Un Projected Coordinate System (PCS) est un type de système de coordonnées soit CRS qui représente la surface courbe de la Terre sur un plan à l’aide d’une projection cartographique. Il utilise des coordonnées en mètres (ou pieds) et est adapté aux mesures de distances, surfaces et angles sur une zone donnée.
+:::
+
+2.  Dans View → Geoprocessing, recherchez l’outil "**Mosaic To New Raster**".
+
+3.  Dans “Input Raster”, choisissez vos images à fusionner. Vous devez fusionnez par bande et satellite, par exemple la bande 2 des différentes scènes Landsat-8.
+
+4.  Définissez votre emplacement et nom du fichier de sortie dans les champs “Output Location” et “Raster Dataset Name with Extension” exemple “S2_B02.tif” pour Sentinel-2 et “L8_B02.tif” pour Landsat.
+
+5.  Choisissez le bon système de coordonnées (en général, le même que vos rasters d’origine). Normalement vous avez du vu voir dans “Source” deux PCS pour Sentinel-2 et deux autres pour Landsat. Dans ce cas, choisissez **WGS 1984 UTM Zone 31N** pour que toutes les images aient la même projection.
+
+6.  Choisissez le bon “Pixel Type”. Cela déterminera la plage de valeurs de pixel de votre raster de sortie. Par exemple, si les valeurs de pixel de vos images de base vont de 0 à 65'535, choisissez “16-bit unsigned”. Référez-vous aux valeurs indiquées par l’infobulle, affichée en passant la souris sur l’icône ou bien en suivant la règle ci-dessous :
+
+    a.  Si vos valeurs vont de 0 à 2^N-1^, choisissez N-bit unsigned.
+
+    b.  Si vos valeurs vont de -2^N-1^ à 2^N-1^, choisissez N-bit signed.
+
+**Dans le cas présent, prenez celui des rasters d’entrées. L’information est disponible dans les propriétés de la couche (clic droit sur la couche \> Properties \> Source \> Raster Information)**.
+
+7.  Choisissez la taille de cellules et le nombre de bandes de votre image de sortie. Généralement, les mêmes que vos rasters d’entrées.
+
+8.  Dans “Mosaic Operator”, choisissez quels pixels vont être retenus aux endroits où les deux images se chevauchent. Il existe plusieurs manières de procéder : ne retenir que les pixels d’une seule des deux images, effectuer une moyenne, etc. Référez-vous aux informations contenues dans l’infobulle pour faire le bon choix.
+
+9.  La dernière option, “Mosaic Colormap Mode”, ne devrait pas vous concerner.
+
+10. Terminez en cliquant sur “Run”.
+
+11. Réitérer cette manipulation pour les bandes 2,3,4,5,8,11,12 de Sentinel 2 et les bandes 2,3,4,5,6 de Landsat.
+
+À tout moment, vous pouvez vous référer aux infobulles dans l’outil, ainsi qu’à l’aide en ligne pour de plus amples informations → <https://pro.arcgis.com/fr/pro-app/3.1/tool-reference/data-management/mosaic-to-new-raster.htm>
+
+### Visualisation du bloom phytoplanctonique en RGB dans ARGIS.
+
+-   Ajouter les bandes 4 3 et 2 dans votre projet depuis le 'Catalog' si elles n'y apparaissent pas Taper dans la barre de recherche de l’outil “Geoprocessing” : “ **Composite Bands**” et insérer vos bandes 4,3 2 dans le bon ordre, soit RGB.
+
+-   Vous pouvez maintenant Visualiser le bloom phytoplanctonique du 6 septembre 2021 dans ARGIS.
+
+![](images/tp1/fig29.jpg)

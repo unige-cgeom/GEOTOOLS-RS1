@@ -1,8 +1,5 @@
 ---
-title: "License"
-format:
-  html: default
-  pdf: default
+title: "Licence"
 ---
 
 This repository contains two types of materials:
@@ -45,8 +42,8 @@ under the MIT License:
 
 MIT License
 
-Copyright (c) 2026
-Florian Franziskakis, Sébastien Biasse, Grégory Giuliani
+Copyright (c) 2026 Université de Genève —
+Grégory Giuliani, Carole Planque, Sébastien Chognard, Audrey Lambiel, Mona Bonnier
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the “Software”), to deal
@@ -65,3 +62,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+SECTION 3 — POLICE ET LOGOS
+-------------------------------------------------------------------------------
+
+La police Source Sans 3 (assets/fonts) est distribuée par Adobe sous licence
+SIL Open Font License 1.1. Les logos de l’Université de Genève restent la
+propriété de l’Université de Genève et ne sont pas couverts par les licences
+ci-dessus.

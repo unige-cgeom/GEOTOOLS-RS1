@@ -1,44 +1,21 @@
 ---
-title: "Declaration on the use of AI"
-format:
-  html: default
-  pdf: default
+title: "Déclaration d’utilisation de l’IA"
 ---
 
-The following statement is based on the [**Templates for declaring the use of generative artificial intelligence**](https://www.unige.ch/sciences/en/lafaculte/directive-generative-artificial-intelligence/templates-declaring-use-generative-artificial-intelligence)
-edited by the University of Geneva Faculty of Science, as part of the broader **Directive on the Use of Generative Artificial
-Intelligence**
+Cette déclaration s’appuie sur les [modèles de déclaration de l’utilisation de l’intelligence artificielle générative](https://www.unige.ch/sciences/en/lafaculte/directive-generative-artificial-intelligence/templates-declaring-use-generative-artificial-intelligence) de la Faculté des sciences de l’Université de Genève.
 
-We declare that I have used one or more generative artificial intelligence tools (e.g., ChatGPT, Gemini, Copilot, DALL·E, DeepL, etc.) for the following tasks:
+Nous déclarons avoir utilisé un outil d’intelligence artificielle générative (Claude, Anthropic) pour les tâches suivantes :
 
-Generating ideas or plans: **Yes**: We used AI (Claude) to fine-tune ideas for the exercise goals and steps, based on a human-written draft. This includes for instance asking the LLM to add suggestions on possible additional tools that could be used by students to analyze the maps.
+**Conversion de contenus existants : oui.** Les supports de cours (PDF et PowerPoint) et les fiches de TP (Word) de l’édition 2026, rédigés par l’équipe enseignante, ont été convertis au format Quarto à l’aide de scripts écrits avec l’assistance de l’IA. Le contenu scientifique et pédagogique n’a pas été rédigé par l’IA ; des ajustements de forme ont été faits (mise en page, tableaux, encadrés « Question » / « À noter », correction de quelques coquilles).
 
-Writing text or content: **No**
+**Génération de code : oui (partielle).** Configuration du site Quarto, thème graphique, modèles Word / PowerPoint et scripts de conversion.
 
-Text summarization or synthesis: **No**
+**Rédaction de textes : partielle.** Textes de navigation du site (page d’accueil, pages des jours, page des données, guide « Mettre à jour le cours »), reprenant les informations du programme du cours.
 
-Linguistic correction or rephrasing: **No**
+Génération d’idées ou de plans · Résumé ou synthèse · Traduction · Création de données synthétiques · Analyse automatisée de données · Génération d’illustrations scientifiques · Aide à la résolution de problèmes scientifiques : **non**.
 
-Text translation: **No**
+L’équipe enseignante a relu et reste responsable de l’ensemble du contenu publié.
 
-Computer code generation:
+**Auteur·e·s** : Grégory Giuliani, Carole Planque, Sébastien Chognard, Audrey Lambiel, Mona Bonnier
 
-Partial generation: **Yes**: Minor edits to adapt existing chunks of code into content used in this course. This includes for example going from static functions into loops, plotting functionalities or format libraries descriptions.
-
-Complete generation (code produced from start to finish by the tool based on instructions): **No**
-
-Creation of synthetic data from real data: **No**
-
-Data augmentation: **No**
-
-Automated data analysis (e.g., classification, clustering, visualization): **No**
-
-Generation of scientific illustrations or diagrams: **No**
-
-Assistance in solving a scientific problem (mathematical, physical, etc.): **No**
-
-
-
-**Authors**: Florian Franziskakis, Sébastien Biass, Grégory Giuliani
-
-**Date**: March 2026
+**Date** : janvier 2026

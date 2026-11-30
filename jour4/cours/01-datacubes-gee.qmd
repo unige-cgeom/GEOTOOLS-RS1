@@ -1,0 +1,302 @@
+---
+title: "Data cubes et Google Earth Engine"
+author: "Grégory Giuliani"
+categories: ["Jour 4", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/01-datacubes-gee/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 4 · Data cubes et Google Earth Engine"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 1.GEOTOOLS-RS DCGEE_2026.pdf -->
+
+## Data Cubes: Various implementations
+
+![](images/01-datacubes-gee/s002-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s002-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s002-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s002-4.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s002-5.jpg){fig-align="center" style="max-height:60vh"}
+
+EarthServer Open Data Cube E-sensing
+
+*<http://www.earthserver.eu*> *<http://www.opendatacube.org*>
+
+Google Earth Engine Microsoft Planetary Computer
+
+*<https://earthengine.google.com*> *<https://planetarycomputer.microsoft.com*>
+
+## Analysis Ready Data are key to reduce the burden on EO data users!
+
+:::: {.columns}
+::: {.column width="40%"}
+**Spending more time in analyzing data than searching & pre-processing data…**
+
+Giuliani G., Chatenoux B., Honeck E., Richard J.-P. (2018) Towards Sentinel 2 Analysis Ready Data: A Swiss Data Cube Perspective. *In:* *IGARSS 2018 - IEEE International Geoscience and Remote Sensing* *Symposium. Valencia (Spain). p. 8668-8671*
+:::
+::: {.column width="60%"}
+![](images/01-datacubes-gee/s003-1.png){fig-align="center"}
+:::
+::::
+
+## What are Data Cubes?
+
+Time-series multi-dimensional (space, time, data type) stack of spatially aligned pixels used for efficient and effective access and analysis.
+
+Courtesy of GeoScience Australia
+
+![](images/01-datacubes-gee/s004-1.jpg){fig-align="center" style="max-height:58vh"}
+
+## Latitude
+
+![](images/01-datacubes-gee/s005-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-3.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-4.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-5.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-6.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s005-7.png){fig-align="center" style="max-height:60vh"}
+
+Longitude
+
+A single time slice, similar to a standard **“scene”** can be used to assess a single point in Time
+
+Longitude Several time slices can be combined into one to form a “**Mosaic**”. This is often used to reduce clouds or create seasonal or annual Time images.
+
+Longitude
+
+**Time Series** analyses consider the variation Time of data over time to assess change
+
+Adapted from CEOS
+
+## Governments have national and international reporting commitments and obligations as well as national environmental programs.
+
+:::: {.columns}
+::: {.column width="60%"}
+They all **need information that is synoptic, consistent,** **spatially explicit**, sufficiently detailed to **capture** **anthropogenic impacts**, and national in scope.
+
+EO Data Cubes can provide the **long baseline required** **to determine trends, define present, and inform future**. This can fit these interests to inform programs and communities.
+:::
+::: {.column width="40%"}
+![](images/01-datacubes-gee/s006-1.jpg){fig-align="center"}
+![](images/01-datacubes-gee/s006-2.jpg){fig-align="center"}
+:::
+::::
+
+## What is the Google Earth Engine?
+
+![](images/01-datacubes-gee/s007-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s007-2.png){fig-align="center" style="max-height:60vh"}
+
+[A planetary-scale platform for Earth science data & analysis - https://earthengine.google.com](https://earthengine.google.com/)
+
+Google Earth Engine (GEE) is a cloud-based platform that delivers a **multi-petabyte catalog of satellite imagery** for planetary-scale analysis. It is a **large public repository of EO Analysis Ready Data**.
+
+You can also turn this **geospatial data into actionable insights** through the platform’s fast computations and 1000+ types of operators for analysis.
+
+::: {.source}
+Content adapted from: GISGeography; SpatialThoughts; Google
+:::
+
+## What is the Google Earth Engine?
+
+Google's cloud platform for easy petabyte-scale analysis
+
+**Data** **Browser-based IDE**
+
+An exhaustive catalog of Colocated data storage No software to download or keep up to date. All you remote sensing datasets, need is a modest internet including multispectral, connection. radar, aerial, climate, land cover, and vector.
+
+![](images/01-datacubes-gee/s008-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s008-2.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s008-3.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s008-4.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s008-5.png){fig-align="center" style="max-height:60vh"}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://earthengine.google.com/timelapse>
+:::
+::: {.column width="60%"}
+![](images/01-datacubes-gee/s009-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+[**Construction of Tehri**](https://earthengine.google.com/timelapse/#v=30.38861,78.48474,11.973,latLng&t=3.24) [**Dam 1991 - 2010**](https://earthengine.google.com/timelapse/#v=30.38861,78.48474,11.973,latLng&t=3.24)
+:::
+::: {.column width="60%"}
+![](images/01-datacubes-gee/s010-1.jpg){fig-align="center"}
+:::
+::::
+
+## A Multi-Petabyte Data Catalog {.smaller}
+
+Google Earth Engine contains an almost **incalculable amount of remote sensing data**. By exposing the data to users through APIs, the world is in your hands with the following:
+
+- 700+ public datasets (~ 100 datasets/year added)
+- 5+ million images
+- 4000+ new images every day
+- ~40 petabytes of data, growing daily (~ 1PB/month added)
+
+From land use to weather data, it’s through its vast (and growing) catalog of remote sensing data that you can see the world through a different lens. Here are some of the key datasets that you can access on this platform.
+
+- Landsat (30m)
+- Sentinel-2 (10-30m)
+- MODIS (250m daily)
+- Sentinel-1 (Radar)
+- Land cover
+- Weather and climate (NOAA)
+- and more
+
+Keep in mind that you can also work with private data through Google Earth Engine too.
+
+![](images/01-datacubes-gee/s011-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Data Catalog
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://developers.google.com/earth-engine/datasets>
+:::
+::: {.column width="60%"}
+![](images/01-datacubes-gee/s012-1.jpg){fig-align="center"}
+:::
+::::
+
+## What can GEE Do?
+
+Google Earth Engine tackles the challenge of open analysis in remote sensing with a **focus on getting results**. It’s able to avoid any bottlenecks because it’s able to adjust the size of its clusters based on how much demand there is for a data product.
+
+![](images/01-datacubes-gee/s013-1.png){fig-align="center" style="max-height:60vh"}
+
+## Geospatial Processing Functions {.smaller}
+
+Google Earth Engine contains more than **1000 data types and operators** to help lay a solid foundation for any type of remote sensing analysis. Here are some of the basic tools that you can perform analysis within Google Earth Explorer.
+
+In addition to these analysis tools, there are other specialty types of algorithms. For instance, cloud and shadow filtering algorithms help remove artifacts so you can focus your analysis on the Earth’s surface.
+
+But one of the most exciting areas of development in GEE is a shift to **machine learning algorithms and deep** **neural networks**. Already, you can leverage powerful AI tools to flex even more muscle in your analysis. Specifically, here are some of the machine learning tools available (SVM, Random forests, K-Means, …).
+
+![](images/01-datacubes-gee/s014-1.png){fig-align="center" style="max-height:30vh"}
+
+## GEE Fundamental elements
+
+- **Image,** The fundamental raster data type in Earth Engine.
+- **ImageCollection,** a stack or time-series of images.
+- **Geometry,** the fundamental vector data type in Earth Engine.
+- **Feature,** or a Geometry with attributes.
+- **FeatureCollection,** or a set of features.
+- **Reducer,** an object used to compute statistics or perform aggregations.
+- **Join,** or how to combine datasets based on time, location, or an attribute property.
+- **Array,** for multi-dimensional analyses.
+- **Charts,** for creating graphs.
+- **Apps,** for creatin applications without showing the code.
+
+![](images/01-datacubes-gee/s015-1.jpg){fig-align="center" style="max-height:49vh"}
+
+## GEE Fundamental concept
+
+![](images/01-datacubes-gee/s016-1.jpg){fig-align="center" .r-stretch}
+
+## Reducers {.smaller .scrollable}
+
+![](images/01-datacubes-gee/s017-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s017-2.png){fig-align="center" style="max-height:60vh"}
+
+Reducers are the way to aggregate data over time, space, bands, arrays and other data structures in Earth Engine. The ee.Reducer class specifies how data is aggregated. The Images in the reducers in this class can specify a simple statistic to use for the aggregation (e.g. minimum, maximum, mean, median, standard deviation, etc.), or a more complex summary of the input data (e.g. histogram, linear regression, list). Reductions may occur over **time** (imageCollection.reduce()), **space** (image.reduceRegion(), image.reduceNeighborhood()), **bands** (image.reduce()), or the **attribute space** of a FeatureCollection (featureCollection.reduceColumns() or FeatureCollection methods that start with aggregate_).
+
+Reducers take an input dataset and produce a single output.
+
+Reducer is applied per pixel across images
+
+Examples: calculating area; Convolutions (reduceNeighborhood); Zonal Statistics (reduceRegions); Statistics on Attribute Tables (reduceColumn); Raster to Vector conversion (reduceToVectors); Vector to Raster conversion (reduceToImage); Linear Regression (linearFit, linearRegression)
+
+## Reducers
+
+![](images/01-datacubes-gee/s018-1.jpg){fig-align="center" .r-stretch}
+
+## Get Started with Earth Engine {.smaller}
+
+**CREATE AN ACCOUNT:** First, you need a Google account. If you don’t have a Google account, you will need to create an account.
+
+**REGISTER FOR GOOGLE EARTH ENGINE:** Secondly, you will have to register for a GEE account by using the following signup page – <https://earthengine.google.com/signup>
+
+**FILL IN THE REGISTRATION FORM:** Third, you are required to fill in your name and explain how you will use the product. As mentioned before, GEE is completely free for research, education, or nonprofit use. During your registration, you will have to confirm that you are not using it for commercial use. If you do want to use it for commercial purposes, then you will have to provide background on this as well.
+
+Finally, you will get a **confirmation email** that you have successfully registered. The confirmation email will contain links to the GEE Explorer, Code Editor, and API reference guide.
+
+![](images/01-datacubes-gee/s019-1.png){fig-align="center" style="max-height:37vh"}
+
+## GEE Explorer {.smaller .scrollable}
+
+:::: {.columns}
+::: {.column width="55%"}
+[https://explorer.earthengine.google.com](https://explorer.earthengine.google.com/)
+
+The Google Earth Engine Explorer is a powerful tool that allows you to search through vast quantities of satellite imagery. There are two main sections in the GEE Explorer
+
+**DATA CATALOG:** gives you the familiar search interface that you are accustomed to through Google. You can either search by place or keyword. For example, if you want to find Sentinel data, just type it into the search bar and click enter. All of the available products will pop up in your search results. Simply, click the item for more information. If you want to add it to GEE Explorer, then click the button “Open in workspace”.
+
+**WORKSPACE:** allows users to visualize any datasets from the Data Catalog in a browser. After you add a dataset to your workspace, you will have to check that fits the appropriate time range for your data. In addition, you have the option to change the visualization from 1 band (greyscale) to 3 bands (RGB). Plus, you can adjust the color palette and opacity to best suit your needs. GEE Explorer also supports projections on the fly so you don’t have to work about projecting your data.
+:::
+::: {.column width="45%"}
+![](images/01-datacubes-gee/s020-1.jpg){fig-align="center"}
+:::
+::::
+
+## GEE Code Editor
+
+<https://developers.google.com/earth-engine/guides/playground> The Code Editor is an interactive window docked at the top of Google Earth Engine. Overall, it’s a good place to start because it provides a GUI to manipulate code and interact with data on a map. Altogether, it contains a window for coding, algorithms, and debugging. It is based on the JavaScript language.
+
+![](images/01-datacubes-gee/s021-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Powerful APIs
+
+**Javascript:** Web-based IDE for interactive analysis
+
+**Python:** Interactive and collaborative Jupyter Notebook environment via Google Colab
+
+**3rd Party Integrations:** QGIS, R ..
+
+![](images/01-datacubes-gee/s022-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-datacubes-gee/s022-2.jpg){fig-align="center" style="max-height:60vh"}
+
+## Python API
+
+[https://geemap.org](https://geemap.org/) You will likely use the Python API for anything you want to provide as a working tool for others. Because at the end of the day, you will want to produce applications without showing the code editor. So by using the Python API, you can show just the necessary tools for decision-makers and hide the code editor to avoid confusion.
+
+![](images/01-datacubes-gee/s023-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Documentation
+
+There is a ”Docs” tab in the interface that allows you to directly access to the documentation of any GEE objects.
+
+GEE has an extensive documentation on its ”Developers” site: <https://developers.google.com/earth-engine/>
+
+And of course many links are also provided in the principale documentation of the course
+
+![](images/01-datacubes-gee/s024-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## {.notitle}
+
+![](images/01-datacubes-gee/s025-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+gregory.giuliani@unige.ch gregory.giuliani@unepgrid.ch <http://www.unige.ch/envirospace/people/giuliani/>
+:::
+::: {.column width="60%"}
+![](images/01-datacubes-gee/s026-1.jpg){fig-align="center"}
+:::
+::::

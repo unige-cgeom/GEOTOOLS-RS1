@@ -1,0 +1,598 @@
+---
+title: "Structures raster et rehaussements d'images"
+author: "Grégory Giuliani"
+categories: ["Jour 2", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/01-rehaussements/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 2 · Structures raster et rehaussements d'images"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 1.GEOTOOLS-RS_Rehaussements_2026.pdf -->
+
+## Plan
+
+1. Quelques références et images en introduction
+2. Structures des fichiers images
+3. Rehaussements radiométriques (étirements d’histogrammes)
+4. Rehaussements géométriques (filtres)
+5. Compositions colorées
+
+Présentation ponctuée par 3 petits exercices à faire soi- même
+
+- Calcul de la taille d’une image pour une zone d’étude
+- Test de sensibilité aux couleurs de base (rouge, vert, bleu)
+- Reconnaissance des couleurs
+
+## Tutoriels {.smaller .scrollable}
+
+[**Ressources naturelles Canada**](https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-aer/tutoriel-notions-fondamentales-teledetection/9310) [Tutoriel: Notions fondamentales de télédétection](https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-aer/tutoriel-notions-fondamentales-teledetection/9310)
+
+[https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-](https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-aer/tutoriel-notions-fondamentales-teledetection/9310) [aer/tutoriel-notions-fondamentales-teledetection/9310](https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-aer/tutoriel-notions-fondamentales-teledetection/9310)
+
+=> pour les aspects de prétraitement et de rehaussement, voir notamment les chapitres: [4.2 Traitement numérique des images](https://www.rncan.gc.ca/cartes-outils-et-publications/imagerie-satellitaire-et-photos-aeriennes/tutoriel-notions-fondamentales-teledetection/analyse-et-interpretation-dimages/traitement-numerique-des-images/9280) [4.3 Traitement](https://www.rncan.gc.ca/cartes-outils-et-publications/imagerie-satellitaire-et-photos-aeriennes/tutoriel-notions-fondamentales-teledetection/analyse-et-interpretation-dimages/traitement/9404)
+
+[**National Aeronautics and Space Administration (NASA)**](https://earthdata.nasa.gov/learn/backgrounders/remote-sensing) [Learn](https://earthdata.nasa.gov/learn/backgrounders/remote-sensing)
+
+<https://earthdata.nasa.gov/learn/backgrounders/remote-sensing>
+
+[**ArcGIS Pro Image Analyst extension (ESRI)**](https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-arcgis-pro-image-analyst-extension-.htm) [Help](https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-arcgis-pro-image-analyst-extension-.htm)
+
+[https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-](https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-arcgis-pro-image-analyst-extension-.htm) [arcgis-pro-image-analyst-extension-.htm](https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-arcgis-pro-image-analyst-extension-.htm)
+
+::: {.source}
+Ressources naturelles CanadaTutoriel: Notions fondamentales de télédétection<https://www.rncan.gc.ca/cartes-outils-publications/imagerie-satellitaire-photos-aer/tutoriel-notions-fondamentales-teledetection/9310> National Aeronautics and Space Administration (NASA)Learn<https://earthdata.nasa.gov/learn/backgrounders/remote-sensing> ArcGIS Pro Image Analyst extension (ESRI)Help<https://pro.arcgis.com/en/pro-app/2.7/help/analysis/image-analyst/what-is-the-arcgis-pro-image-analyst-extension-.htm>
+:::
+
+## Des images rehaussées, la base pour leur interprétation…
+
+Sentinel-2 (10 mètres de résolution spatiale)
+
+[Madrid (11 janvier 2021)](https://www.esa.int/ESA_Multimedia/Images/2021/01/Madrid_snowbound#.YAQnm9qsCko.link) [Queensland (5 avril 2019)](https://www.esa.int/ESA_Multimedia/Images/2020/06/Colourful_Queensland_Australia#.YAWSJTzCsWs.link)
+
+![](images/01-rehaussements/s004-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s004-2.jpg){fig-align="center" style="max-height:60vh"}
+
+## … et pour la beauté de l’art
+
+**NASA**
+
+<https://eros.usgs.gov/image-gallery/earth-as-art>
+
+[**Susen Reuter, Photographer & Artist**](https://www.susenreuter.com/themen/geo-art/)
+
+<https://www.susenreuter.com/themen/geo-art/>
+
+![](images/01-rehaussements/s005-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s005-2.jpg){fig-align="center" style="max-height:60vh"}
+
+::: {.source}
+Susen Reuter, Photographer Artist<https://www.susenreuter.com/themen/geo-art/>
+:::
+
+## {.notitle}
+
+**STRUCTURES DE FICHIERS**
+
+## USGS EarthExplorerhttps://earthexplorer.usgs.gov/
+
+![](images/01-rehaussements/s007-1.jpg){fig-align="center" .r-stretch}
+
+::: {.source}
+<https://earthexplorer.usgs.gov/>
+:::
+
+## USGS EarthExplorer > fichiers Landsat 8 OLI & TIRS {.smaller}
+
+[Landsat 8 = deux capteurs :](https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide)
+
+- [Operational Land Imager (OLI) => 9 bandes spectrales (visible et infrarouge) => 9 images](https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide)
+- [Thermal Infrared Sensor (TIRS) => 2 bandes spectrales (infrarouge thermique) => 2 images](https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide)
+
+[Pré-traitements effectués par le fournisseur : Collection 2 (C2) Level 2 Science Product](https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide)
+
+B1 B2 B4 B5 B7 B10 B3 B6
+
+![](images/01-rehaussements/s008-1.jpg){fig-align="center" style="max-height:60vh"}
+
+::: {.source}
+Landsat 8 = deux capteurs :Operational Land Imager (OLI) => 9 bandes spectrales (visible et infrarouge) => 9 imagesThermal Infrared Sensor (TIRS) => 2 bandes spectrales (infrarouge thermique) => 2 imagesPré-traitements effectués par le fournisseur : Collection 2 (C2) Level 2 Science Product <https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide> <https://www.usgs.gov/media/files/landsat-8-collection-2-level-2-science-product-guide>
+:::
+
+## Traitements «Collection 2 (C2) Level 2 Science Product»
+
+- Images géoréférées
+- Images de réflectances et de températures de surface
+
+*“Landsat Surface Reflectance measures the fraction of incoming solar radiation reflected from*
+
+- Images d’évaluation de la qualité (couverture nuageuse, couverture neigeuse, etc.)
+
+![](images/01-rehaussements/s009-1.jpg){fig-align="center" style="max-height:58vh"}
+
+## Structure raster et codage des valeurs d’une image
+
+**Structure** **Quantité d’information** Nombre d’états possibles : 2n Matrice de cellules organisées en n lignes x *n = nombre de bits* m colonnes Chaque pixel est codé avec un certain nb de bits, en fonction du nombre de valeurs différentes à coder: Cellule = pixel (picture
+
+par ex. images 2 bits, 4 bits, 8bits, 10 bits, 16 bits (par ex. Landsat 8), 32 bits une image 8bits permet de stocker des valeurs allant de 0 à 255 (256 niveaux) une image 32 bits prend 4 fois plus de place qu’une image 8bits
+
+![](images/01-rehaussements/s010-1.jpg){fig-align="center" style="max-height:41vh"}
+
+## Digital numbers (comptes numériques)
+
+![](images/01-rehaussements/s011-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s011-2.jpg){fig-align="center" style="max-height:60vh"}
+
+- Les valeurs dans les fichiers images sources sont sans unités (échelles relatives 0-255, 0- 65536, selon le codage en bytes, entiers, …)
+    - Pour obtenir des grandeurs physiques comme des luminances, des réflectances, des températures il faut opérer des calibrations radiométriques (méthodes implémentées dans des logiciels tels que GRASS)
+
+Digital numbers (bytes, integers, …) calibration radiométrique
+
+Top of Atmosphere (TOA) Radiance TOA Reflectance TOA Brightness Temperature corrections atmosphériques
+
+<https://ch.mathworks.com/help/images/hyperspectral-data-correction.html>
+
+Surface Reflectance Surface Temperature
+
+::: {.source}
+<https://ch.mathworks.com/help/images/hyperspectral-data-correction.html>
+:::
+
+## Taille des fichiers
+
+:::: {.columns}
+::: {.column width="40%"}
+**LC81740382014044LGN00_MTL.txt** PANCHROMATIC_LINES = 15441 PANCHROMATIC_SAMPLES = 15121 REFLECTIVE_LINES = 7721 REFLECTIVE_SAMPLES = 7561 THERMAL_LINES = 7721 THERMAL_SAMPLES = 7561
+
+La taille de chaque image dépend du son codage (par ex. 8, 16, 32 bits) mais aussi de sa résolution spatiale.
+
+Par ex. la bande 8 de Landsat OLI (15m de résolution spatiale) est 4 x plus volumineuse que les autres bandes à 30m de résolution spatiale).
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s012-1.jpg){fig-align="center"}
+:::
+::::
+
+## Structures d’images multibandes
+
+:::: {.columns}
+::: {.column width="40%"}
+(par ex. les fichiers téléchargés de EarthExplorer) (souvent utilisée pour créer des images multibandes)
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s013-1.jpg){fig-align="center"}
+:::
+::::
+
+## Structures d’images multibandes
+
+Autres structures moins courantes
+
+![](images/01-rehaussements/s014-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## En-tête d’image (image header)
+
+L’en-tête d’une image permet d’en comprendre l’organisation (lignes, colonnes), le codage, la résolution et la référence spatiales, etc.
+
+**Image** **En-tête** (pixels avec chacun leur valeur) (description de l’image, métadonnée)
+
+![](images/01-rehaussements/s015-1.png){fig-align="center" style="max-height:43vh"}
+![](images/01-rehaussements/s015-2.png){fig-align="center" style="max-height:43vh"}
+
+## En-tête d’image – Métadonnées Landsat (.MTL)
+
+![](images/01-rehaussements/s016-1.jpg){fig-align="center" .r-stretch}
+
+## En-tête d’image – autres exemples
+
+![](images/01-rehaussements/s017-1.png){fig-align="center" .r-stretch}
+
+## Coordonnées géographiques
+
+:::: {.columns}
+::: {.column width="60%"}
+x = n° de colonne d’un pixel dans l’image y = n° de ligne d’un pixel dans l’image x’ = coordonnée X dans le système de coordonnées de référence y’ = coordonnée Y dans le système de coordonnées de référence
+
+La fonction linéaire permet de transformer les lignes/colonnes (repère xy dans l’exemple ci-contre) en coordonnées de la carte (repère x’y’).
+
+A noter: l’inversion du sens des coordonnées y (y’ est inversé par rapport à y).
+:::
+::: {.column width="40%"}
+![](images/01-rehaussements/s018-1.png){fig-align="center"}
+:::
+::::
+
+## Coordonnées géographiques
+
+Possibilité d’indiquer la fonction de transformation des coordonnées au moyen d’un fichier «World» accompagnant le fichier image de base .tif > .tfw, .jpg > .jpw, .bil > .blw
+
+Ce fichier «World» contient simplement les 6 paramètres A B C D E F de la fonction linéaire:
+
+<http://desktop.arcgis.com/fr/arcmap/10.3/manage-data/raster-and-images/world-files-for-raster-datasets.htm>
+
+![](images/01-rehaussements/s019-1.png){fig-align="center" style="max-height:51vh"}
+
+## Format GEOTIFF {.smaller .scrollable}
+
+GeoTIFFUn standard permettant d’ajouter des informations de géoréférencement aux métadonnées d’une image TIFF (projection, système de coordonnées, …).Ces informations sont définies sous forme de tags (par ex. ImageWidth, ImageLength, BitsPerSample, Projection, ProjLinearUnits, …<https://www.ogc.org/standards/geotiff>Permet d’ouvrir un fichier TIF (GeoTIFF) dans un logiciel SIG avec une géoréférence adéquate.La géoréférence est inclue dans le fichier TIF, pas besoin d’un fichier séparé.
+
+[**GeoTIFF**](https://www.ogc.org/standards/geotiff)
+
+[Un standard permettant d’ajouter des informations de géoréférencement aux métadonnées d’une](https://www.ogc.org/standards/geotiff) [image TIFF (projection, système de coordonnées, …).](https://www.ogc.org/standards/geotiff)
+
+[Ces informations sont définies sous forme de tags (par ex. ImageWidth, ImageLength,](https://www.ogc.org/standards/geotiff) [BitsPerSample, Projection, ProjLinearUnits, …](https://www.ogc.org/standards/geotiff)
+
+<https://www.ogc.org/standards/geotiff>
+
+[Permet d’ouvrir un fichier TIF (GeoTIFF) dans un logiciel SIG avec une géoréférence adéquate.](https://www.ogc.org/standards/geotiff) [La géoréférence est inclue dans le fichier TIF, pas besoin d’un fichier séparé.](https://www.ogc.org/standards/geotiff)
+
+![](images/01-rehaussements/s020-1.jpg){fig-align="center" style="max-height:44vh"}
+
+## {.notitle}
+
+**REHAUSSEMENTS RADIOMÉTRIQUES** **(ETIREMENTS D’HISTOGRAMMES)**
+
+## Histogramme
+
+L’histogramme est une représentation graphique de la distribution d’une variable:
+
+- Axe X : valeur de la variable (salaire en \$ par employé dans l’exemple ci- dessous)
+- Axe y : fréquence (nombre) d’observation (nombre d’employé par classes de salaire)
+
+Dans le cas d’une image satellite, la variable est la valeur numérique des pixels (par ex. sur une échelle 0-255) et la fréquence concerne le nombre de pixels par (groupe de) valeurs.
+
+![](images/01-rehaussements/s022-1.jpg){fig-align="center" style="max-height:47vh"}
+
+::: {.source}
+<https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch9/histo/5214822-fra.htm> <https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch9/histo/5214822-fra.htm>
+:::
+
+## Histogramme d’une image Landsat 5 (16bits, signed integers)
+
+:::: {.columns}
+::: {.column width="40%"}
+Nb de pixels
+
+Valeur des pixels
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s023-1.png){fig-align="center"}
+:::
+::::
+
+## Etirement linéaire de l’histogramme - étapes
+
+![](images/01-rehaussements/s024-1.png){fig-align="center" style="max-height:41vh"}
+
+bornes de l’étirement
+
+1.Déterminer l’étendue où se concentrent la plupart des valeurs => bornes de l’étirement:
+
+- Visuellement, en regardant l’histogramme
+  - Mathématiquement, par ex.
+    - Valeurs minimum et maximum de l’image
+    - Valeurs entre lesquelles se trouvent le 95% des pixels (seuils de 2.5% des valeurs les plus faibles et 2.5% des valeurs les plus élevées) 2.Déterminer le nombre de niveaux souhaités en sortie (en général 256 niveaux, en lien avec les capacités de restitution de l’écran) 3.Appliquer une fonction de transformation des valeurs (passage de n niveaux en entrée à 256 niveaux en sortie)
+
+::: {.source}
+Valeur des pixels
+:::
+
+## Etirement linéaire de l’histogramme
+
+![](images/01-rehaussements/s025-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s025-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s025-3.jpg){fig-align="center" style="max-height:60vh"}
+
+Fonctions d’étirement linéaire (avec bornes)
+
+## Egalisation de l’histogramme
+
+:::: {.columns}
+::: {.column width="40%"}
+Objectif de l’égalisation : tenter d’«aplatir» l’histogramme => chaque valeur dans l’image de sortie aura le même nombre de pixels
+
+LANDSAT 8, OLI, P = 174, R = 38, band 4, 13-02-2014
+
+Nb de pixels
+
+Valeur des pixels
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s026-1.png){fig-align="center"}
+:::
+::::
+
+## Egalisation de l’histogramme
+
+:::: {.columns}
+::: {.column width="30%"}
+Egalisation = effet généralement très contrastant (peut parfois être trop contrastant)
+:::
+::: {.column width="70%"}
+![](images/01-rehaussements/s027-1.png){fig-align="center"}
+:::
+::::
+
+## Spécification (ou correspondance) d’histogramme
+
+L’égalisation d’histogramme permet d’ajuster les histogrammes de deux images prises à des dates différentes (avec des conditions d’éclairement différentes dues à la saison, la météo, …)
+
+Exemple d’usage: création de mosaïques d’images
+
+Les histogrammes de valeurs Les histogrammes sont ajustés différent d’une image à l’autre les uns aux autres (suppression (effets de couture) des effets de couture)
+
+<https://desktop.arcgis.com/fr/arcmap/10.3/manage-data/raster-and-images/what-is-a-mosaic.htm>
+
+![](images/01-rehaussements/s028-1.jpg){fig-align="center" style="max-height:45vh"}
+
+## Spécification (ou correspondance) d’histogramme
+
+:::: {.columns}
+::: {.column width="40%"}
+Méthode: faire
+
+a) histogramme de l’image à modifier b) histogramme de référence
+
+correspondre les histogrammes cumulés des 2 images
+
+c) histogramme cumulé de l’image à modifier d) histogramme cumulé de référence
+
+e) une valeur dans l’image à modifier: 6 f) valeur correspondante dans l’histogramme de référence: 2
+
+**Transformation des valeurs**
+
+g) histogramme de l’image modifiée
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s029-1.png){fig-align="center"}
+:::
+::::
+
+::: {.source}
+Valeur dans Valeur dans Nb l'image à modifierl'image modifiéepixels 5 1 1 6 2 2
+:::
+
+## {.notitle}
+
+**REHAUSSEMENTS GÉOMÉTRIQUES** **(FILTRES)**
+
+## Filtres – noyau de convolution
+
+La valeur d’entrée (en vert) est transformée en fonction de ses voisins.
+
+Dans cet exemple, le résultat (en rouge) est le produit d’un calcul de la moyenne:
+
+(40 + 30 + 32 + 38 + 49 + 49 + 34 + 33 + 35) / 9 = **37.8**
+
+Remarques
+
+- Décision à prendre pour le traitement des pixels de bord (par ex. moyenne de 4 valeurs pour les coins)
+- La valeur résultante est un nombre à virgule => stockage en type «réel» ou conversion en type «byte»
+
+![](images/01-rehaussements/s031-1.jpg){fig-align="center" style="max-height:50vh"}
+
+## Filtres «passe-bas» - moyenne, mode
+
+image originale (bytes) image filtrée (réels) filtre « moyenne »
+
+37.8 = 40/9 + 30/9 + 32/9 + 38/9 + 49/9 + 49/9 + 34/9 + 33/9 + 35/9
+
+image originale (bytes) image filtrée (entiers) filtre « mode »
+
+49 = la valeur la plus fréquente parmi les 9 pixels du filtre
+
+![](images/01-rehaussements/s032-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s032-2.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s032-3.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s032-4.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s032-5.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s032-6.png){fig-align="center" style="max-height:60vh"}
+
+## Filtres «passe-bas» - moyenne, médian
+
+:::: {.columns}
+::: {.column width="40%"}
+La différence entre les filtres "moyenne" et "médian" est illustrée par la **Erreur !** **Source du renvoi introuvable.** ci- contre :
+
+**\1. Image originale**
+**\2. Image filtrée « moyenne »**
+**\3. Image filtrée « médian »**
+
+On constate que le filtre médian lisse les valeurs à gauche et à droite de la bordure tout en conservant mieux cette dernière que le filtre "moyenne" qui a tendance a estomper les limites entre les objets.
+:::
+::: {.column width="60%"}
+![](images/01-rehaussements/s033-1.png){fig-align="center"}
+:::
+::::
+
+## Autres filtres
+
+![](images/01-rehaussements/s034-1.jpg){fig-align="center" .r-stretch}
+
+## Filtres
+
+:::: {.columns}
+::: {.column width="45%"}
+Combinaison de filtres
+
+- Non directionnels (Laplace)
+- Directionnels
+
+Interprétation géologique des linéaments en termes de failles et de bassins sédimentaires (recherche pétrolifère)
+
+Sabins F. (1987), Remote sensing : principles and interpretation, New York : Freeman
+:::
+::: {.column width="55%"}
+![](images/01-rehaussements/s035-1.png){fig-align="center"}
+:::
+::::
+
+::: {.source}
+E. COMBINAISON IMAGES B-C-D F. INTERPRETATION VISUELLE DE L’IMAGE E
+:::
+
+## {.notitle}
+
+**COMPOSITIONS COLORÉES**
+
+## Vision humaine des couleurs
+
+**Physiologie**
+
+- Photorécepteurs de la couleur dans la rétine = cônes
+- Trois types de cônes sensibles à des longueurs d’onde entre 400 et 700 nm (correspondantes aux couleurs rouge orangé, vert et bleu violet)
+
+<https://askabiologist.asu.edu/rods-and-cones>
+
+- Codage informatique des couleurs **rouge**, **vert**, **bleu** (**RVB**, **RGB** en anglais) basé sur ces 3 couleurs primaires
+
+**Perception**
+
+- L’humain perçoit la lumière en termes de couleur, pureté et intensité
+- Codage informatique des couleurs **teinte**, **saturation**, **valeur** (**TSV**) est basé sur ces 3 notions de perception
+
+![](images/01-rehaussements/s037-1.jpg){fig-align="center" style="max-height:31vh"}
+
+## Modèles colorimétriques
+
+modèles mathématiques de représentation des couleurs
+
+Synthèse additive Synthèse soustractive
+
+Ajout de couleurs à partir du noir (absence de Retrait de couleurs à partir du blanc (lumière du lumière), par ex. écrans, projecteurs soleil ou d’ampoules), par ex. imprimantes
+
+Modèle RVG (Rouge Vert Bleu) Modèle CMJN (Cyan Magenta Jaune Noir)
+
+<https://99designs.fr/blog/conseils-design/la-theorie-des-couleurs/>
+
+![](images/01-rehaussements/s038-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s038-2.jpg){fig-align="center" style="max-height:60vh"}
+
+::: {.source}
+composante noire nécessaire car la soustraction CMJ donne un noir imparfait <https://99designs.fr/blog/conseils-design/la-theorie-des-couleurs/>
+:::
+
+## Modèle Teinte Saturation Valeur
+
+![](images/01-rehaussements/s039-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s039-2.jpg){fig-align="center" style="max-height:60vh"}
+
+Modèle colorimétrique permettant de décrire les couleurs d’une manière proche de la perception humaine.
+
+Disponible dans les systèmes informatiques de visualisation (par ex. Adobe, MS-Office)
+
+## De n canaux (du satellite) à 3 couleurs primaires (de l’écran)
+
+![](images/01-rehaussements/s040-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s040-2.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s040-3.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s040-4.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s040-5.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s040-6.png){fig-align="center" style="max-height:60vh"}
+
+Capteurs des satellitesn canaux
+
+3 couleurs primaires
+
+**R** **V** **B**
+
+## Compositions colorées
+
+Exemple canaux Landsat-5 TM
+
+1. Choix de 3 canaux d’intérêt
+
+**B**
+
+**R**
+
+2. Rehaussements géométriques (filtres) - optionnel
+3. Rehaussements radiométriques (étirements d’histrogrammes)
+4. Attribution des 3 canaux à une des couleurs de base RVB, par ex:
+
+**V**
+
+band 3 - green => **B** band 4 - near infrared => **R** band 5 – short-wave infrared => **V**
+
+5. Superposition des 3 images colorées RVB
+
+![](images/01-rehaussements/s041-1.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-2.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-3.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-4.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-5.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-6.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-7.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-8.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-9.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-10.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-11.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-12.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-13.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-14.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-15.png){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s041-16.png){fig-align="center" style="max-height:60vh"}
+
+::: {.source}
+canal 3 brut can. 3 (étirement linéaire) can. 3 (égalisation de l’histogramme) canal 4 brut can. 4 (étirement canaux 4 5 3 linéaire) (étirement linéaire) <https://www.usgs.gov/media/images/landsat-4-5-tm-and-landsat-7-etm-bands-and-their-uses><https://www.usgs.gov/media/images/landsat-4-5-tm-and-landsat-7-etm-bands-and-their-uses> can. 4 (égalisation canaux 4 5 3 de l’histogramme) (égalisation) canal 5 brut can. 5 (étirement linéaire) can. 5 (égalisation de l’histogramme)
+:::
+
+## 6 canaux Landsat TM = 120 combinaisons RVB possibles
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/01-rehaussements/s042-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+Combinaisons des canaux Landsat 5 TM 1,2,3,4,5,7
+
+(résolution spatiale : 30m)
+
+Pourquoi 120 combinaisons? **R** => choix possible entre 6 canaux **V** => choix possible entre 5 canaux (un premier canal ayant été attribué au **R**) **B** => choix possible entre 4 canaux (2 canaux déjà attribués au **R** et au **V**)
+
+**R G B** = 6x5x4 = 120 combinaisons possibles
+:::
+::::
+
+## Composition colorée multitemporelle
+
+Chaque année est colorée dans Les 3 images **R V B** sont combinées pour Images NDVI (indice de végétation) une des couleurs de base **R V B** produire une composition multicolore Blanc = végétation dense
+
+1995
+
+1988
+
+1984
+
+![](images/01-rehaussements/s043-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Fusion d’images {.smaller}
+
+[Image panchromatique haute résolution + image couleurs basse résolution](http://www.geosage.com/highview/imagefusion.html)
+
+<http://www.geosage.com/highview/imagefusion.html>
+
+Images
+
+1.Un image à haute résolution spatiale panchromatique (PAN) 2.Une image couleurs (par ex. canaux dans le spectre visible), à basse résolution spatiale 3.Image fusionnée, à haute résolution spatiale
+
+Fusion via le modèle TSV
+
+- Conversion de RGB en TSV
+    - Remplacement du canal V par Pan
+    - Conversion de TSV en RGB
+
+[Brovey pan sharpening](https://grass.osgeo.org/grass76/manuals/i.pansharpen.html)
+
+manuel GRASS i.pansharpen <https://grass.osgeo.org/grass76/manuals/i.pansharpen.html>
+
+![](images/01-rehaussements/s044-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-rehaussements/s044-2.png){fig-align="center" style="max-height:60vh"}
+
+::: {.source}
+Image panchromatique haute résolution + image couleurs basse résolution<http://www.geosage.com/highview/imagefusion.html> Brovey pan sharpeningmanuel GRASS i.pansharpen <https://grass.osgeo.org/grass76/manuals/i.pansharpen.html>
+:::

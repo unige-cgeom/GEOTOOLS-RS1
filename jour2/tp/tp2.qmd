@@ -1,0 +1,617 @@
+---
+title: "TP2 — Compositions colorées, rehaussements et indices spectraux"
+subtitle: "Visualiser, manipuler et préparer les données"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-27
+date-format: "D MMMM YYYY"
+categories: ["Jour 2", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+{{< include ../../_partials/_problematique.qmd >}}
+
+Lors du TP précédent, vous avez appris :
+
+-   Où et comment accéder aux données satellitaires nécessaires pour répondre à cette question
+
+-   Comment assembler ces données sous forme de mosaïques couvrant l’aire d’étude
+
+Il s’agit désormais de **visualiser, manipuler et préparer ces données** afin de pouvoir les analyser et commencer à en extraire de l’information pertinente.
+
+Ce TP est structuré en deux parties.
+
+Dans un premier temps, nous verrons comment **visualiser des images satellitaires dans ArcGIS Pro**. Nous apprendrons à créer différentes **compositions colorées** à partir des bandes spectrales, dans le but de faire ressortir certains types de surfaces (végétation, sols nus, zones urbanisées, eau) et de réaliser une première analyse exploratoire. Cette étape vise à développer une lecture critique et interprétative des images, basée sur l’observation visuelle.
+
+Dans un second temps, et afin de répondre plus précisément à notre objectif d’identification des surfaces naturelles, nous aborderons le **calcul d’indices multispectraux**. Ces indices, obtenus par la combinaison mathématique de plusieurs bandes spectrales, permettent de mettre en évidence certaines propriétés des surfaces, en particulier la présence et l’état de la végétation. Ils constituent une étape clé dans la préparation des données en vue d’analyses quantitatives et cartographiques.
+
+**Tout au long du TP, vous trouverez des questions afin d’aiguiller votre réflexion. Prenez le temps de réfléchir et de vous assurer que vous savez y répondre, cela vous sera utile pour votre examen final.**
+
+## Objectifs
+
+-   Apprendre à visualiser la donnée sur ArcGIS Pro
+
+-   Savoir comment manipuler et analyser les données spectrales
+
+-   Comprendre les concepts suivants :
+
+    -   Bandes spectrales
+
+    -   Canaux RGB
+
+    -   Composition colorée et composite
+
+    -   Rehaussement des couleurs/contrastes
+
+    -   Rehaussement géométrique
+
+    -   Comportement spectral des objets
+
+    -   DN, radiance et réflectance
+
+    -   Indices spectraux
+
+## Avant de commencer
+
+::: {.callout-important title="Rappel"}
+Dans les TP de ce cours, et de manière générale en géomatique, il est primordial de bien gérer son espace de travail, afin de retrouver vos données d’une séance à l’autre.
+:::
+
+Nous vous conseillons :
+
+-   De créer un dossier de travail général pour ce cours, par exemple « GEOTOOLS_RS »
+
+-   De créer un sous-dossier, par exemple « data », avec vos données brutes (les images satellitaires que vous allez télécharger puis utiliser pour vos analyses)
+
+-   De toujours donner des noms explicites à vos fichiers et d’éviter les espaces (utilisez « \_ » ou «-») et caractères spéciaux/accents dans leur nom
+
+N’oubliez pas que le disque H:/ est un drive auquel vous avez accès depuis n’importe quel ordinateur, en vous connectant simplement sur votre session. Cependant, il arrive que ArcGIS bug lorsque l’on ne travaille pas en local (c’est-à-dire lors que les fichiers avec lesquels vous travaillez sont enregistrés sur le disque dur de votre machine). Une alternative est de travailler sur le disque C:/ de l’ordinateur. Attention, celui-ci :
+
+-   Est propre à la machine que vous utilisez. Ainsi, si vous allez sur une autre machine, vous ne retrouverez pas vos dossiers
+
+-   Est effacé régulièrement
+
+Dans tous les cas, une bonne pratique est de sauvegarder régulièrement son travail sur un disque dur ou une clé USB.
+
+### Rouvrir votre projet ArcGIS
+
+1.  Rendez-vous dans votre dossier de travail GEOTOOLS_RS puis dans le dossier TP_GEOTOOLS_RS
+
+2.  Ouvrez le projet ArcGIS en double cliquant sur le fichier de projet ArcGIS.
+
+### Rappel : Créer une connexion au dossier contenant vos données
+
+Dans le TP 1 vous avez déjà dû créer une connexion aux dossiers de travail. Pour rappel, pour créer une connexion au dossier contenant vos données.
+
+3.  Dans la fenêtre ‘Catalog’ à droite, vérifiez que vous êtes bien sur l’onglet ‘Project’, puis clic droit sur ‘Folders’ \> ‘Add Folder Connection’
+
+![](images/tp2/fig01.png){width="60%"}
+
+4.  Naviguez vers le dossier de votre choix (par exemple ‘data’), sélectionnez-le et confirmez.
+
+5.  Dépliez l’onglet ‘Folders’, vous verrez apparaître le dossier contenant votre projet ArcGIS, ainsi que le dossier que vous venez de lier. Vous pouvez déplier ce dossier afin d’afficher la liste des fichiers qu’il contient. Dans l’exemple ci-dessous, le dossier ‘data’ contient des sous-dossiers avec notre aire d’étude, les images Landsat et Sentinel que vous avez téléchargé hier, ainsi que les mosaïques que vous avez créées.
+
+N.B. : si certaines données ne s’affichent pas, il est possible que vous deviez rafraichir la connexion en faisant un clic droit sur le dossier et en sélectionnant ‘Refresh’.
+
+### Rappel : Afficher des rasters dans un projet ArcGIS
+
+Les couches présentes dans votre dossier de la fenêtre ‘Catalog’ peuvent être rajoutées dans un projet ArcGIS par un simple glisser-déposer de la couche sur la carte centrale.
+
+6.  Déroulez le contenu du dossier où sont stockées les mosaïques des bandes **Landsat.**
+
+7.  Tout en maintenant la touche ‘ctrl’ appuyée, sélectionnez les mosaïques que vous avez réalisé pour les bandes **B02, B03, B04, B05 et B06 Landsat** en cliquant sur chacune d’entre elles, puis glissez-déposez-les sur la carte du monde. Si ArcGIS vous demande de construire des pyramides, sélectionnez ‘yes’.
+
+8.  Pour une raison purement pratique pour le reste de l’exercice, cliquer une fois sur le nom de chaque couche et supprimé le ‘.tif’ de son nom.
+
+Les couches s’affichent dans la fenêtre ‘Contents’ à gauche. Elles sont classées, de haut en bas, en fonction de leur ordre d’affichage sur la carte du monde. Tout en bas, nous retrouvons les basemap par défaut de ArcGIS. Ici, la bande 6 est affichée par-dessus les autres, c’est donc la seule que nous voyons actuellement.
+
+Il est possible de cocher et de décocher une couche pour respectivement l’afficher ou la cacher. Il est également possible de faire glisser les couches les unes par rapport aux autres pour modifier l’ordre d’affichage.
+
+![](images/tp2/fig02.jpg)
+
+9.  Changer l’ordre d’affichage afin que l’ordre soit le suivant, de haut en bas : bande 2, 3, 4, 5 et 6 et basemaps.
+
+Il est possible de cliquer sur la carte du monde pour connaitre la valeur spécifique des pixels à l’endroit du clic. Une fenêtre s’ouvre alors, affichant la valeur du pixel pour la couche la plus haute dans l’ordre d’affichage des couches.
+
+![](images/tp2/fig03.png){width="50%"}
+
+::: {.callout-tip title="Question" icon=false}
+Pourquoi la valeur d’un pixel situé dans les parties noires/sombres sont-elles proches de 0 ?
+:::
+
+10. Pour avoir plus d’information sur un raster, vous pouvez ouvrir les propriétés du raster désiré en faisant un clic-droit sur le nom de la couche, puis en sélectionnant ‘Properties’. Une fenêtre s’ouvre. Explorez les différents onglets.
+
+![](images/tp2/fig04.png){width="60%"}
+
+::: {.callout-tip title="Question" icon=false}
+Quelle est la résolution du raster ? À quoi correspond le nombre de colonnes et de lignes indiqué ? Quel est son système de coordonnées de référence ? Quelles sont les coordonnées de son emprise ?
+:::
+
+11. Répétez l’opération pour les bandes **B02, B03, B04, B05, B08, B11, B12** **Sentinel 2** (à partir de l’étape 7).
+
+![](images/tp2/fig05.jpg){width="85%"}
+
+::: {.callout-tip title="Question" icon=false}
+Quelles différences remarquez-vous entre les propriétés des images Landsat 8 et Sentinel 2 ?
+:::
+
+**Toutes ces étapes sont importantes pour être sûr de savoir avec quoi nous travaillons et pour s’assurer d’avoir un environnement de travail clair et opérationnel.**
+
+## Partie 1 – Rehaussement, compositions colorées, comportement spectral
+
+### 1. Clipper les couches raster
+
+Pour la suite de l’exercice, nous allons effectuer un clip de nos rasters afin de nous focaliser sur une zone d’intérêt plus petite, en l’occurrence autours du centre-ville du canton de Genève. De cette manière, nous diminuons la taille des rasters avec lesquels nous allons travailler, ce qui rend plus rapide les analyses.
+
+**NB: Avant toutes choses, assurez-vous que le système de coordonnées de votre projet est bien le même que celui de vos couches. Pour cela clic droit sur Map dans le panel de gauche \> Properties \> Coordinate Systems \> Sélectionner ‘WGS 1984 UTM Zone 31N'**
+
+La première étape est de créer une couche vecteur contenant le rectangle qui va servir pour le clip, avant de le dessiner.
+
+12. Cliquez sur l’onglet global du projet ‘Analysis’ (dans la bande en haut de la fenêtre ArcGIS), puis sélectionnez ‘Tools’ dans la rubrique ‘Geoprocessing’.
+
+![](images/tp2/fig06.png){width="45%"}
+
+13. Une fenêtre ‘Geoprocessing’ s’ouvre dans le panneau de droite. Dans la barre de recherche, entrez ‘Create Feature Class’ et sélectionnez cet outil.
+
+![](images/tp2/fig07.png){width="45%"}
+
+14. Donnez un nom explicit à votre ‘Feature Class’, par exemple ‘RegionOfInterest’, et dans le menu déroulant de la rubrique ‘Coordinate System’, sélectionnez l’une des couches raster Landsat B2 à B5. ArcGIS sélectionnera automatiquement le système de projection utilisé par votre couche raster.
+
+N.B. : Sous ‘Feature Class Location’, vous pouvez modifier le lieu où votre ‘Feature Class’ sera enregistrée, qui est par défaut la geodatabase liée à votre dossier de projet ArcGIS (ici ‘TP_GEOTOOLS_RS.gdb’) : vous pouvez modifier le chemin d’accès, par exemple en entrant celui de votre dossier de données ‘data’. De cette manière, vous pourrez réutiliser cette couche ‘RegionOfInterest’ plus tard dans les autres TP beaucoup plus facilement.
+
+![](images/tp2/fig08.png){width="40%"}
+
+15. Cliquez sur ‘Run’
+
+16. Dans l’onglet global ‘Edit’, cliquez sur ‘Create’ dans la rubrique ‘Features’.
+
+![](images/tp2/fig09.png){width="55%"}
+
+17. Une fenêtre ‘Create Features’ s’ouvre à droite. Cliquez sur votre nouvelle couche ‘RegionOfInterest’. Une série d’icônes s’affiche directement en dessous. Cliquez sur le rectangle.
+
+![](images/tp2/fig10.png){width="65%"}
+
+18. Dessinez un rectangle centré sur le centre-ville de Genève/le bout du Lac, en englobant la campagne genevoise mais en évitant d’inclure des nuages dans la zone. Il est possible de modifier la symbologie de la couche et modifier la transparence du rectangle afin de mieux visualiser la zone d’intérêt choisie (clic-droit sur RegionOfInterest dans le panneau content \> Symbology \> Symbol \> Properties \> Color properties).
+
+![](images/tp2/fig11.png){width="65%"}
+
+19. Nous pourrions nous arrêter là, mais afin d’avoir toutes et tous la même aire d’étude pour le reste de l’analyse, nous allons modifiez notre polygone. Dans l’onglet global ‘Edit’, sous ‘Tools’, sélectionnez ‘Edit Vertices’.
+
+![](images/tp2/fig12.png){width="60%"}
+
+20. Assurez-vous que les unités affichées de votre projet sont bien en mètre. Pour cela, tout en bas de votre écran cliquez sur ‘Map display units’ et sélectionnez ‘Meters’.
+
+![](images/tp2/fig13.jpg){width="65%"}
+
+21. Un tableau apparait avec les coordonnées x et y de chaque point de votre polygone. Si vous sélectionnez une ligne, le coin en question s’illumine en vert clair. Changez les coordonnées pour celles-ci (attention, ces coordonnées sont valides pour le système de projection **EPSG 32631**), puis cliquez sur l’icône indiqué pour valider.
+
+| Point | X (mètres) | Y (mètres) |
+|---|---:|---:|
+| 1 | 728’560.00 | 5’132’610.00 |
+| 2 | 756’420.00 | 5’132’610.00 |
+| 3 | 756’420.00 | 5’113’410.00 |
+| 4 | 728’560.00 | 5’113’410.00 |
+
+![](images/tp2/fig14.jpg){width="85%"}
+
+22. **Sauvegardez le polygone** que vous venez de dessiner en cliquant sur ‘Save’ dans l’onglet global ‘Edit’, rubrique ‘Manage Edits’, et en cliquant sur ‘Yes’. Attention : ce bouton est différent du bouton de sauvegarde générale du projet ArcGIS.
+
+![](images/tp2/fig15.png){width="65%"}
+
+23. Désélectionnez la couche vecteur en cliquant sur ‘Clear’ dans l’onglet ‘Selection’.
+
+![](images/tp2/fig16.png){width="65%"}
+
+24. Retournez dans le panneau ‘Geoprocessing’ (à droite) et cherchez maintenant l’outil ‘Clip Raster’.
+
+![](images/tp2/fig17.png){width="40%"}![](images/tp2/fig18.png){width="35%"}
+
+25. Faites un clic-droit sur l’outil, et sélectionnez ‘Batch’, puis cliquez sur ‘Next’. Cet outil nous permettra de clipper tous nos rasters d’un coup par la même zone d’intérêt.
+
+26. Sélectionnez les rasters que vous souhaitez clipper en cliquant sur l’icône en forme de flèche à droite de ‘Batch Input Raster’. Si vous souhaitez ajouter des couches non-ouvertes dans ArcGIS, cliquez sur l’icône dossier à côté du champs vide de ‘Batch Input Raster’.
+
+27. L’outils batch nous permet d’écrire les noms de fichier de sortie de façon générique. On aimerait garder le nom du fichier afin de se souvenir de la couche initiale et y ajouter ‘\_clipped’ afin de garder une trace de la transformation effectuée. Pour cela on indique %Name%\_clipped dans ‘Output Raster Dataset’. **Attention de ne pas toucher au reste du chemin d’accès du fichier !!**
+
+28. Dans ‘Output Extent’, sélectionnez votre couche ‘RegionOfInterest’. Les coordonnées du rectangle servant au clip seront automatiquement remplies. Terminez en cliquant sur ‘Run’. Cette étape peut prendre un peu de temps.
+
+29. Les nouvelles couches clippées sont automatiquement ajoutées à la carte. Vous pouvez supprimer les anciennes couches non clippées de la carte ainsi que la couche contenant la zone d’intérêt, en les sélectionnant et en appuyant sur ‘Delete’.
+
+30. Vous pouvez aussi supprimer les couches clippées pour les bandes Sentinel, que nous utiliserons seulement après dans la partie 2. Vous les retrouvez dans votre géodatabse dans le panneau ‘Catalog’ en allant sous ‘Folders’ \> ‘TP_GEOTOOLS_RS’ \> TP_GEOTOOLS_RS.gdb’
+
+![](images/tp2/fig19.png){width="45%"}
+
+### 2. Afficher les histogrammes des couches
+
+Nous avons donc limité les bandes à notre aire d’intérêt. À présent, nous allons voir quelques **méthode de rehaussement** des images affichées sur ArcGIS afin de **mieux les visualiser**.
+
+31. Pour afficher l’histogramme d’une couche raster, effectuez un clic droit sur celle-ci dans la fenêtre ‘Contents’ puis sélectionnez ‘Create Chart’ et ‘Histogram’.
+
+32. Dans la fenêtre ‘Chart Properties’ à droite, sélectionnez ‘Band_1’ dans le menu déroulant ‘Number’.
+
+![](images/tp2/fig20.jpg){width="85%"}
+
+::: {.callout-tip title="Question" icon=false}
+Que représente cet histogramme ? A quoi correspondent les valeurs de Band_1 ?
+:::
+
+33. Fermez le graphique pour continuer l’exercice.
+
+### 3. Égalisation des histogrammes
+
+ArcGIS procède à une égalisation automatique des histogrammes pour vous, dès que vous importez la couche dans la carte du monde. Cependant, il est intéressant d'observer quel serait le résultat si cette égalisation n'avait pas été réalisée.
+
+![](images/tp2/fig21.png){width="35%"}
+
+34. Pour afficher la symbologie d'une couche raster, effectuez un clic droit sur celle-ci dans la fenêtre ‘Contents’, puis sélectionnez ‘Symbology’. Nous travaillerons ici avec la couche L8_B02_clipped. Assurez-vous donc que celle-ci soit située en haut dans l'ordre des couches.
+
+35. Dans la fenêtre ‘Symbology’, sélectionnez ‘None’ dans le menu déroulant ‘Stretch type’.
+
+::: {.callout-tip title="Question" icon=false}
+Que s’est-il passé avec l’apparence de cette couche ? À quoi est-ce dû ?
+:::
+
+36. Sélectionnez ‘Percent Clip’ dans le même menu déroulant, et cliquez sur l'icône de l'histogramme à droite.
+
+![](images/tp2/fig22.png){width="60%"}
+
+37. Observez l'histogramme de la couche B2, affiché en gris sur le graphique. Modifiez la position des curseurs en bas du graphique afin de modifier l'égalisation des gris, et observez les changements au niveau de l'apparence de la couche.
+
+38. Rétablissez les valeurs par défaut des curseurs en appuyant sur reset ![](images/tp2/fig23.jpg){height="1.2em"}.
+
+::: {.callout-tip title="Question" icon=false}
+Les valeurs des pixels ont-elles changés lors de ces manipulations ?
+:::
+
+### 4. Afficher une composition colorée
+
+Ici encore, nous allons nous focaliser sur la **visualisation** des données. Nous allons créer ce qu’on appelle **une composition colorée** grâce à un outil de la gamme ‘Imagery’. L’objet que nous allons ainsi crée est une couche « composite » virtuelle, car cette couche n’existe pas sous la forme d’un fichier enregistré sur votre ordinateur. Nous verrons après comment créer une composite qui elle sera bien enregistrée sous forme d’un fichier sur votre machine.
+
+39. Dans l’onglet global ‘Imagery’, cliquez sur ‘Raster Functions’ dans la rubrique ‘Analysis’.
+
+![](images/tp2/fig24.png){width="60%"}
+
+40. Dans la fenêtre ‘Raster functions’, déroulez le menu ‘Data Management’ et cliquez sur ‘Composite Bands’.
+
+41. Dans le menu déroulant ‘Rasters’, sélectionnez **DANS L’ORDRE** la couche B04, B05, B03, dans le but d’afficher **une composition colorée 453**. Les bandes doivent s’afficher dans ce même ordre en bas du menu déroulant. Terminez en cliquant sur ‘Create new layer’.
+
+![](images/tp2/fig25.jpg){width="75%"}
+
+::: {.callout-tip title="Question" icon=false}
+Qu’est-ce que vous observez comme résultat ? À quoi correspondent ‘Red: Band_1’, ‘Green : Band_2’ et ‘Blue : Band_3’ dans la légende de la couche ?
+:::
+
+42. Décochez la couche virtuelle ‘Composite Bands’ que vous venez de créer.
+
+43. Sauvegarder cette couche temporaire sur votre ordinateur en faisant un clic droit sur la douche puis ‘Data’ \> ‘Export Raster’. Supprimez ensuite les deux couches.
+
+### 5. Créer une composite
+
+Ici, on va créer une composite, c’est-à-dire que nous allons créer directement une nouvelle couche, **réelle**, qui existe sous la forme d’un fichier sur votre ordinateur.
+
+44. Dans le panneau ‘Geoprocessing’, recherchez l’outil ‘Composite Bands’ et cliquez dessus.
+
+![](images/tp2/fig26.png){width="70%"}
+
+45. Dans ‘Input Rasters’, sélectionnez DANS L’ORDRE les bandes **B04, B05, B03**. Si les couches ne sont pas dans le bon ordre, vous pouvez les réorganisez en faisant clic droit sur la croix rouge à gauche du nom de la couche, dans la fenêtre outils, et utiliser ‘Move up’ et ‘Move down’.
+
+46. Nommez le résultat ‘L8_composite_453’ (attention de conserver le chemin d’accès du fichier de sortie intact) et cliquez sur ‘Run’. La composite devrait s’ajouter à votre carte par-dessus les autres couches.
+
+47. Refaite l’étape 45 en changeant l’ordre des bandes pour **B05, B04 et B03**, et en nommant le résultat ‘L8_composite_543’.
+
+::: {.callout-tip title="Question" icon=false}
+À votre avis, pourquoi le changement d’ordre des bandes influence le visuel obtenu ?
+:::
+
+| Bande 4 (rouge) | Bande 5 (PIR) | Bande 3 (vert) | Composite 453 |
+|:---:|:---:|:---:|:---:|
+| ![](images/tp2/fig27.jpg){width="94%"} | ![](images/tp2/fig28.png){width="94%"} | ![](images/tp2/fig29.png){width="94%"} | ![](images/tp2/fig30.png){width="94%"} |
+
+| Bande 5 (PIR) | Bande 4 (rouge) | Bande 3 (vert) | Composite 543 |
+|:---:|:---:|:---:|:---:|
+| ![](images/tp2/fig31.jpg){width="94%"} | ![](images/tp2/fig28.png){width="94%"} | ![](images/tp2/fig32.png){width="94%"} | ![](images/tp2/fig33.png){width="94%"} |
+
+::: {.callout-tip title="Question" icon=false}
+Aurait-on obtenu les mêmes résultats en utilisant les mêmes combinaison de bandes pour Sentinel 2 ?
+:::
+
+### 6. Afficher les histogrammes des composites
+
+![](images/tp2/fig34.png){width="55%"}
+
+48. Pour la composite de votre choix, ouvrez la fenêtre ‘Symbology’ de la couche. Cliquez sur le petit bouton ‘Histogram’ situé à droite du menu déroulant ‘Stretch type’.
+
+49. Contrairement à ce que nous avons pu voir tout à l’heure, il y a cette fois ci trois histogrammes, un pour chaque bandes (rouge, verte et bleue) qui s’affichent. N’hésitez pas à faire varier la position des curseurs en-dessous des différents histogrammes et observer l’effet sur les couleurs de la composite.
+
+50. Tout en ayant la couche de votre choix sélectionnée dans le tableau ‘Contents’ à gauche, naviguez vers le menu global du groupe ‘Raster Layer’. Dans la rubrique ‘Enhancement’, le contraste et la luminosité de la couche sélectionnée peuvent être ajustés.
+
+![](images/tp2/fig35.png){width="90%"}
+
+51. Pour revenir vers une version de la composite automatiquement égalisée par ArcGIS, réinitialiser la couche (cf étape 38).
+
+### 7. Effectuer un rehaussement géométrique 9x9 (filtres matriciel)
+
+Contrairement aux rehaussements radiométriques vus précédemment qui agissent globalement sur les valeurs d’une image (histogrammes), les rehaussements géométriques se basent sur les valeurs de voisinage des pixels, soit pour gommer les contrastes (Filtre de lissage : passe-bas), soit pour les accentuer (Filtre de contraste : passe-haut).
+
+Les filtres de lissages sont des opérateurs qui permettent de réduire le bruit dans une image numérique.
+
+Un filtre de lissage médian consiste à attribuer au pixel central la médiane des pixels voisins.
+
+Ex : Médiane, fenêtre 3x3
+
+Médiane = valeur centrale de la série rangée dans un ordre numérique :
+
+![](images/tp2/fig36.png){width="15%"}![](images/tp2/fig37.png){width="15%"}
+
+3, 5, 7, 10, **17**, 18, 21, 23, 40
+
+Ex : Moyenne, fenêtre 3x3
+
+![](images/tp2/fig36.png){width="15%"}![](images/tp2/fig38.png){width="35%"}![](images/tp2/fig39.png){width="15%"}
+
+Exemples :
+
+| Image originale | Filtre médian 3x3 | Filtre médian 7x7 |
+|:---:|:---:|:---:|
+| ![](images/tp2/fig40.png) | ![](images/tp2/fig41.png) | ![](images/tp2/fig42.png) |
+
+| Image originale | Filtre médian 3x3 |
+|:---:|:---:|
+| ![](images/tp2/fig43.jpg) | ![](images/tp2/fig44.png) |
+
+Bien que cette manipulation ne soit d’aucune utilité dans notre image, nous allons vous illustrer ce phénomène en lissant notre image à l’aide d’un filtre médian sur une fenêtre plutôt large, de 9x9, pour bien voir les effets.
+
+52. Affichez la composite ‘L8_composite_453’.
+
+53. Zoomez sur une zone de terrain « accidenté », par exemple aux abords du Salève.
+
+54. Dans l’onglet global ‘Imagery’, cliquez sur ‘Raster Functions’ dans la rubrique ‘Analysis’.
+
+55. Dans la fenêtre ‘Raster Functions’ déroulez le menu ‘Statistical’ et cliquez sur ‘Focal Statistics’.
+
+![](images/tp2/fig45.jpg){width="70%"}
+
+56. Choisissez dans le menu déroulant ‘Raster’ la couche ‘L8_composite_453’.
+
+57. Définissez la taille du rectangle : sous ‘Width’ et ‘Height’, indiquez 9
+
+58. Dans le menu déroulant ‘Statistics Type’, indiquez ‘Median’.
+
+59. Terminez en cliquant sur ‘Create new layer’.
+
+60. Une nouvelle couche s’ajoute à la carte, par-dessus les autres. Placer la couche ‘L8c_omposite_453’ juste en dessous. Observez les différences en cochant et décochant cette couche dans le panneau ‘Contents’.
+
+![](images/tp2/fig46.jpg){width="50%"} ![](images/tp2/fig47.jpg){width="50%"}
+
+::: {.callout-tip title="Question" icon=false}
+Dans quel cas ce type de traitement pourrait être utile ?
+:::
+
+### 8. Comportement spectral des objets
+
+61. Dans le panneau ‘Contents’, affichez les 4 bandes Landsat suivantes : **B02, B03, B04 et B05**.
+
+62. Identifiez le comportement spectral de l’eau, de l’urbain et de la végétation, en visualisant chacune des bandes les unes après les autres. Pour cela, donnez dans le tableau ci-après une appréciation visuelle (par exemple, lumineux, sombre, …) et relative (par rapport aux autres couches) sur la manière dont les objets réfléchissent la lumière dans les différentes bandes spectrales. Lorsque la réflexion est intense, l’objet apparait blanc, et quand les rayons sont absorbés, l’objet apparaît noir.
+
+![](images/tp2/fig48.jpg)
+
+**Tableau 1** – Appréciation de l’intensité lumineuse des objets
+
+| Objets | Bleu (B02) | Vert (B03) | Rouge (B04) | PIR (B05) |
+|---|:---:|:---:|:---:|:---:|
+| **1 Eau** | | | | |
+| **2 Urbain** | | | | |
+| **3 Végétation** | | | | |
+
+Notez que le comportement des objets dans les trois bandes du visible est très proche (les variations existent, mais sont très faibles). En revanche, la bande PIR se distingue clairement des autres bandes, notamment par le comportement diamétralement opposé de l’eau et de la végétation.
+
+![](images/tp2/fig49.png)
+
+::: figure-caption
+Figure 1 – Synthèse additive des couleurs et signature spectral du sol, de la végétation et de l’eau, et superposition des bandes spectrales Landsat 8. Source : <https://seos-project.eu/classification/classification-c01-p05.html>
+:::
+
+![](images/tp2/fig50.png){width="80%"}
+
+::: figure-caption
+Figure 2 - Spectral reflectances for different land surfaces, in which the spectra of bare soil are selected from the ASTER spectral library, other spectra are selected from the USGS spectral library. Source : https://doi.org/[10.1016/j.jqsrt.2016.01.019](https://doi.org/10.1016/j.jqsrt.2016.01.019).
+:::
+
+**À l’aide des figures ci-dessus et de la théorie de la synthèse additive des couleurs, à votre avis :**
+
+-   **Quelle serait la couleur théorique de l’eau dans une composition colorée RGB 625 ?**
+
+-   **Quelle serait la couleur théorique de la végétation dans une composition colorée RGB 265 ?**
+
+63. Enregistrez bien votre projet ArcGIS. Pour la suite du TP, vous pouvez retirer toutes les couches actuellement dans votre panneau ‘Contents’.
+
+## Partie 2 – Prétraitements et transformations multispectrales
+
+### 1. Nombres digitaux, radiance et réflectance
+
+::: {.callout-important title="Rappel théorique"}
+Les valeurs brutes issues du capteur sont des valeurs numériques (DN) non calibrées et propres au capteur. Ces valeurs arbitraires sans unité représentent l’intensité lumineuse enregistrée par un pixel. Afin de faciliter le stockage des images satellitaires ces valeurs sont souvent au format 8 bits ou 16 bits.
+
+8 bits = 2^8^ = 256 valeurs (0 à 255)
+
+16 bits = 2^16^ = 65'536 valeurs
+
+**La radiance quant à elle est une mesure physique étalonnée de** la quantité de rayonnement provenant de la surface observée et mesurée par le capteur. Afin d’obtenir la radiance, des valeurs de gain et décalage doivent être appliquées aux valeurs numeriques (DN) de pixels d'une image non étalonnée, ces valeurs sont généralement récupérées à partir des métadonnées de l'image ou reçues du fournisseur de données.
+:::
+
+Si vous travaillez avec des données **Landsat Level-1**, sachez que les valeurs sont des DN. La conversion des DN vers des valeurs de radiance est **nécessaire**. Cette conversion se fait à l’aide de coefficients de calibration fournit dans les métadonnées de l’image. Avec des données de **niveau 2**, ceci n’est **PAS** nécessaire car celles-ci sont des réflectances de surface.
+
+**La réflectance** est la proportion de rayonnement réfléchi par une surface par rapport au rayonnement lumineux arrivant sur celle-ci. Les valeurs de réflectance sont théoriquement **comprises entre 0.0 et 1.0\***. Dans le cas des images satellitaires la réflectance doit être corrigée des effets atmosphériques afin d'obtenir la réflectance propre à la surface elle-même, appelée réflectance de surface. Souvent, les objets peuvent être identifiés grâce à leur signature spectrale propre, il est donc nécessaire d’utiliser les réflectances de surface. Les produits satellitaires de **niveau 2** sont les **réflectances de surface**.
+
+*\* Dans les faits, les valeurs de réflectances sont souvent multipliées par un facteur d’échelle (voir ci-après) afin de permettre de stocker les valeurs sous forme d’entiers.*
+
+::: {.callout-tip title="Question" icon=false}
+Les données avec lesquelles nous travaillons doivent-elles être corrigées ?
+:::
+
+### 2. Calcul d’indices spectraux
+
+Les méthodes classiques d’analyse d’image de télédétection multispectrales incluent le calcul d’indices spectraux, ceux-ci étant très utiles pour la classification d’images. Les indices spectraux consistent à combiner différentes bandes d’une image multispectrale afin de donner à ces valeurs une signification dans le domaine de l’environnement. Il existe une multitude d’indices qui combinent différentes bandes de différentes manières afin de mettre en évidence **des propriétés spécifiques des surfaces observées**. Une liste détaillée (non exhaustive) des différents indices, **leur objectifs** (analyse de la neige, de la végétation, de l’eau, des sols, …) et la formule pour les calculer est disponible [ici](https://www.nv5geospatialsoftware.com/docs/AlphabeticalListSpectralIndices.html) et aussi [là](https://awesome-ee-spectral-indices.readthedocs.io/en/latest/). Avant de calculer un indice, il faut donc se demander **lequel est le plus adapté/pourquoi choisir celui-là**.
+
+::: {.callout-tip title="Question" icon=false}
+À votre avis, au vu de la problématique à laquelle nous souhaitons répondre, quelles propriétés de notre zone d’étude devons-nous essayer de caractériser ?
+:::
+
+Pour la suite des TPs, nous allons continuer à travailler avec les images Sentinel 2 uniquement et calculer quelques indices multispectraux classiques : le Normalized Difference Vegetation Index (NDVI), le Burn Area Index (BAI), le Modified Normalized Difference Water Index (mNDWI) et le Normalized Difference Built-up Index (NDBI). Comme dans vos projets personnels vous risquez de devoir travailler avec Landsat, il est important de faire le parallèle entre les deux satellites.
+
+1.  Explorez un peu les listes d’indices (rappel : [ici](https://www.nv5geospatialsoftware.com/docs/AlphabeticalListSpectralIndices.html) et [là](https://awesome-ee-spectral-indices.readthedocs.io/en/latest/)), puis renseignez les colonnes Sentinel-2 et Landsat-8 du tableau 2 ci-dessous. **Faites valider votre tableau par un.e assistant.e**.
+
+**Tableau 2** – Description des indices et de leur formule de calcul pour les satellites Sentinel 2 et Landsat 8.
+
+| **Indice**                                 | **Type**   | **Description**                                                                | **Formule générale**                             | **Sentinel-2**                  | **Landsat 8** |
+|----------|---------|-------------|--------------------|-----------|----------|
+| Normalized Difference Vegetation Index     | Végétation | Détection de la présence et de l’activité photosynthétique de la végétation    | $\frac{NIR - Red}{NIR + Red}$                  | $\frac{B08 - B04}{B08 + B04}$ |               |
+| Burn Area Index                            | Incendie   | Détection de zones brûlées                                                     | $\frac{1}{(0.1 - Red)^{2} + (0.06 - NIR)^{2}}$ |                                 |               |
+| Modified Normalized Difference Water Index | Eau        | Détection des surfaces d’eau + amélioration du contraste avec les zones bâties | $\frac{Green - SWIR1}{Green + SWIR1}$          |                                 |               |
+| Normalized Difference Built-up Index       | Urbain     | Détection des zones urbanisées                                                 | $\frac{SWIR1 - NIR}{SWIR1 + NIR}$              |                                 |               |
+
+2.  Ajoutez en allant les chercher dans la géodatabase de votre projet (via le panneau ‘Catalog’ \> ‘Database’) toutes les **couches Sentinel 2 clippées**. Sélectionnez-les et faites un glisser-déposer dans votre projet pour qu’elles s’affichent sur la carte du monde.
+
+3.  Observez les valeurs des pixels de vos couches. **Est-ce que quelque chose vous parait surprenant ?** Repensez à la définition de la réflectance.
+
+::: {.callout-important title="Rappel théorique"}
+Les valeurs de réflectances sont souvent multipliées par un facteur d’échelle afin de permettre de stocker les valeurs sous forme d’entiers.
+
+Dans le cas des **indices normalisés**, comme le NDVI, le mNDWI ou le NDBI, le facteur d’échelle s’annule mathématiquement, et on obtient des indices multispectraux dont les valeurs sont bien comprises entre -1 et 1. Ainsi, appliquer ou non le facteur d’échelle ne change pas le résultat final.
+
+Cependant, pour les **indices non normalisés** comme le BAI, il est important de prendre en compte ce facteur d’échelle, sous peine d’obtenir des résultats incorrects.
+
+Même si les produits Sentinel 2 L2A sont en réflectance, les valeurs stockées dans les pixels sont multipliées par 10'000.
+:::
+
+*Attention :*
+
+-   *Pour Sentinel 2, ouvrez le fichier texte de métadonnées (du type ‘MTD_MSIL2A.xml’ présent dans le dossier de téléchargement des données Sentinel (TP1), et recherchez ‘BOA_QUANTIFICATION_VALUE’ (BOA = bottom of atmosphere). Il faut ensuite diviser la valeur des pixels par ce facteur.*
+
+-   *Pour Landsat 8, ouvrez le fichier texte de métadonnées (du type ‘LC08_L2SP_196028_20210906_20210915_02_T1_MTL.txt’) que vous avez obtenus également lors du téléchargement des données Landsat (TP1) et recherchez la valeur de ‘REFLECTANCE_MULT_BAND’ (par exemple 2.75e-05) et de ‘REFLECTANCE_ADD_BAND’ (par exemple -0.2). Pour corriger la valeur du pixel, on fait ensuite v’ = 2.75e-05\*v + (-0.2)*
+
+Nous allons uniquement corriger les deux bandes impliquées dans le calcul du BAI, à savoir la bande rouge (Red) et la bande proche infrarouge (PIR).
+
+4.  Dans l’onglet global ‘Analysis’, cliquez sur ‘Tools’ dans la rubrique ‘Geoprocesisng’
+
+5.  Cherchez l’outil ‘Raster Calculator’ et cliquez dessus.
+
+![](images/tp2/fig51.png){width="65%"}
+
+6.  L’outil fonctionne un peu comme une calculatrice et permet d’appliquer une formule sur les valeurs des pixels d’un ou plusieurs rasters. Double cliquez sur le nom de la couche B04 dans la fenêtre ‘Rasters’. Vous voyez que la variable "S2_B04_clipped" apparait dans la fenêtre inférieure. Maintenant, cliquez sur l’opérateur de division dans la fenêtre ‘Tools’. Vous devriez obtenir l’expression suivante : "S2_B04_clipped"/10000
+
+7.  Nommez votre raster de sortie ‘S2_B04_clipped_sf’ (pour scaling factor) en faisant attention de conserver intact le chemin d’accès. Terminez en cliquant sur ‘Run’.
+
+Finalement, les valeurs du raster corrigé ne sont pas toutes strictement comprises entre 0 et 1. Toutefois, l’exploration de l’histogramme montre que ces valeurs supérieures à 1 sont très rares et restent des cas isolés : la grande majorité des pixels présente bien une réflectance comprise entre 0 et 1. Ces valeurs élevées s’expliquent notamment par des surfaces très réfléchissantes (albédo élevé), pour lesquelles le signal mesuré peut être amplifié par la géométrie d’acquisition et les approximations du modèle de correction atmosphérique. Ce phénomène, parfois qualifié d’« effet miroir » ou « hot spot », ne correspond pas à une erreur de traitement, mais à une limite connue de la modélisation de la réflectance.
+
+8.  Pour se débarrasser de ces valeurs « aberrante », nous allons redéfinir à 1 la valeur des pixels supérieurs à 1. Pour cela, effacer le contenu du ‘Raster Calculator’ avec l’icône gomme, et entrez la formule :
+
+Con("S2_B04_clipped_sf" \>1 ,1,"S2_B04_clipped_sf")
+
+ce qui peut se traduire par « pour tous les pixels \> 1, attribuer une valeur de 1, sinon garder la valeur initiale du pixel ». Nommez le raster en sortie ‘S2_B04_clipped_clean’.
+
+9.  Refaites les étapes 6 à 8 pour la couche B08.
+
+10. Supprimez de votre panneau ‘Contents’ les couches ‘S2_B04_clipped_sf’ et ‘S2_B08_clipped_sf’.
+
+Nous sommes maintenant prêt.e.s à calculer les indices du tableau 2.
+
+Il existe différents indices de végétation, le plus commun est le NDVI. Il permet de refléter l’état de santé des parties vertes de la végétation. Ses valeurs sont comprises entre -1 et 1. Plus la valeur de l’indice est grande, plus la végétation est intense et en bonne santé, alors que des valeurs négatives indiquent généralement la présence d’eau.
+
+11. Toujours dans l’outil ‘Raster Calculator’, nous allons entrer l’expression pour calculer le NDVI dans la fenêtre de calcul :
+
+("S2_B08_clipped"-"S2_B04_clipped")/("S2_B08_clipped"+"S2_B04_clipped")
+
+12. Nommez votre raster de sortie ‘NDVI’, en faisant attention de conserver intact le chemin d’accès. Terminez en cliquant sur ‘Run’.
+
+13. Refaites les étapes 11 et 12 pour les trois autres indices, en les nommant ‘BAI’ (attention à utiliser les bandes B04 et B08 corrigées), ‘mNDWI’ et ‘NDBI’. N.B. : pour faire les exposants « ^2^ », utiles pour la formule du BAI, on utilise la fonction Square() dans le Raster Calculator.
+
+14. À présent, vos quatre indices sont affichés en niveau de gris sur votre carte. Observez les échelles de valeurs de chacun. **Les résultats vous semblent-ils cohérents ? Y’a-t-il eu le feu au lac en septembre 2021 ?**
+
+15. Comparer leurs comportements spécifiques pour les différents objets eau, végétation, urbains. Aidez-vous du tableau 3.
+
+**Tableau 3** – Interprétation des différents indices spectraux et les comportements spectraux associés.
+
+| Indice | Comportement spectral | Interprétation |
+|---|---|---|
+| **NDVI** | La végétation saine (très « verte ») a une très forte réflectance dans le PIR et absorbe le rouge (donc faible réflectance) | PIR ≫ Rouge → NDVI élevé → végétation saine et dense ; PIR > Rouge → NDVI moyen → végétation clairsemée ; PIR ≈ Rouge ou PIR < Rouge → NDVI faible ou négatif → sol nu, urbain ou eau |
+| **BAI** | Les zones brûlées ont une réflectance faible dans le PIR (végétation détruite) et plus élevée dans le rouge (charbon, cendres) | Les zones brûlées se rapprochent d’un point spectral de référence : valeur élevée du BAI pour les zones brûlées probables, faible pour les zones intactes |
+| **mNDWI** | L’eau a une bonne réflectance dans le vert mais absorbe fortement dans le SWIR (donc faible réflectance) | Vert > SWIR → mNDWI élevé → eau libre ; Vert < SWIR → mNDWI négatif → sols, végétation, zones urbanisées |
+| **NDBI** | Les surfaces bâties ont une réflectance plus élevée dans le SWIR que dans le PIR | SWIR > PIR → NDBI élevé → zones construites ; SWIR < PIR → NDBI faible → végétation, sols nus |
+
+::: {.callout-tip title="Question" icon=false}
+Au vu de notre problématique et du comportement des différents indices spectraux, est-ce que tous les indices calculés aujourd’hui vont nous être utiles et devraient être conservés pour les prochaines analyses ?
+:::
+
+### 3. D’autres indices accessibles en quelques clics
+
+Dans la suite de vos travaux de géomatique, vous serez peut-être amenés à calculer d’autres indices. Le but de cette section est de vous montrer rapidement les possibilités offertes par ArcGIS.
+
+16. Comme vu dans la partie 1 de ce TP, créez une composite ‘S2_composite_31112’ avec les bandes B03, B11 et B12 via l’outil ‘Composite Bands’.
+
+17. Sélectionnez cette nouvelle couche dans le panneau ‘Contents’
+
+18. Dans l’onglet global ‘Imagery’ sélectionnez ‘Indices’ dans la rubrique ‘Tools’.
+
+19. Observez les différents indices que ArcGIS met à votre disposition. Vous pouvez sélectionnez le mNDWI directement depuis ce menu, sans passer par le ‘Raster Calculator’, et en utilisant directement les bandes contenues dans la couche que vous avez créé.
+
+![](images/tp2/fig52.jpg){width="80%"}
+
+20. Sélectionnez les bandes adéquates (la bande verte et la bandes SWIR) en utilisant les listes déroulantes. Comme vous pouvez le voir, les bandes associées dans la composite ont été renommées selon leur ordre, ainsi, B03 (vert) est maintenant Band_1, B11 (SWIR1) est Band_2 et B12 (SWIR2) est Band_3.
+
+![](images/tp2/fig53.png){width="80%"}
+
+21. Cliquez sur ‘OK’.
+
+22. La nouvelle couche s’affiche en niveau de gris. Cette couche est une couche virtuelle, si vous souhaitez la conserver, vous devez alors exporter la couche avec ‘Data’ \> ‘Export Raster’ comme vu précédemment.
+
+23. Supprimer cette couche et la couche ‘S2_composite_31112’ de votre panneau ‘Contents’.
+
+### 4. Symbologie
+
+24. Afin de rendre nos résultats plus visuels, nous allons modifier la symbologie de nos couches. Affichez la symbologie de la couche NDVI en effectuant un clic droit sur le nom de la couche, puis en sélectionnant ‘Symbology’.
+
+25. Déroulez le menu ‘Color scheme’ et sélectionnez ‘Format color scheme’.
+
+26. Cliquez sur le ‘+’ vers ‘Add color’.
+
+27. Cliquez sur la couleur la plus à gauche et sélectionner une variante de bleu. Faites de même avec la couleur du milieu (blanc) et la couleur de droite (vert). Terminez en cliquant sur ‘Ok’ et observez les changements. Normalement, l’eau se retrouve en bleu, le sol en blanc et la végétation en vert. Plus la valeur de NDVI sera grande, plus la végétation sera intense (dans le vert).
+
+![](images/tp2/fig54.png){width="75%"}
+
+::: {.callout-tip title="Question" icon=false}
+Est-ce que toutes les zones en bleu correspondent au même élément/objet ?
+:::
+
+28. Ajuster également la symbologie pour vos autres indices spectraux.
+
+::: {.callout-tip title="Question" icon=false}
+Est-ce que ces indices peuvent être pris tel quel comme des cartes de la présence d’eau, de végétation, d’espace urbanisé ou bien de zones incendiées ?
+:::
+
+La symbologie est un outil puissant pour rendre une information plus facile à comprendre pour la personne qui lit votre carte. Attention cependant, selon vos choix (de classe, de couleur, …), vous n’allez pas transmettre le même message.
+
+De même, **attention avec les symbologies « stretch » et les comparaisons visuelles de deux images.** Dans vos projets, vous essayerez peut-être de comparer le NDVI (par exemple) d’une même aire d’étude mais à deux temps différents. Dans ce cas-là, vous **ne pouvez pas simplement faire une comparaison visuelle** et dire que la végétation était en meilleur santé au temps t car le vert est « plus foncé » si vous n’avez pas **normalisé les légendes** ! En effet, la symbologie stretch accorde par défaut la couleur « max » (dans notre cas le vert) à la valeur maximale vmax1 de la couche. Or, il est possible que ce ne soit pas la même valeur maximale vmax2 dans votre autre couche, mais visuellement, un pixel de valeur vmax1 sera de la même couleur qu’un pixel de valeur vmax2.
+
+**Pour la mise en page de vos résultats pour l’examen final, veuillez vous référer à la fiche [Mise en page des cartes](tp2-mise-en-page.qmd). Une capture d’écran comme sur ce document ne suffit pas et ne sera pas acceptée comme un résultat valide !**
+
+## Conclusion
+
+**Bravo vous êtes arrivés à la fin de ce deuxième TP.**
+
+Aujourd’hui, nous avons vu comment visualiser nos données et faire ressortir des informations, mais aussi comment calculer des indices, et pour cela nous avons dû manipuler la donnée, faire des calcules donc modifier les valeurs des pixels de nos couches.
+
+![](images/tp2/fig55.png){width="25%"}
+
+Le travail que nous avons fourni ici sera réutilisé demain pour réaliser une classification du territoire que l’on étudie et ainsi commencer à répondre à notre problématique.
+
+**Pensez à bien sauvegarder tout votre travail pour pouvoir le récupérer demain.**

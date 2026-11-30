@@ -1,0 +1,24 @@
+---
+title: "Données"
+subtitle: "Fichiers à télécharger pour les travaux pratiques"
+---
+
+## Zone d’étude (TP1 à TP3)
+
+La zone d’étude couvre l’Arc lémanique (région de Genève). Elle est fournie dans deux formats équivalents :
+
+| Fichier | Format | Utilisation |
+|---|---|---|
+| [AOI_2026.geojson](AOI_2026.geojson){download=""} | GeoJSON | import dans Copernicus Browser et EarthExplorer (TP1) |
+| [aoi.gpkg](aoi.gpkg){download=""} | GeoPackage | import dans ArcGIS Pro |
+
+## Données du TP4 — validation des classifications
+
+[TP4_donnees.zip](TP4_donnees.zip){download=""} (≈ 2 Mo) contient :
+
+- les classifications à évaluer, réalisées par l’équipe enseignante : `ML_sup.tif` (maximum de vraisemblance), `RF_sup.tif` (Random Forest), `SVM_sup.tif` (Support Vector Machine), `Classified_SVM_PCA.tif` (SVM appliqué sur une ACP) et `iso3_unsup.tif` (classification non supervisée) ;
+- la couche de référence `acatama_points.shp` (1600 points interprétés visuellement).
+
+## Images satellitaires
+
+Les images Sentinel-2 et Landsat 8/9 du 6 septembre 2021 utilisées dans les TP ne sont pas redistribuées ici : vous les téléchargez vous-mêmes lors du [TP1](../jour1/tp/tp1.qmd).

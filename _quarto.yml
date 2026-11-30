@@ -1,43 +1,118 @@
 project:
   type: website
+  output-dir: _site
+  render:
+    - "**/*.qmd"
+  resources:
+    - "donnees/*.geojson"
+    - "donnees/*.gpkg"
+    - "donnees/*.zip"
+    - "examen/*.pptx"
+    - "assets/fonts/*.ttf"
+  post-render:
+    - _scripts/fix_pptx.py
+
+lang: fr
 
 execute:
   freeze: auto
 
 website:
-  title: "GEOTOOLS-RS1"
-  page-footer:
-    background: "#2c3e50"
+  title: "GEOTOOLS-RS"
+  description: "Télédétection et traitement d'images — Certificat complémentaire en géomatique, Université de Genève"
+  site-url: https://unige-cgeom.github.io/GEOTOOLS-RS1/
+  repo-url: https://github.com/unige-cgeom/GEOTOOLS-RS1
+  repo-actions: [edit, issue]
+  favicon: assets/unige-logo.png
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: true
+  bread-crumbs: true
+  navbar:
+    background: "#2C3E50"
+    foreground: "#FFFFFF"
+    logo: assets/unige-logo-white.png
+    logo-alt: "Université de Genève"
     left:
-      - text: "Edited by Grégory Giuliani"
+      - text: "Accueil"
+        href: index.qmd
+      - text: "Programme"
+        menu:
+          - text: "Jour 1 — Introduction, images & satellites"
+            href: jour1/index.qmd
+          - text: "Jour 2 — Rehaussements & transformations"
+            href: jour2/index.qmd
+          - text: "Jour 3 — Classification"
+            href: jour3/index.qmd
+          - text: "Jour 4 — Validation, data cubes & GEE"
+            href: jour4/index.qmd
+          - text: "Jour 5 — Travail pratique libre"
+            href: jour5/index.qmd
+      - text: "Examen"
+        href: examen/index.qmd
+      - text: "Données"
+        href: donnees/index.qmd
+      - text: "Ressources"
+        href: ressources/liens.qmd
+    right:
+      - icon: github
+        href: https://github.com/unige-cgeom/GEOTOOLS-RS1
+        aria-label: GitHub
+  sidebar:
+    - title: "Programme"
+      style: docked
+      contents:
+        - index.qmd
+        - section: "Jour 1"
+          href: jour1/index.qmd
+          contents:
+            - jour1/tp/tp1.qmd
+        - section: "Jour 2"
+          href: jour2/index.qmd
+          contents:
+            - jour2/tp/tp2.qmd
+            - jour2/tp/tp2-complement-theorie.qmd
+            - jour2/tp/tp2-mise-en-page.qmd
+        - section: "Jour 3"
+          href: jour3/index.qmd
+          contents:
+            - jour3/tp/tp3.qmd
+        - section: "Jour 4"
+          href: jour4/index.qmd
+          contents:
+            - jour4/tp/tp4.qmd
+        - jour5/index.qmd
+        - section: "Évaluation"
+          contents:
+            - examen/index.qmd
+        - section: "Ressources"
+          contents:
+            - donnees/index.qmd
+            - ressources/liens.qmd
+            - ressources/contribuer.qmd
+        - section: "Informations"
+          contents:
+            - info/license.qmd
+            - info/use_of_AI_declaration.qmd
+  page-footer:
+    background: "#2C3E50"
+    foreground: "#FFFFFF"
+    left: "© Université de Genève — G. Giuliani, C. Planque, S. Chognard, A. Lambiel, M. Bonnier"
     center:
-      - text: "More Information"
+      - text: "Licence & informations"
         href: info/license.qmd
     right:
-      - text: "This course was built using Quarto"
+      - text: "Réalisé avec Quarto"
         href: https://quarto.org/
       - icon: github
-        href: https://github.com/unige-cgeom/GEOTOOLS-RS2
-  navbar:
-    background: "#2c3e50"
-    left:
-      - text: "Home"
-        href: index.qmd
-      - text: "Course"
-        href: course/session1.qmd
-      - text: "Report Template"
-        href: report/report.qmd
-      - text: "Useful resources"
-        href: resources/links.qmd
-  sidebar:
-    - title: "Course Chapters"
-      contents:
-        - course/installation.qmd
-        - course/session1.qmd
-        - course/session2.qmd
-        - course/session3.qmd
-        - course/session4.qmd
-    - title: "More Information"
-      contents:
-        - info/license.qmd
-        - info/use_of_AI_declaration.qmd
+        href: https://github.com/unige-cgeom/GEOTOOLS-RS1
+
+format:
+  html:
+    theme:
+      light: [brand, _extensions/geotools/assets/site.scss]
+    toc: true
+    toc-title: "Sur cette page"
+    smooth-scroll: true
+    link-external-newwindow: true

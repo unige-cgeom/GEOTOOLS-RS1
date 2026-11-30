@@ -1,0 +1,33 @@
+---
+title: "Ressources utiles"
+---
+
+## Documents de référence
+
+- [Glossaire des termes de télédétection (Ressources naturelles Canada)](https://moodle.unige.ch/pluginfile.php/2525938/course/section/224635/Glossaire%20des%20termes%20de%20t%C3%A9l%C3%A9d%C3%A9tection%20-%20Ressources%20naturelles%20Canada.pdf)
+- [Fundamentals of Remote Sensing (Ressources naturelles Canada)](https://moodle.unige.ch/pluginfile.php/2525938/course/section/224635/fundamentals_e.pdf)
+- [Briques de géomatique — Télédétection](https://moodle.unige.ch/pluginfile.php/2525938/course/section/224635/briques-de-geomatique-readthedocs-io-fr-latest.pdf)
+
+## Bandes spectrales
+
+- [Description des bandes Landsat](https://moodle.unige.ch/pluginfile.php/2113774/course/section/175092/Bandes_Landsat.pdf)
+- [Comparatif des bandes Landsat 8-9 et Sentinel-2](https://moodle.unige.ch/pluginfile.php/2113774/course/section/175092/Bandes-S2-vs-L8-9.pdf)
+- [USGS — désignation des bandes des satellites Landsat](https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites)
+- [USGS — combinaisons de bandes Landsat courantes](https://www.usgs.gov/media/images/common-landsat-band-combinations)
+
+## Indices spectraux
+
+- [Awesome Spectral Indices](https://awesome-ee-spectral-indices.readthedocs.io/)
+- [Liste alphabétique des indices spectraux (NV5 Geospatial)](https://www.nv5geospatialsoftware.com/docs/AlphabeticalListSpectralIndices.html)
+
+## Plateformes de téléchargement d’images
+
+- [Copernicus Browser](https://browser.dataspace.copernicus.eu)
+- [USGS EarthExplorer](https://earthexplorer.usgs.gov/)
+- [USGS GloVis](https://glovis.usgs.gov/)
+- [LandsatLook](https://landsatlook.usgs.gov/explore)
+- [Google Earth Engine Timelapse](https://earthengine.google.com/timelapse/)
+
+::: {.callout-note}
+Certains documents sont hébergés sur Moodle et nécessitent une connexion avec votre compte UNIGE.
+:::

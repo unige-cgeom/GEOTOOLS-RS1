@@ -1,0 +1,35 @@
+---
+title: "TP1 — Introduction"
+subtitle: "Acquisition d’images satellitaires et mosaïques"
+author: "G. Giuliani, C. Planque, S. Chognard, A. Lambiel, M. Bonnier"
+categories: ["Jour 1", "Introduction TP"]
+format:
+  geotools-revealjs:
+    footer: "GEOTOOLS-RS · Jour 1 · Introduction au TP1"
+    title-slide-attributes:
+      data-background-image: "../../assets/tp-background.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+  geotools-pptx: default
+---
+
+## Problématique des TP
+
+::: {.callout-important title="Fil rouge de la semaine" icon=false}
+« Un des objectifs du canton de Genève est de promouvoir les espaces végétalisés et les zones naturelles en milieu urbain. **Quelle proportion du territoire était recouverte en 2021 par des zones naturelles ?** »
+:::
+
+## Partie A : téléchargement d’images Landsat et Sentinel-2
+
+- Rechercher et télécharger des images satellite Sentinel-2 ou Landsat.
+- Comprendre les différences entre les satellites et les niveaux de rectification proposés, pour expliquer vos choix lors du travail individuel attendu.
+- Prendre en main les applications permettant le téléchargement et la visualisation des données Sentinel-2 et Landsat.
+- Organiser les dossiers contenant vos images en vue de votre travail individuel.
+
+## Partie B : réaliser une mosaïque d’images
+
+- Créer une mosaïque d’images, très utile lorsque votre zone d’étude chevauche deux tuiles d’images satellite.
+
+::: {.callout-tip title="Document du TP"}
+Toutes les instructions se trouvent dans la fiche [TP1 — Acquisition d’images satellitaires](tp1.qmd) (en ligne, PDF ou Word).
+:::

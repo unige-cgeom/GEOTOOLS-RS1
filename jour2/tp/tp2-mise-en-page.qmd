@@ -1,0 +1,88 @@
+---
+title: "Mise en page des cartes dans ArcGIS Pro"
+subtitle: "Fiche pratique pour préparer les cartes de l’examen"
+author:
+  - Carole Planque
+  - Sébastien Chognard
+  - Audrey Lambiel
+  - Mona Bonnier
+  - Grégory Giuliani
+date: 2026-01-27
+date-format: "D MMMM YYYY"
+categories: ["Jour 2", "TP"]
+format:
+  geotools-html: default
+  geotools-typst: default
+  geotools-docx: default
+---
+
+<!-- Pour modifier ce TP, éditez ce fichier puis lancez `quarto preview`.
+     Le layout (web, PDF, Word) est défini dans _extensions/geotools/_extension.yml -->
+
+Ce document a pour but de vous accompagner dans la mise en page de vos cartes.
+
+Les résultats présentés lors de la présentation orale finale doivent être présentés avec soin (pas de capture d’écran) et avoir au minimum une légende, une échelle et une orientation (flèche).
+
+1.  Nous allons créer un nouvel onglet dans votre projet ArcGIS, nommé ‘layout’, dans lequel vous pourrez mettre en page vos cartes. Dans l’onglet global ‘Insert’ cliquez sur ‘New Layout’.
+
+![](images/tp2-mise-en-page/fig01.png){width="60%"}
+
+2.  Choisissez la taille et le format qui conviennent le mieux à vos besoin. Dans cet exemple, nous choisissons un format A4 paysage, qui convient bien pour insérer ensuite la carte dans une présentation PowerPoint.
+
+Maintenant, vous avez un onglet ‘Map’ avec toutes vos couches, et un nouvel onglet ‘Layout’ avec seulement une page blanche.
+
+N.B. : vous pouvez ajouter plusieurs onglets map et plusieurs layout à un même projet ArcGIS, dans ce cas il peut être utile de renommer les onglets pour mieux s’y retrouver.
+
+3.  Toujours dans l’onglet global ‘Insert’, déroulez le menu ‘Map Frame’ et sélectionnez ‘Map’. Cela permet de lier votre ‘Layout’ avec le contenu de votre ‘Map’.
+
+![](images/tp2-mise-en-page/fig02.png){width="55%"}
+
+4.  Avec votre souris, vous pouvez alors tracer le cadre dans lequel une vue du contenue de l’onglet ‘Map’ s’affiche. En l’occurrence, dans cet exemple, seule la couche NDVI est affichée dans ‘Map’ et c’est ce qu’on voit apparaitre maintenant dans le cadre qu’on a créé. Le cadre peut être modifié en jouant avec ses limites, et déplacé ailleurs sur la page.
+
+![](images/tp2-mise-en-page/fig03.jpg)
+
+Vous voyez dans le panneau ‘Contents’ de droite toutes les couches qui sont chargées dans votre projet ArcGIS dans l’onglet ‘Map’. Vous pouvez sélectionner/désélectionner pour les afficher/masquer, modifier leur symbologie en faisant un clic droit dessus, modifier leur ordre d’apparition, etc.
+
+5.  Pour modifier la position à l’intérieur du cadre (zoomer/dézoomer, centrer), nous devons d’abord activer le cadre en faisant un clic droit sur ‘Map Frame’ et en sélectionnant ‘Activate’. A présent, vous pouvez utiliser votre souris pour vous déplacer au sein du cadre et zoomer/dézoomer sur la couche.
+
+6.  Pour centrer automatiquement sur la couche, faites un clic droit sur celle-ci dans le panneau ‘Contents’ et puis sur ‘Zoom To Layer’.
+
+7.  Une fois satisfait.e allez dans le nouvel onglet global ‘Layout’ et sélectionnez ‘Close Activation’.
+
+![](images/tp2-mise-en-page/fig04.png)
+
+8.  Vous pouvez ajouter des éléments à votre carte en allant dans l’onglet global ‘Insert’ et dans la section ‘Map Surrounds’ ou ‘Graphics and Text’ chercher ce qui vous intéresse.
+
+![](images/tp2-mise-en-page/fig05.png)
+
+Le but de votre carte est **d’exposer clairement vos résultats**, ainsi, il ne doit y avoir aucun doute sur ce que vous présentez (légende complète et cohérente, avec des unités claires) et où est-ce que vous vous situez (flèche et échelle, indication dans le titre sur le lieu ou coordonnées ou grille avec coordonnées).
+
+Pour ce cours, nous attendons que votre carte comporte toujours **au moins** :
+
+-   **Une légende MISE EN FORME**
+
+-   **Une flèche pointant vers le Nord**
+
+-   **Une échelle adaptée**
+
+9.  Ajoutez les éléments ‘North Arrow’, ‘Scale Bar’ et ‘Legend’ en dessinant leur emplacement sur votre document avec votre souris. Vous pouvez ajuster leur taille et les déplacer.
+
+![](images/tp2-mise-en-page/fig06.jpg){width="60%"}
+
+10. Pour ajouter les coordonnées sur le cadre, sélectionnez ‘Map frame’ dans le panneau ‘Contents’, puis dans l’onglet global ‘Insert’, sous ‘Map Frames’, déroulez le menu ‘New Grids’. Dans l’exemple nous choisissons ‘Measured Grid’.
+
+![](images/tp2-mise-en-page/fig07.png){width="75%"}
+
+11. Pour ajouter un titre, vous pouvez utiliser l’insertion d’une zone de texte sous ‘Insert’ \> ‘Graphic and Text’.
+
+Chaque élément peut (et souvent doit) être modifiés en cliquant dessus dans le panneau ‘Contents’ et en sélectionnant ‘Properties’. Il faut ensuite explorer toutes les options, travail qui demande pas mal de patience avec ArcGIS mais **nécessaire pour obtenir un rendu propre**.
+
+12. Une fois que vous avez ajouté tous les éléments que vous souhaitiez et que vous êtes satisfait.e du rendu final, exporter votre carte en allant dans l’onglet global ‘Share’ \> ‘Export Layout’. Vous pouvez choisir parmi plusieurs formats de sortie. Sélectionnez par exemple JPEG, et dans le panneau qui s’ouvre à droite, renseignez un nom du fichier de sortie explicite (+ modifiez si besoin le chemin d’accès pour enregistrer votre layout dans un dossier particulier). Cliquez sur ‘Export’.
+
+![](images/tp2-mise-en-page/fig08.png){width="55%"}
+
+Le fichier est maintenant présent dans le dossier que vous avez renseigné. Ouvrez-le et admirer votre travail.
+
+Attention, l’exemple ci-après est seulement un exemple. Faites vos choix de présentation en fonction de ce que vous devez mettre en avant.
+
+![](images/tp2-mise-en-page/fig09.jpg)

@@ -1,0 +1,1291 @@
+---
+title: "Principes physiques et images"
+subtitle: "Satellites et capteurs"
+author: "Grégory Giuliani"
+categories: ["Jour 1", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/02-images-satellites/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 1 · Principes physiques et images"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 2.GEOTOOLS-RS Image&Satellites_2026.pdf -->
+
+## The Big Challenge…
+
+![](images/02-images-satellites/s002-1.jpg){fig-align="center" .r-stretch}
+
+## Actionable Insights based on evidence
+
+![](images/02-images-satellites/s003-1.jpg){fig-align="center" style="max-height:60vh"}
+
+**Each step up** the pyramid answers questions about and **adds value** to the initial data.
+
+## To better understand these
+
+:::: {.columns}
+::: {.column width="40%"}
+changes…
+
+Our planet is under continuous observation from satellites
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s004-1.jpg){fig-align="center"}
+:::
+::::
+
+## Landsat acquisitions since 1972
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://www.usgs.gov/landsat-missions/landsat-project-statistics> <https://landsat.usgs.gov/landsat-archive-dashboard>
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s005-1.jpg){fig-align="center"}
+:::
+::::
+
+## Global Volumes of EO data
+
+:::: {.columns}
+::: {.column width="40%"}
+**Landsat:** 600 images/day | 10+ million images | 4+ PB **Sentinels:** 30’000 images/day | 54+ million of images | 320 PB … and many other satellites (~70) are continuously observing the Earth
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s006-1.jpg){fig-align="center"}
+:::
+::::
+
+## 5 V’s of Big Data
+
+:::: {.columns}
+::: {.column width="40%"}
+Diversity of Data types & sources
+
+Extracting meaningful information Speed of Data Generation
+
+Accuracy of Data Amount of Data
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s007-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s008-1.jpg){fig-align="center" style="max-height:40vh"}
+![](images/02-images-satellites/s008-2.jpg){fig-align="center" style="max-height:40vh"}
+
+## Increasing demand for free & open satellite data
+
+![](images/02-images-satellites/s009-1.png){fig-align="center" style="max-height:60vh"}
+
+Data delivered to 186 countries;
+
+Download: 53 images/day (2001) - 220’000 images/day (2017)
+
+User shift to multi-year scenes at same location
+
+## Primary usage of Landsat Data
+
+![](images/02-images-satellites/s010-1.png){fig-align="center" style="max-height:60vh"}
+
+As of August 2022 <https://www.usgs.gov/landsat-missions/landsat-project-statistics>
+
+## Monitoring the Earth in (near) real-time is now a reality!
+
+![](images/02-images-satellites/s011-1.jpg){fig-align="center" .r-stretch}
+
+## How to transform this large amount
+
+:::: {.columns}
+::: {.column width="40%"}
+**of data in useful** **information and** **support evidence-** **based decisions?**
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s012-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s013-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s014-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s015-1.jpg){fig-align="center" .r-stretch}
+
+## Rising waters in Lake Baringo (Kenya)
+
+**Google Earth Engine – Sentinel-1 \[August 2016 vs. September 2020\]**
+
+![](images/02-images-satellites/s016-1.png){fig-align="center" style="max-height:60vh"}
+
+## Rising waters in Lake Baringo (Kenya)
+
+**Google Earth Engine – Landsat time-series \[1984-2020\]**
+
+![](images/02-images-satellites/s017-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Rising waters in Lake Baringo (Kenya)
+
+**Data Cube on Demand – Landsat & Sentinel-2 \[change in water surface\]**
+
+![](images/02-images-satellites/s018-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s018-2.jpg){fig-align="center" style="max-height:60vh"}
+
+## {.notitle}
+
+![](images/02-images-satellites/s019-1.jpg){fig-align="center" style="max-height:60vh"}
+
+Un satellite artificiel est un objet fabriqué par l'homme, envoyé dans l'espace à l'aide d'un lanceur et gravitant autour d'une planète. \[Wikipédia\]
+
+## {.notitle}
+
+![](images/02-images-satellites/s020-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s021-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s022-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+- Satellites scientifiques Etude de la Terre et de l’espace proche Recherche en Physique fondamentale Satellites astronomiques
+- Satellites de télécommunications
+- Satellites d’observations
+- Satellites de localisation et navigation
+- Satellites militaires
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s023-1.jpg){fig-align="center"}
+:::
+::::
+
+## ‣1er satellite militaire: Corona (1959, USA)
+
+:::: {.columns}
+::: {.column width="55%"}
+- 1er satellite météo: TIROS-1 (1960, USA)
+- 1er satellite d’obs. de la Terre: Landsat-1 (1972, USA)
+- 1er satellite radar: GEOS-3 (1975, USA)
+- 1er satellite interplanétaire: Mariner 9 (1971, USA)
+- 1er télescope spatial: Hubble (1990, USA & Europe)
+:::
+::: {.column width="45%"}
+![](images/02-images-satellites/s024-1.jpg){fig-align="center"}
+:::
+::::
+
+## Quelques dates clés {.smaller}
+
+- *1827 :* première photographie par Niepce
+- *1858 :* première photo aérienne depuis un ballon par Nadar
+- *vers 1870 :* premières images haute altitude (10’000m) depuis ballons
+- *1906 :* première photo depuis une fusée (800m d’altitude)
+- *1914-18 :* développement de la photographie aérienne
+- *1936 :* première photo de la courbure terrestre (22’000m, ballon)
+- *1946 :* premières photo. de l’espace par des fusées V-2
+- *1960 :* lancement de TIROS 1 première image satellitaire
+- *années 1960 :* photo. satellites d’espionnage (Corona, KH)
+- *fin années 1960 :* photos depuis Apollo et Gemini
+- *1972* *:* lancement du Earth Resources Technology Satellite (ERTS), rebaptisé plus tard Landsat 1 ; photos de Skylab
+- *2014 :* WorldView 3 (30cm de résolution)
+
+## Première image prise de l’espace
+
+![](images/02-images-satellites/s026-1.png){fig-align="center" .r-stretch}
+
+## Première image Landsat (1972)
+
+![](images/02-images-satellites/s027-1.jpg){fig-align="center" .r-stretch}
+
+## WorldView 3
+
+![](images/02-images-satellites/s028-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s029-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s030-1.jpg){fig-align="center" .r-stretch}
+
+## Temporal resolution
+
+![](images/02-images-satellites/s031-1.jpg){fig-align="center" .r-stretch}
+
+## Temporal resolution…
+
+:::: {.columns}
+::: {.column width="40%"}
+…A game changer
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s032-1.jpg){fig-align="center"}
+:::
+::::
+
+## Temporal resolution…
+
+…A game changer
+
+**Landsat 8** **Landsat 8 + Sentinel-2A&B**
+
+![](images/02-images-satellites/s033-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Avantages
+
+:::: {.columns}
+::: {.column width="65%"}
+- synoptique : acquisition d’informations simultanées,
+- répétitive : passage plus ou moins fréquent sur une même zone d’étude,
+- multispectrale : capteurs vont du bleu à l’infrarouge thermique,
+- numérique : donc relativement facile à traiter,
+- transnationale : elle ne connaît pas les frontières.
+:::
+::: {.column width="35%"}
+![](images/02-images-satellites/s034-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s035-1.jpg){fig-align="center" .r-stretch}
+
+## \1. Energy Source or Illumination
+
+![](images/02-images-satellites/s036-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s036-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s036-3.png){fig-align="center" style="max-height:60vh"}
+
+**Earth Radiation Components**
+
+Incident energy from the sun is: Reflected (Solar Reflected Energy) Transmitted Absorbed
+
+## \2. Radiation and the Atmosphere
+
+![](images/02-images-satellites/s037-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s037-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s037-3.png){fig-align="center" style="max-height:60vh"}
+
+**Atmosphere**
+
+Clouds reflect visible solar radiation and emit infrared radiation into space and provide an indirect measure of precipitation Microwave frequencies are used to observe precipitation
+
+## \3. Interaction with the Target
+
+![](images/02-images-satellites/s038-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s038-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s038-3.png){fig-align="center" style="max-height:60vh"}
+
+**Electromagnetic Spectrum**
+
+Orbiting satellites carry sensors or instruments Sensors are calibrated to detect various wavelengths along the electromagnetic spectrum, often including visible light
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+In RS, we work on:
+
+- Visible
+- NIR (0.7-1.5 m)
+- Medium IR(1.5-3.0 m)
+- Thermal IR(3.0-15.0 m)
+- Hyperfrequency (1mm-1m)
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s039-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s040-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s041-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s042-1.jpg){fig-align="center" .r-stretch}
+
+## Spectral resolution
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s043-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+- Vesuve ITA
+  - Sentinel-2
+- 12-July-2017
+- Red, green, blue
+:::
+::::
+
+## Spectral resolution
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s044-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+- Vesuve ITA
+  - Sentinel-2
+- 12-July-2017
+- SWIR2, SWIR1, NIR
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s045-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s046-1.jpg){fig-align="center" style="max-height:60vh"}
+
+<http://landsat.gsfc.nasa.gov/education/compositor/>
+
+## \3. Interaction with the Target
+
+![](images/02-images-satellites/s047-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s047-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s047-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s047-4.png){fig-align="center" style="max-height:60vh"}
+
+**Vegetation**
+
+Healthy vegetation absorbs blue and red wavelengths but reflects green and infrared Since we can't see infrared radiation, we see healthy vegetation as green
+
+## \3. Interaction with the Target
+
+![](images/02-images-satellites/s048-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s048-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s048-3.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s048-4.png){fig-align="center" style="max-height:60vh"}
+
+**Water**
+
+Longer visible wavelengths (green and red) and near-IR radiation are absorbed more by water than shorter visible wavelengths (blue) Water usually looks blue or blue-green Sediment in the upper layers of water will cause more reflectance and the water will appear brighter
+
+## \3. Interaction with the Target
+
+![](images/02-images-satellites/s049-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s049-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s049-3.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s049-4.png){fig-align="center" style="max-height:60vh"}
+
+**Soil**
+
+The spectral signature of soil is fairly constant over the range of wavelengths Reflectance is affected by moisture, texture, and mineral content
+
+## \3. Interaction with the Target
+
+![](images/02-images-satellites/s050-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s050-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s050-3.png){fig-align="center" style="max-height:60vh"}
+
+**Spectral Signatures**Power of reflection (reflectance) or emission (emissivity) of objects
+
+as a function of wavelength
+
+## The reflectance curves depend on:
+
+- spectral resolution:
+  - high spectral resolution sensor > continuous signature,
+  - sensor with low spectral resolution > discrete signature (this is the case for most sensors on board satellites, which record information in a limited number of channels).
+- spatial resolution (for example, the reflectance of a forest varies depending on whether we consider a leaf, a tree, a patch of forest, a landscape, etc.)
+
+## {.notitle}
+
+![](images/02-images-satellites/s052-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s053-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s054-1.jpg){fig-align="center" .r-stretch}
+
+## \4. Energy Recording by Sensor
+
+:::: {.columns}
+::: {.column width="40%"}
++
+
++
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s055-1.jpg){fig-align="center"}
+:::
+::::
+
+## \4. Energy Recording by Sensor
+
+![](images/02-images-satellites/s056-1.jpg){fig-align="center" .r-stretch}
+
+## \4. Energy Recording by Sensor
+
+![](images/02-images-satellites/s057-1.jpg){fig-align="center" .r-stretch}
+
+## \4. Energy Recording by Sensor
+
+![](images/02-images-satellites/s058-1.jpg){fig-align="center" .r-stretch}
+
+## \4. Energy Recording by Sensor
+
+![](images/02-images-satellites/s059-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s060-1.jpg){fig-align="center" .r-stretch}
+
+## Types of Resolution
+
+![](images/02-images-satellites/s061-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s061-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s061-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s061-4.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s061-5.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s061-6.png){fig-align="center" style="max-height:60vh"}
+
+**Spatial Resolution**
+
+Spatial resolution refers to the size of the pixels that make up the remote sensing image Images with smaller pixels are said to have a higher spatial resolution, leading to clearer scenes, while images with smaller pixels have a lower spatial resolution
+
+1 x 1 m 4 x 4 m 20 x 20 m 30 x 30 m (SPOT) (Landsat TM)
+
+## Types of Resolution
+
+![](images/02-images-satellites/s062-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s062-2.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s062-3.png){fig-align="center" style="max-height:60vh"}
+
+**Temporal Resolution**
+
+Frequency at which images are recorded/ captured in a specific place on the Earth. The more frequently it is captured, the better or finer the temporal resolution is said to be. **High temporal resolution**: \< 24 hours - 3 days **Medium temporal resolution**: 4 - 16 days **Low temporal resolution**: > 16 days
+
+## Resolution of Orbiting Satellites
+
+![](images/02-images-satellites/s063-1.png){fig-align="center" style="max-height:26vh"}
+![](images/02-images-satellites/s063-2.png){fig-align="center" style="max-height:26vh"}
+![](images/02-images-satellites/s063-3.png){fig-align="center" style="max-height:26vh"}
+
+## Choosing Resolution
+
+![](images/02-images-satellites/s064-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s064-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s064-3.png){fig-align="center" style="max-height:60vh"}
+
+Resolutions are the limiting factor in utilizing remote sensing data A high spatial resolution tends to be accompanied by a low temporal resolution and vice versa For example, Landsat 8 has a spatial resolution of 30 m and a temporal resolution of 16 days, while MODIS has a spatial resolution of 250 m to 1 km and a temporal resolution of 1 to 2 days Fortunately, with emerging technologies, trade-offs between the spatial and temporal resolutions are becoming less of an issue
+
+## Choosing Resolution
+
+![](images/02-images-satellites/s065-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s065-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s065-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s065-4.png){fig-align="center" style="max-height:60vh"}
+
+It is important to pick the most useful resolutions for your specific project High spatial resolutions are useful for small study areas or examining an area in fine detail High temporal resolutions are useful in dynamic, frequently changing environments and areas with high levels of cloud cover
+
+## {.notitle}
+
+![](images/02-images-satellites/s066-1.png){fig-align="center" .r-stretch}
+
+## Resolution tradeoff
+
+- High spatial resolution is associated with low spectral resolution
+- High spectral resolution is associated with low spatial resolution
+- So…
+- Emphasize most important resolution - directly related to the application - and accept other resolutions as given or;
+- Don’t emphasize any particular resolution and accept medium, spectral, spatial, temporal resolution.
+
+## Types of images
+
+(with respect to spatial resolution)
+
+- H resolution image:where pixels are smaller than the objects in the image
+- L resolution image: where pixels are greater than the objects in the image
+
+Strahler, 1980
+
+## L image
+
+![](images/02-images-satellites/s069-1.jpg){fig-align="center" .r-stretch}
+
+## Dichotomy in Remote Sensing
+
+![](images/02-images-satellites/s070-1.jpg){fig-align="center" style="max-height:47vh"}
+![](images/02-images-satellites/s070-2.jpg){fig-align="center" style="max-height:47vh"}
+
+physical landscape
+
+How to infer information about the landscape from a set of measurements that constitute an image?
+
+## {.notitle}
+
+![](images/02-images-satellites/s071-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s072-1.jpg){fig-align="center" .r-stretch}
+
+## Remote Sensing Interpretation
+
+![](images/02-images-satellites/s073-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s073-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s073-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s073-4.png){fig-align="center" style="max-height:60vh"}
+
+Remote sensing data comes in multiple images, each representing a different range, or band, of wavelengths The pixel values of the images represent the intensity of the energy from the source Multiple band images can be stacked and viewed at once The image on the left is a true color composite (colors on the image match real world colors and are the colors our eyes would see) and is created by stacking the red, green, and blue bands The image on the right is a false color composite (colors on the image do not match real world colors) and is created by stacking the near-infrared, red, and green bands
+
+## {.notitle}
+
+![](images/02-images-satellites/s074-1.png){fig-align="center" .r-stretch}
+
+## Why digital image processing?
+
+The use of computer algorithms to perform signal processing on digital images
+
+- To extract information
+- To evaluate a sensor
+- To evaluate images statistically
+- To assess/improve quality
+- To make base data sets (e.g. for GIS)
+- To make art <http://www.remotesensingart.com>
+
+## Digital image processing operations
+
+- Geometric transformation
+- Color correction
+- Image editing
+- Image registration
+- Image projection
+- Compositing
+- Image differencing
+- Image segmentation
+- Pattern recognition
+
+## What is an image? (What’s in an image?)
+
+- An image is a two-dimensional picture that has the
+
+same appearance to a subject (a person)
+
+- A digital image is a discreet representation of an
+
+image using ones and zeros (binary) as used in computing
+
+- A raster image is same as a digital image made up of
+
+a ﬁnite number of pixels
+
+- A pixel is the smallest individual element in a digital
+
+image holding quantized values of brightness
+
+- A pixel has both a position and a value consisting of
+
+a quantile (sample)
+
+## Remote Sensing raster (matrix) data format
+
+![](images/02-images-satellites/s078-1.png){fig-align="center" .r-stretch}
+
+## Les capteurs
+
+![](images/02-images-satellites/s079-1.jpg){fig-align="center" .r-stretch}
+
+## Les capteurs
+
+![](images/02-images-satellites/s080-1.jpg){fig-align="center" .r-stretch}
+
+## Les capteurs
+
+![](images/02-images-satellites/s081-1.jpg){fig-align="center" .r-stretch}
+
+## Les capteurs
+
+![](images/02-images-satellites/s082-1.jpg){fig-align="center" .r-stretch}
+
+## Classification
+
+![](images/02-images-satellites/s083-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s083-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s083-3.png){fig-align="center" style="max-height:60vh"}
+
+Images can be classified into groups of similar pixel values These groups can represent certain land cover types or phenomena on the earth's surface
+
+NASA Global Landcover Classification
+
+## Applications of Classification
+
+![](images/02-images-satellites/s084-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s084-2.png){fig-align="center" style="max-height:60vh"}
+
+Classified images can be used to map landcover type Time-series of classified images can effectively highlight changes in the landscape, such as deforestation and land degradation
+
+MAAP GIF of deforestation classification in the cent ral Peruvian Amazon
+
+## Classification by indices
+
+The indices (semi-empirical approach): with reference to the properties of the reflectance of plants, soils and water, look for a combination of bands that proves to be strongly correlated with the chosen indicator (e.g. biomass, phenology).
+
+NDVI = (NIR - red) / (NIR \+ Red)
+
+![](images/02-images-satellites/s085-1.jpg){fig-align="center" style="max-height:51vh"}
+
+## Classification by indices
+
+There are hundreds of indices available for vairous applications! [https://github.com/awesome-spectral-indices/awesome-spectral-](https://github.com/awesome-spectral-indices/awesome-spectral-indices/blob/main/output/spectral-indices-table.csv) [indices/blob/main/output/spectral-indices-table.csv](https://github.com/awesome-spectral-indices/awesome-spectral-indices/blob/main/output/spectral-indices-table.csv)
+
+![](images/02-images-satellites/s086-1.png){fig-align="center" style="max-height:60vh"}
+
+## Classification: supervised vs unsupervised
+
+![](images/02-images-satellites/s087-1.jpg){fig-align="center" style="max-height:59vh"}
+
+Supervised Unsupervised
+
+## Land Cover & Land Use
+
+- Land cover indicates the visible surface of land (e.g. crops, grass, water, broad-leaved forest or built-up area).
+- Land cover is commonly defined as the vegetation (natural or planted) or man-made constructions (buildings, etc.) which occur on the earth surface. Water, ice, bare rock, sand and similar surfaces also count as land cover.
+- Land use indicates the socioeconomic purpose for which the land is used (e.g. agriculture, forestry, recreation or residential use).
+- Land use is commonly defined as a series of operations on land, carried out by humans, with the intention to obtain products and/or benefits through using land resources.
+
+![](images/02-images-satellites/s088-1.jpg){fig-align="center" style="max-height:57vh"}
+
+## Importance of Land Cover {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+- **Human activities have affected about 80% of the** **terrestrial land surface**.
+- Understanding of how people utilize the land for socio- economical activities (e.g., road infrastructure, agriculture) requires to **precisely map the observed** **(bio)physical cover on the Earth's surface** (e.g., Land Cover).
+- Land Cover (LC) can be considered as a **major** **visible indicator of the human footprint** and an essential component underpinning the development of any efficient and effective environmental and territorial policies.
+- The importance of sustainable management of land resources is also recognized in regional and global policies such as the 2030 Agenda for Sustainable Development contains land-related targets and indicators under **14 out of the 17 Sustainable** **Development Goals (SDGs)**.
+:::
+::: {.column width="45%"}
+![](images/02-images-satellites/s089-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s090-1.jpg){fig-align="center"}
+![](images/02-images-satellites/s090-2.png){fig-align="center"}
+:::
+::: {.column width="30%"}
+2018empty text
+:::
+::::
+
+::: {.source}
+completeness of this information. Copyright, Swiss federal authorities. <http://www.disclaimer.admin.ch/terms_and_conditions.html> Limitation of liability. Although every care has been taken by the Federal Authorities to ensure the accuracy of the information published, no warranty can be given in respect of the accuracy, reliability, up-to-dateness or www.geo.admin.ch is a portal provided by the Federal Authorities of the Swiss Confederation to gain insight on publicly accessible geographical information, data and services 0 <https://s.geo.admin.ch/9c5630efcbPrinted> on 19.12.2022 15:42 MEZScale 1: 1'500'000 20 40 60km
+:::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s091-1.jpg){fig-align="center"}
+![](images/02-images-satellites/s091-2.png){fig-align="center"}
+:::
+::: {.column width="30%"}
+2018empty text
+:::
+::::
+
+::: {.source}
+completeness of this information. Copyright, Swiss federal authorities. <http://www.disclaimer.admin.ch/terms_and_conditions.html> Limitation of liability. Although every care has been taken by the Federal Authorities to ensure the accuracy of the information published, no warranty can be given in respect of the accuracy, reliability, up-to-dateness or www.geo.admin.ch is a portal provided by the Federal Authorities of the Swiss Confederation to gain insight on publicly accessible geographical information, data and services 0 <https://s.geo.admin.ch/9c5630156dPrinted> on 19.12.2022 15:41 MEZScale 1: 1'500'000 20 40 60km
+:::
+
+## What is classiﬁcation?
+
+- thematic information extraction
+- pattern recognition
+- grouping of like-value measurements (pixels)
+- image categorization
+
+## What is classiﬁcation?
+
+- The intent of the classiﬁcation process is to categorize all
+
+pixels in a digital image into one of several land cover classes, or "themes".
+
+- In remote sensing, multispectral (or multi-anything) data
+
+are used to perform the classiﬁcation and it is this multi- variate pattern present within the data for each pixel is used as the numerical basis for categorization
+
+- The objective of image classiﬁcation is to identify and
+
+portray, as a unique gray level (or color), the features occurring in an image in terms of the object or type of land cover these features actually represent on the ground.
+
+## What is classiﬁcation?
+
+![](images/02-images-satellites/s094-1.png){fig-align="center" style="max-height:51vh"}
+
+<http://www.sc.chula.ac.th/courseware/2309507/Lecture/remote18.htm>
+
+## Image classiﬁcation process
+
+deﬁne the problem
+
+select class labels
+
+acquire data
+
+process data to extract thematic information
+
+perform accuracy assessment
+
+distribute results
+
+## deﬁning the problem
+
+- What is thematic information you wish to
+
+extract?
+
+- What are the categories you need?
+- What is the desired extent and temporal
+
+frequency?
+
+- What is the desired accuracy?
+- What are your resources?
+
+## selecting class labels
+
+- What are the categories you need?
+- How detailed should they be?
+- Do you have the information in satellite data to
+
+extract your desired labels?
+
+- What scheme to use?
+- What are your resources?
+
+## process data to extract thematic information
+
+- Which methods to use?
+- How much do you know about your study site - a
+
+lot (supervised) - not so much (unsupervised - or exploratory analysis)
+
+- If supervised, where does your training data come
+
+from? You generate it. You get it from somewhere.
+
+- If unsupervised, how many spectral classes? How
+
+much variability in the landscape?
+
+- Any ancillary information?
+
+## accuracy assessment
+
+- Which methods to use?
+- Where will the “truth” data come from? From you
+
+on the ground, from an ancillary data, from other people, from another map?
+
+- What is the expected accuracy?
+- What is the desired accuracy?
+- What are your resources?
+
+## distribute results
+
+- Map vs. area estimates? (are they the same?)
+- Who is the audience? Technical person - include
+
+most information; End-user - provide the most important information
+
+- What format (data type, data size?)
+- Is the map registered to Earth coordinates to be
+
+used within a GIS?
+
+- What is the accuracy of the map (or the product)
+
+you are delivering? If your audience don’t ask, you do!
+
+## DAVOS, Switzerland FAO LCCS Change (Woody Vegetation) 2003 – 2012
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s101-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+Courtesy: R.Lucas
+:::
+::::
+
+## DAVOS, Switzerland Biomass Change (Woody Vegetation) 2003 – 2012
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/02-images-satellites/s102-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+Courtesy: R.Lucas
+:::
+::::
+
+## EVIDENCE-BASED CHANGE DAVOS, Switzerland FAO LCCS
+
+![](images/02-images-satellites/s103-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s103-2.png){fig-align="center" style="max-height:60vh"}
+
+**Change Events** **(Woody Vegetation)** **2003 – 2012**
+
+***Deforestation*** Height change: Tall (trees) to short (shrubs, graminoids) or bare
+
+Change in Biomass: decrease between 2003-2012
+
+***Regrowth*** Height change: Short (shrubs and trees) to tall (trees)
+
+Change in Biomass: increase between 2003-2012
+
+Courtesy: R.Lucas
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+Current and Emerging Remote Sensing Technologies
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s104-1.jpg){fig-align="center"}
+:::
+::::
+
+## Landsat History
+
+![](images/02-images-satellites/s105-1.png){fig-align="center" style="max-height:26vh"}
+![](images/02-images-satellites/s105-2.jpg){fig-align="center" style="max-height:26vh"}
+![](images/02-images-satellites/s105-3.png){fig-align="center" style="max-height:26vh"}
+
+## {.notitle}
+
+![](images/02-images-satellites/s106-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s107-1.jpg){fig-align="center" .r-stretch}
+
+## Data Portals
+
+![](images/02-images-satellites/s108-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s108-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s108-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s108-4.png){fig-align="center" style="max-height:60vh"}
+
+USGS Earth Explorer Landsat, Sentinel, MODIS, etc. <https://earthexplorer.usgs.gov/> ESA Sentinel Hub Sentinel-1, 2, 3 and 5P <https://scihub.copernicus.eu/>
+
+Earth
+
+FIRMS global fire data
+
+Explorer
+
+<https://earthdata.nasa.gov/earth-observation-> data/near-real-time/firms University of Maryland Global Forest Change data (produced by Hansen et al. 2013) <https://earthenginepartners.appspot.com/scien>
+
+Sentinel Data Hub
+
+ce-2013-global-forest/download_v1.2.html
+
+## Open Source Software/Tools for Image Analysis
+
+![](images/02-images-satellites/s109-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s109-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s109-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s109-4.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s109-5.png){fig-align="center" style="max-height:60vh"}
+
+QGIS <https://qgis.org/en/site/forusers/download.html> Google Earth visualizations
+
+QGIS
+
+<https://earth.google.com/web/> SNAP for ESA data and radar <http://step.esa.int/main/toolboxes/snap/> Landsat explorer app
+
+Google Earth
+
+<http://landsatexplorer.esri.com/> Advanced ARSET training <https://arset.gsfc.nasa.gov/>
+
+SNAP
+
+## Google Earth Engine
+
+:::: {.columns}
+::: {.column width="40%"}
+[https://earthengine.google.com](http://www.earthobservations/)
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s110-1.jpg){fig-align="center"}
+:::
+::::
+
+## Traditional remote sensing product process
+
+![](images/02-images-satellites/s111-1.jpg){fig-align="center" style="max-height:60vh"}
+
+Same data used many times by different users! Long, difficult & repetitive tasks for getting results!
+
+Courtesy of GeoScience Australia
+
+## New Data Cube remote sensing paradigm
+
+:::: {.columns}
+::: {.column width="40%"}
+Various users needs the same data for various purposes… … we can serves all users with one infrastructure
+
+Courtesy of GeoScience Australia
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s112-1.jpg){fig-align="center"}
+:::
+::::
+
+## What are Data Cubes?
+
+Time-series multi-dimensional (space, time, data type) stack of spatially aligned pixels used for efficient and effective access and analysis.
+
+Courtesy of GeoScience Australia
+
+![](images/02-images-satellites/s113-1.jpg){fig-align="center" style="max-height:59vh"}
+
+## Sampling a Data Cube
+
+![](images/02-images-satellites/s114-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s114-2.jpg){fig-align="center" style="max-height:60vh"}
+
+A single time slice, similar to a Time standard **“scene”** can be used to assess a single point in time
+
+Pixels in the Data Cube are processed, aligned, and compressed and ready for data analysis
+
+Adapted from CEOS
+
+## Sampling a Data Cube
+
+![](images/02-images-satellites/s115-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s115-2.jpg){fig-align="center" style="max-height:60vh"}
+
+Several time slices can be combined Time into one to form a “**Mosaic**”. This is often used to reduce clouds or create seasonal or annual images.
+
+**Typical Mosaics** ... Most/Least Recent Pixel, Mean/Median, Geomedian, Min/Max NDVI
+
+Adapted from CEOS
+
+## Sampling a Data Cube
+
+![](images/02-images-satellites/s116-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s116-2.png){fig-align="center" style="max-height:60vh"}
+
+Examples of **Time** **Series** analyses Time include: Land Change (PyCCD), Water Change (WOFS), Parameter variation along a transect (Hovmoller plot)
+
+**Time Series** analyses consider the variation of data over time to assess change
+
+Adapted from CEOS
+
+## Analysis Ready Data are key to reduce the burden on EO data users!
+
+:::: {.columns}
+::: {.column width="40%"}
+**Spending more time in analyzing data than searching & pre-processing data…**
+
+Giuliani G., Chatenoux B., Honeck E., Richard J.-P. (2018) Towards Sentinel 2 Analysis Ready Data: A Swiss Data Cube Perspective. *In:* *IGARSS* *2018* *-* *IEEE* *International* *Geoscience* *and* *Remote* *Sensing* *Symposium. Valencia (Spain). p. 8668-8671*
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s117-1.png){fig-align="center"}
+:::
+::::
+
+## What are Data Cubes?
+
+The **Data Cube** is a solution with value and impact to many global users of satellite data
+
+**Harness the Information Power &** **Maximize the Societal Impact of Satellite Data**
+
+- Users want free and open source solutions.
+- Users want to minimize the time and capacity required
+
+to obtain and prepare satellite data
+
+- Users want to perform time series analyses
+- Users want to use multiple datasets together
+- Users want to “own” the data and keep it locally
+
+![](images/02-images-satellites/s118-1.jpg){fig-align="center" style="max-height:47vh"}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+Proven concept in Australia
+
+… to observe permanent and temporary water bodies
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s119-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+![](images/02-images-satellites/s120-1.jpg){fig-align="center" .r-stretch}
+
+## {.notitle}
+
+![](images/02-images-satellites/s121-1.jpg){fig-align="center" .r-stretch}
+
+## Switzerland is the 2 nd country in the World and 1 st in Europe …to use a Data Cube
+
+![](images/02-images-satellites/s122-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s122-2.jpg){fig-align="center" style="max-height:60vh"}
+
+**Pioneer & Leading country** on this technology for monitoring the environment!
+
+## SWISS DATA CUBE in Numbers {.smaller}
+
+:::: {.columns}
+::: {.column width="40%"}
+**Updated every week!**
+
+**A unique Analysis Ready Data Archive**
+
+**40** years**10** sensors**Official** gov. data **EO** data products
+
+DEM; Climate models; Land Cover,… NDVI, NDWI, EVI, LAI, … time-series
+
+**\> 450** million**\> 3000** billion**10-30-90**m
+
+~**40** millions CHFChatenoux B., Richard J.-P. Small D., Roeoesli C.,
+
+Wingate V., Poussin C., Rodila D., Peduzzi P., Steinmeier C., Ginzler C., Psomas A., Schaepman M., Giuliani G. (2021) The Swiss Data Cube: Analysis Ready Data archive using Earth Observations of Switzerland, ***Nature*** [***Scientific Data***. *8:295* https://doi.org/10.1038/s41597-](https://doi.org/10.1038/s41597-021-01076-6) [021-01076-6](https://doi.org/10.1038/s41597-021-01076-6)
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s123-1.jpg){fig-align="center"}
+:::
+::::
+
+## Environmental monitoring {.smaller .scrollable}
+
+:::: {.columns}
+::: {.column width="40%"}
+**Collaborations**
+
+*Supporting national & cantonal monitoring activities* *Who already benefits (or is interested) by the SDC?*
+
+- *National:* BAFU, swisstopo, FSO, …
+- Snow cover change over the last 35+ years
+    - *Cantons:* Geneva, Vaud, Valais, Neuchâtel, Zurich, Ticino
+- Impact of droughts on vegetation and rivers
+    - *International:* Australia*,* Brazil, Chile, UK, Greece, Israel,
+- Identifying new protection areas with high archeological potential
+- Identifying impervious areas to support climate action plans
+
+Armenia, …
+
+- Contribution to air quality monitoring
+    - *Private sector:* Litix, WeGaw, PicTerra
+- Identifying dust to better predict concentration of pollutants
+    - *Universities:* Bern, Basel, ETHZ, Lausanne, Geneva
+
+**SDG monitoring** **SwissEnvEO**
+
+*Following progresses towards policy framework* *<http://geonetwork.swissdatacube.org*>
+
+- SDG 6.6.1: change in water extent 2TB of freely available satellite-derived national
+- SDG 11.7.1: urban green areas time-series data products (NDVI, LAI, …) – FAIR
+- SDG 15.3.1: land degradation compliant
+
+**Scientific impact** **Data & Analysis services**
+
+*Enhancing environmental monitoring* *Seamless access to the SDC content*
+
+- OGC: *<https://ows.swissdatacube.org/*>
+- 25 publications
+- \> 60 presentations
+    - STAC: *<https://explorer.swissdatacube.org/stac*>
+- \> 20 interviews, newspaper, …
+    - Jupyter Hub: *<https://jupyterhub.swissdatacube.org*/>
+- \> 10 scientific projects supported
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s124-1.jpg){fig-align="center"}
+:::
+::::
+
+## Landsat 8 Cloud-free mosaic - 2016
+
+![](images/02-images-satellites/s125-1.jpg){fig-align="center" .r-stretch}
+
+## Bondo Landslide – 23 august 2017
+
+![](images/02-images-satellites/s126-1.jpg){fig-align="center" .r-stretch}
+
+## Leuk forest fire – 13 august 2003
+
+![](images/02-images-satellites/s127-1.jpg){fig-align="center" .r-stretch}
+
+## Observations de la Terre est utile pour la surveillance des ODDVegetation anomaly - Geneva
+
+![](images/02-images-satellites/s128-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s128-2.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s128-3.jpg){fig-align="center" style="max-height:60vh"}
+
+<http://earthobservations.org/geo_sdgs.php>
+
+## Water quality (TSM) – Thun & Brienz lakes 2016
+
+![](images/02-images-satellites/s129-1.jpg){fig-align="center" .r-stretch}
+
+## Water quality (TSM) – Thun & Brienz lakes 2016
+
+![](images/02-images-satellites/s130-1.jpg){fig-align="center" .r-stretch}
+
+## NO 2 concentration
+
+:::: {.columns}
+::: {.column width="40%"}
+January 2020April 2020
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s131-1.jpg){fig-align="center"}
+:::
+::::
+
+## Monitoring the various impact of climate change…
+
+![](images/02-images-satellites/s132-1.jpg){fig-align="center" .r-stretch}
+
+## Normalized Difference Water Index (NDWI)…
+
+:::: {.columns}
+::: {.column width="40%"}
+Water content of vegetation (2014 vs. 2003)
+
+Giuliani G., Egger E., Italiano J., Poussin C., Richard J.-P., Chatenoux B. (2020) Essential Variables for environmental monitoring: What are the possible contributions of Earth Observation Data Cubes, Data 5:100 <https://www.mdpi.com/2306-5729/5/4/100>
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s133-1.jpg){fig-align="center"}
+:::
+::::
+
+## Trends in vegetation water content…
+
+![](images/02-images-satellites/s134-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s134-2.png){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s134-3.jpg){fig-align="center" style="max-height:60vh"}
+
+…drying conditions
+
+Poussin C., Massot A., Ginzler C., Weber D., Chatenoux B., Lacroix P., Piller T., Nguyen L., Giuliani G. (2021) Drying conditions in Switzerland - Indication from a 35-year Landsat trend analysis of vegetation water content estimates to support SDGsfactors, ***Big*** ***Earth Data .DOI: 10.1080/20964471.2021.1974681*
+
+## Greening vegetation in Switzerland
+
+![](images/02-images-satellites/s135-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s135-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s135-3.jpg){fig-align="center" style="max-height:60vh"}
+
+…a positive impact of climate change
+
+Obuchowicz C., Poussin C., Giuliani G., Change in observed long-term greening across Switzerland – Evidence from a three decades NDVI time-series and its relationship with climate and land cover factors, ***Big*** ***Earth Data .DOI: 10.1080/20964471.2023.2268322*
+
+## Thermal mapping – 2021 vs 2023 (June-September)
+
+![](images/02-images-satellites/s136-1.jpg){fig-align="center" .r-stretch}
+
+## Local Climate Zones…
+
+…a universal approach to describe and characterize the physical nature of cities for urban climatologists
+
+![](images/02-images-satellites/s137-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## {.notitle}
+
+![](images/02-images-satellites/s138-1.png){fig-align="center" style="max-height:25vh"}
+![](images/02-images-satellites/s138-2.png){fig-align="center" style="max-height:25vh"}
+![](images/02-images-satellites/s138-3.jpg){fig-align="center" style="max-height:25vh"}
+![](images/02-images-satellites/s138-4.png){fig-align="center" style="max-height:25vh"}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+**Water detection – Drought impact (2018)**
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s139-1.jpg){fig-align="center"}
+:::
+::::
+
+## Fractional Vegetation Cover…
+
+![](images/02-images-satellites/s140-1.jpg){fig-align="center" style="max-height:40vh"}
+![](images/02-images-satellites/s140-2.jpg){fig-align="center" style="max-height:40vh"}
+
+## {.notitle}
+
+![](images/02-images-satellites/s141-1.jpg){fig-align="center" style="max-height:60vh"}
+
+Mean FVC 2022 Standard Deviation FC - 2022
+
+## 2005/2017 1995/2005
+
+![](images/02-images-satellites/s142-1.jpg){fig-align="center" .r-stretch}
+
+## Snow Cover change for the last 20 years!
+
+Permanent snow area decreased of 4% (2100km2) while surface where snow is rare has increased of 8% (5200km2).
+
+![](images/02-images-satellites/s143-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-images-satellites/s143-2.png){fig-align="center" style="max-height:60vh"}
+
+## GEOTOOLS-RS2: Towards EO Data Science
+
+:::: {.columns}
+::: {.column width="60%"}
+- 4 sessions
+  - *Session 1 - Vendredi 20 février 2026* Data Cube et Analyse d’images
+  - *Session 2 - Vendredi 27 février 2026* Analyse de données spatio-temporelles
+  - *Session 3 - Vendredi 6 mars 2026* Analyse de données SAR & LiDAR
+  - *Session 4 - Vendredi 13 mars 2026* Machine Learning, classification & detection de changements
+:::
+::: {.column width="40%"}
+![](images/02-images-satellites/s144-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+MERCI / THANK YOU
+:::
+::: {.column width="60%"}
+![](images/02-images-satellites/s145-1.jpg){fig-align="center"}
+:::
+::::

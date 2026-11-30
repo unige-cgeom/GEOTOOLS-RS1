@@ -1,0 +1,110 @@
+---
+title: "Mettre à jour le cours"
+subtitle: "Guide pour l’équipe enseignante"
+---
+
+Ce site est entièrement généré par [Quarto](https://quarto.org) à partir des fichiers du dépôt [unige-cgeom/GEOTOOLS-RS1](https://github.com/unige-cgeom/GEOTOOLS-RS1). Chaque modification poussée sur la branche `main` est publiée automatiquement sur GitHub Pages (workflow `.github/workflows/publish.yml`).
+
+## Organisation des fichiers
+
+```
+_quarto.yml                  configuration du site (menus, barre latérale, pied de page)
+_brand.yml                   couleurs, police et logos UNIGE (site, diapositives, PDF)
+_extensions/geotools/        LAYOUT DE TOUS LES DOCUMENTS (formats, thèmes, modèles Office)
+  _extension.yml             options des formats geotools-*
+  assets/slides.scss         style des diapositives en ligne
+  assets/reference.pptx      modèle PowerPoint (bandeau UNIGE)
+  assets/reference.docx      modèle Word (en-tête, styles)
+  assets/typst-header.typ    en-tête et pied de page des PDF
+_partials/_problematique.qmd encadré « problématique » commun à tous les TP
+_scripts/fix_pptx.py         nettoyage automatique des PowerPoint après le rendu
+index.qmd                    page d’accueil et programme
+jour1/ … jour5/              une page index.qmd par jour
+  cours/*.qmd                diapositives du cours (+ images/)
+  tp/*.qmd                   fiches de TP et introductions aux TP (+ images/)
+examen/                      consignes d’examen et modèle de présentation
+donnees/                     fichiers téléchargeables (zone d’étude, données du TP4)
+ressources/                  liens utiles et ce guide
+```
+
+## Deux types de documents
+
+| Type | En-tête YAML | Sorties produites |
+|---|---|---|
+| **Cours** (diapositives) | `format:`<br>`  geotools-revealjs: default`<br>`  geotools-pptx: default` | `cours.html` (diapositives en ligne, avec bouton « ⬇ PowerPoint ») et `cours.pptx` |
+| **TP** (documents) | `format:`<br>`  geotools-html: default`<br>`  geotools-typst: default`<br>`  geotools-docx: default` | page web avec liens « Télécharger en PDF / en Word », `tp.pdf`, `tp.docx` |
+
+Toute page sans `format:` (pages d’accueil, pages des jours…) est une simple page web.
+
+::: {.callout-tip title="Harmonisation"}
+Le layout n’est **jamais** défini dans les documents eux-mêmes : pour changer une couleur, une police, le bandeau des diapositives ou l’en-tête des PDF, modifiez uniquement `_brand.yml` ou `_extensions/geotools/`. Tous les documents suivent automatiquement.
+:::
+
+## Écrire une diapositive
+
+Chaque titre de niveau 2 (`##`) crée une nouvelle diapositive :
+
+```markdown
+## Résolution spatiale
+
+:::: {.columns}
+::: {.column width="45%"}
+- taille du plus petit détail observable
+- Sentinel-2 : 10 m · Landsat 8 : 30 m
+:::
+::: {.column width="55%"}
+![](images/mon-cours/resolution.png){fig-align="center"}
+:::
+::::
+
+::: {.source}
+Source : USGS
+:::
+```
+
+- `## {.notitle}` : diapositive sans titre (image pleine page).
+- `{.smaller}` / `{.scrollable}` après un titre : texte plus petit / diapositive défilante.
+- `::: {.source}` : crédit ou source en petits caractères.
+- `::: notes` : notes de l’orateur (visibles avec la touche `S`, exportées dans le PowerPoint).
+
+Les cours de 2026 ont été **convertis automatiquement** depuis les PDF : le texte est éditable et chaque figure correspond à une image `images/<cours>/sNNN-k.png|jpg` (numéro de la diapositive d’origine). Relisez et simplifiez-les au fil des mises à jour.
+
+## Écrire un TP
+
+```markdown
+## Partie 1 — Titre de section
+
+1. Étape numérotée…
+
+![](images/tp1/capture.png){width="70%"}
+
+::: {.callout-tip title="Question" icon=false}
+Que représente cet histogramme ?
+:::
+
+::: {.callout-note title="À noter"}
+Information complémentaire.
+:::
+
+::: {.callout-warning title="Attention"}
+Point de vigilance (bug connu, erreur fréquente…).
+:::
+```
+
+L’encadré « problématique » s’insère avec `{{< include ../../_partials/_problematique.qmd >}}`.
+
+## Ajouter un nouveau document
+
+1. Créez le fichier `.qmd` dans le dossier du jour (`jourN/cours/` ou `jourN/tp/`) en copiant l’en-tête d’un document du même type.
+2. Ajoutez une carte sur la page `jourN/index.qmd` (copiez une carte existante).
+3. Pour un TP, ajoutez-le aussi dans la barre latérale (`sidebar` dans `_quarto.yml`).
+
+## Prévisualiser et publier
+
+```bash
+quarto preview              # aperçu local avec rechargement automatique
+quarto render               # rendu complet dans _site/
+git add . && git commit -m "Mise à jour du TP2" && git push   # publication automatique
+```
+
+La publication se fait via GitHub Actions sur la branche `gh-pages` (Settings → Pages → Source : *Deploy from a branch*, branche `gh-pages`).

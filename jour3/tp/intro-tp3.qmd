@@ -1,0 +1,42 @@
+---
+title: "TP3 — Introduction"
+subtitle: "Classifications et statistiques de surface"
+author: "G. Giuliani, C. Planque, S. Chognard, A. Lambiel, M. Bonnier"
+categories: ["Jour 3", "Introduction TP"]
+format:
+  geotools-revealjs:
+    footer: "GEOTOOLS-RS · Jour 3 · Introduction au TP3"
+    title-slide-attributes:
+      data-background-image: "../../assets/tp-background.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+  geotools-pptx: default
+---
+
+## Problématique des TP
+
+::: {.callout-important title="Fil rouge de la semaine" icon=false}
+« Un des objectifs du canton de Genève est de promouvoir les espaces végétalisés et les zones naturelles en milieu urbain. **Quelle proportion du territoire était recouverte en 2021 par des zones naturelles ?** »
+:::
+
+## Résultats du TP2 : indices spectraux
+
+:::: {.columns}
+::: {.column width="50%"}
+![NDVI](images/intro/ndvi.jpg){fig-align="center"}
+:::
+::: {.column width="50%"}
+![NDBI](images/intro/ndbi.jpg){fig-align="center"}
+:::
+::::
+
+## Objectifs du TP3
+
+- Visualiser le comportement spectral des objets.
+- Comprendre le fonctionnement des différents types de classifications.
+- Optimiser les classifications.
+- Réaliser des statistiques de surface.
+
+::: {.callout-tip title="Document du TP"}
+Toutes les instructions se trouvent dans la fiche [TP3 — Classifications et statistiques de surface](tp3.qmd).
+:::

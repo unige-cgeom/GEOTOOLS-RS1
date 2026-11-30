@@ -1,0 +1,64 @@
+---
+title: "Jour 1 — Introduction, images et satellites"
+subtitle: "Lundi 26 janvier 2026"
+---
+
+Introduction générale au cours, principes physiques de la télédétection, satellites et capteurs. L’après-midi est consacré à l’acquisition d’images Landsat et Sentinel-2 et à la création de mosaïques.
+
+## Matin — cours
+
+:::: {.resource-grid}
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Introduction générale
+
+Grégory Giuliani — présentation du cours, objectifs, organisation et évaluation
+
+::: {.actions}
+[Diapositives en ligne](cours/01-introduction-generale.qmd) [PowerPoint](cours/01-introduction-generale.pptx)
+:::
+:::
+
+::: {.resource-card .cours}
+[Cours]{.kind}
+
+#### Principes physiques et images — satellites et capteurs
+
+Grégory Giuliani — observation de la Terre, rayonnement, résolutions, programmes Landsat et Sentinel
+
+::: {.actions}
+[Diapositives en ligne](cours/02-images-satellites.qmd) [PowerPoint](cours/02-images-satellites.pptx)
+:::
+:::
+
+::: {.resource-card .cours}
+[Introduction aux TP]{.kind}
+
+#### Introduction au TP1
+
+C. Planque, S. Chognard, A. Lambiel, M. Bonnier — objectifs et déroulement de l’après-midi
+
+::: {.actions}
+[Diapositives en ligne](tp/intro-tp1.qmd) [PowerPoint](tp/intro-tp1.pptx)
+:::
+:::
+::::
+
+## Après-midi — travaux pratiques
+
+:::: {.resource-grid}
+::: {.resource-card .tp}
+[Travaux pratiques]{.kind}
+
+#### TP1 — Acquisition d’images satellitaires
+
+Recherche et téléchargement d’images Landsat et Sentinel-2 (Copernicus Browser, EarthExplorer), puis création de mosaïques de rasters dans ArcGIS Pro.
+
+::: {.actions}
+[Lire en ligne](tp/tp1.qmd) [PDF](tp/tp1.pdf) [Word](tp/tp1.docx)
+:::
+:::
+::::
+
+La zone d’étude (`AOI_2026.geojson`, `aoi.gpkg`) est disponible sur la page [Données](../donnees/index.qmd).

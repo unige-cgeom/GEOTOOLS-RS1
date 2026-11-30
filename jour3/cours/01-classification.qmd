@@ -1,0 +1,656 @@
+---
+title: "Classifications non supervisées et supervisées"
+author: "Grégory Giuliani"
+categories: ["Jour 3", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/01-classification/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 3 · Classifications non supervisées et supervisées"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 1.GEOTOOLS-RS classification_2026.pdf -->
+
+## Image Classification: Why classify?
+
+Make sense of a landscape place landscape into categories (classes)
+
+Classification scheme = structure of classes Depends on users’ needs
+
+![](images/01-classification/s002-1.jpg){fig-align="center" style="max-height:55vh"}
+
+## What is a classified image?
+
+:::: {.columns}
+::: {.column width="60%"}
+Image has been processed to put each pixel into a category
+
+Result is a vegetation map, land use map, or other map grouping related features
+
+Categories are defined by the intended use of the map
+
+Can be few or many categories, depending on the purpose of the map and available resources
+:::
+::: {.column width="40%"}
+![](images/01-classification/s003-1.jpg){fig-align="center"}
+:::
+::::
+
+## Example Uses
+
+:::: {.columns}
+::: {.column width="45%"}
+Provide context
+
+Landscape planning or assessment
+
+Research projects
+
+Drive models
+
+Global carbon budgets
+
+Meteorology
+
+Biodiversity
+
+Ecology
+:::
+::: {.column width="55%"}
+![](images/01-classification/s004-1.jpg){fig-align="center"}
+:::
+::::
+
+## Classification
+
+The process of sorting pixels into a finite number of individual classes, or categories of data, based on their spectral response (the measured brightness of a pixel across the image bands, as reflected by the pixel’s spectral signature).
+
+![](images/01-classification/s005-1.png){fig-align="center" style="max-height:60vh"}
+
+## Basic strategy: How do you do it?
+
+Use radiometric properties of remote sensor
+
+Different objects have different spectral signatures
+
+![](images/01-classification/s006-1.png){fig-align="center" style="max-height:60vh"}
+
+## Image Classification
+
+The underlying assumption of image classification is that spectral response of a particular feature (i.e., land-cover class) will be relatively consistent throughout the image.
+
+![](images/01-classification/s007-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Image classification example
+
+:::: {.columns}
+::: {.column width="40%"}
+Digital Thematic
+:::
+::: {.column width="60%"}
+![](images/01-classification/s008-1.jpg){fig-align="center"}
+:::
+::::
+
+## Image classification example
+
+:::: {.columns}
+::: {.column width="65%"}
+![](images/01-classification/s009-1.jpg){fig-align="center"}
+:::
+::: {.column width="35%"}
+black = water
+
+yellow = open/field
+
+dark green = dense forest
+
+light green = sparse forest
+
+bronze = mixed urban
+
+red = dense urban
+:::
+::::
+
+## Information classes vs. Spectral classes
+
+- Information classes are categorical, such as crop type, forest type, tree species, different geologic units or rock types, etc.
+- Spectral classes are groups of pixels that are uniform (or near-similar) with respect to their brightness values in the different spectral channels of the data.
+
+![](images/01-classification/s010-1.png){fig-align="center" style="max-height:60vh"}
+
+## Classification Strategies
+
+- Supervised classification
+
+We impose our perceptions on the spectral data
+
+- Unsupervised classification
+
+Spectral data imposes constraints on our interpretation
+
+![](images/01-classification/s011-1.jpg){fig-align="center" style="max-height:59vh"}
+
+## Image classification
+
+Classification
+
+Unsupervised Classification Supervised Classification (Clustering)
+
+Distribution FreeStatistical Techniques
+
+No extensive prior knowledge required
+
+Euclidean classifier
+
+Unknown, but distinct, spectral classes are generated
+
+K-nearest neighbour
+
+Limited control over classes and identities
+
+Minimum distance
+
+No detailed information
+
+Decision Tree
+
+![](images/01-classification/s012-1.png){fig-align="center" style="max-height:54vh"}
+![](images/01-classification/s012-2.png){fig-align="center" style="max-height:54vh"}
+![](images/01-classification/s012-3.png){fig-align="center" style="max-height:54vh"}
+![](images/01-classification/s012-4.png){fig-align="center" style="max-height:54vh"}
+
+## Classification Approaches
+
+![](images/01-classification/s013-1.png){fig-align="center" .r-stretch}
+
+## Unsupervised Classification
+
+Unsupervised classification (a.k.a., “clustering”) identifies groups of pixels that exhibit a similar spectral response
+
+These spectral classes are then assigned “meaning” by the analyst (e.g., assigned to land-cover categories)
+
+![](images/01-classification/s014-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Supervised Classification
+
+Supervised classification uses image pixels representing regions of known, homogenous surface composition -- training areas -- to classify unknown pixels.
+
+![](images/01-classification/s015-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Unsupervised vs. Supervised Classification
+
+Unsupervised: bulk of analyst’s work comes after the classification process
+
+Supervised: bulk of analyst’s work comes before the classification process
+
+![](images/01-classification/s016-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Advantages and Disadvantages of Unsupervised Classification
+
+*Advantages*
+
+- No prior knowledge of the image area is required
+- Human error is minimized
+- Unique spectral classes are produced
+- Relatively fast and easy to perform
+
+*Disadvantages*
+
+- Spectral classes do not represent features on the ground
+- Does not consider spatial relationships in the data
+- Can be very time consuming to interpret spectral classes
+- Spectral properties vary over time, across images
+
+## Process of Unsupervised Classification
+
+1. Determine a general classification scheme
+2. Assign pixels to spectral classes (ISODATA)
+3. Assign spectral classes to informational classes
+
+![](images/01-classification/s018-1.png){fig-align="center" style="max-height:58vh"}
+
+## Process of Unsupervised Classification
+
+1. Determine a general classification scheme
+  - Depends upon the purpose of the classification
+  - With unsupervised classification, the scheme does not need to be very specific
+2. Assign pixels to spectral classes (ISODATA)
+3. Assign spectral classes to informational classes
+
+## Process of Unsupervised Classification
+
+1. Determine a general classification scheme
+2. Assign pixels to spectral classes (ISODATA)
+  - Group pixels into groups of similar values based on pixel value relationships in multi- dimensional feature space (clustering)
+  - Iterative ISODATA technique is the most common
+3. Assign spectral classes to informational classes
+
+## ISODATA
+
+“Iterative Self-Organizing Data Analysis Technique”
+
+Uses “spectral distance” between image pixels in feature space to classify pixels into a specified number of unique spectral groups (or “clusters”)
+
+![](images/01-classification/s021-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## ISODATA Advantages & Disadvantages
+
+- Not biased to the top pixels in the image (as sequential clustering can be)
+- Non-parametric--data does not need to be normally distributed
+- Very successful at finding the “true” clusters within the data if enough iterations are allowed
+- Cluster signatures saved from ISODATA are easily incorporated and manipulated along with (supervised) spectral signatures
+- Slowest (by far) of the clustering procedures.
+
+![](images/01-classification/s022-1.jpg){fig-align="center" style="max-height:54vh"}
+
+## Process of Unsupervised Classification
+
+1. Determine a general classification scheme
+2. Assign pixels to spectral classes (ISODATA)
+3. Assign spectral classes to informational classes
+  - Once the spectral clusters in the image are identified, the analyst must assign them to the “informational” classes of the classification scheme (i.e., land cover)
+
+## Spectral to Informational Classes
+
+![](images/01-classification/s024-1.png){fig-align="center" .r-stretch}
+
+## Spectral to Informational Classes
+
+![](images/01-classification/s025-1.png){fig-align="center" .r-stretch}
+
+## Unsupervised Classification – post classification sorting, labeling
+
+The analyst determines the The result of the ground cover for each of the unsupervised classification is clusters… not yet information until…
+
+**???** **Water**
+
+**Water** **???**
+
+**???** **Conifer**
+
+**???** **Conifer**
+
+**Hardwood** **???**
+
+**???** **Hardwood**
+
+## Unsupervised Classification
+
+The result is essentially It is a simple process to the same as that of the regroup (recode) the clusters supervised classification: into meaningful information classes (the legend).
+
+**Legend** **Labels** Water **Water**
+
+**Water** Conif.
+
+**Conifer**
+
+Hardw. **Conifer**
+
+**Hardwood**
+
+**Hardwood**
+
+![](images/01-classification/s027-1.png){fig-align="center" style="max-height:48vh"}
+
+## Supervised Classification
+
+Supervised classification uses image pixels representing regions of known, homogenous surface composition -- training areas -- to classify unknown pixels.
+
+The underlying assumption is that spectral response of a particular feature (i.e., land-cover class) will be relatively consistent throughout the image.
+
+![](images/01-classification/s028-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Advantages and Disadvantages of Supervised Classification
+
+*Advantages*
+
+- Generates informational classes representing features on the ground
+- Training areas are reusable (assuming they do not change; e.g. roads)
+
+*Disadvantages*
+
+- Information classes may not match spectral classes (e.g., a supervised classification of “forest” may mask the unique spectral properties of pine and oak stands that comprise that forest)
+- Homogeneity of information classes varies
+- Difficulty and cost of selecting training sites
+- Training areas may not encompass unique spectral classes
+
+## Process of Supervised Classification
+
+1. Determine a classification scheme
+2. Create training areas
+3. Generate training area signatures
+4. Evaluate and refine signatures
+5. Assign pixels to classes using a classifier (a.k.a., “decision rule”)
+
+![](images/01-classification/s030-1.jpg){fig-align="center" style="max-height:43vh"}
+![](images/01-classification/s030-2.jpg){fig-align="center" style="max-height:43vh"}
+
+## Supervised Classification
+
+Supervised classification requires the analyst to select training areas where he/she knows what is on the ground Mean Spectral and then digitize a polygon within that The computer then creates... Signatures area… Conifer
+
+Area
+
+Water
+
+Deciduous
+
+![](images/01-classification/s031-1.png){fig-align="center" style="max-height:50vh"}
+
+## Supervised Classification
+
+Information Mean Spectral Multispectral Image Signatures
+
+Conifer
+
+Deciduous
+
+Water
+
+![](images/01-classification/s032-1.png){fig-align="center" style="max-height:59vh"}
+
+## \1. Determine Classification Scheme
+
+Depends upon the purpose of the classification
+
+Make the scheme as specific as resources and available reference data allow
+
+You can always generalize your classification scheme to make it less specific; making it more specific involves starting over
+
+![](images/01-classification/s033-1.png){fig-align="center" style="max-height:60vh"}
+
+## \2. Create Training Areas
+
+Digitizing: drawing polygons around areas in the image
+
+Seeding: “grows” areas based on spectral similarity to seed pixel
+
+Using existing data: existing maps, field data (GPS, etc.), high-resolution imagery
+
+Feature space image training areas
+
+![](images/01-classification/s034-1.jpg){fig-align="center" style="max-height:59vh"}
+
+## Training Area methods
+
+![](images/01-classification/s035-1.jpg){fig-align="center" .r-stretch}
+
+## Digitizing
+
+![](images/01-classification/s036-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s036-2.png){fig-align="center" style="max-height:60vh"}
+
+Selecting ROIs
+
+## Training Areas “Best Practices”
+
+Number of pixels > 100 per class
+
+Individual training sites should be between 10 to 40 pixels
+
+Sites should be dispersed throughout the image
+
+Uniform and homogeneous sites
+
+![](images/01-classification/s037-1.jpg){fig-align="center" style="max-height:59vh"}
+
+## \3. Generate Training Areas Signatures
+
+Signatures represent the collective spectral properties of all the training areas defined for a particular class
+
+The most important step in supervised classification
+
+![](images/01-classification/s038-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Types of Signatures
+
+*Parametric:* signature that is based on statistical parameters (e.g., mean) of the pixels that are in the training area (normal distribution assumption)
+
+*Non-parametric:* signature that is not based on statistics, but on discrete objects (polygons or rectangles) in a feature space image
+
+## Parametric Signatures
+
+:::: {.columns}
+::: {.column width="70%"}
+![](images/01-classification/s040-1.jpg){fig-align="center"}
+:::
+::: {.column width="30%"}
+e.g., mean of the pixels that are in the training area
+:::
+::::
+
+## Parametric Signatures
+
+:::: {.columns}
+::: {.column width="40%"}
+e.g., mean of the pixels that are in the training area
+:::
+::: {.column width="60%"}
+![](images/01-classification/s041-1.png){fig-align="center"}
+:::
+::::
+
+## Non-Parametric Signatures
+
+:::: {.columns}
+::: {.column width="40%"}
+e.g., polygons in a
+
+feature space
+:::
+::: {.column width="60%"}
+![](images/01-classification/s042-1.png){fig-align="center"}
+:::
+::::
+
+## \4. Evaluate and Refine Signatures
+
+Attempt to reduce or eliminate overlapping, non-homogeneous, non-representative signatures
+
+Signatures should be as “spectrally distinct” as possible
+
+![](images/01-classification/s043-1.png){fig-align="center" style="max-height:60vh"}
+
+## Some Signature Evaluation Methods
+
+1. Ellipse evaluation (feature space)
+2. Contingency matrices
+3. Training area histograms
+4. Signature plots
+
+## Contingency Matrix {.smaller}
+
+Contingency analysis produces a matrix showing the percentage of pixels that are classified correctly in a preliminary image classification of only the training areas
+
+It assumes that most of the training area pixels should be assigned to their respective land- cover class
+
+If a significant percentage of training pixels are classified as another land-cover, it indicates that the spectral signatures are not distinct enough to produce an accurate classification of the
+
+Actual Land-
+
+entire image
+
+cover Classifi ed Mixed Mixed Mixed Land-cover Pine Pine Oak Fir Grass Scrub Agricult UnVeg Pine 101 96 1 2 0 0 0 0 Mixed Pine 24 213 3 2 0 0 0 0 Mixed Oak 4 23 19 0 0 0 0 0 Mixed Fir 7 25 0 64 0 0 0 0 Grass 0 0 0 0 90 1 9 55 Scrub 0 0 0 0 2 31 0 0 Agricult. 0 0 0 0 2 0 213 57 UnVeg 0 0 0 0 5 0 14 997 Column 136 357 23 68 99 32 236 1109 Total % Correct 74.3% 59.7% 82.6% 94.1% 90.9% 96.9% 90.3% 89.9%
+
+## Training Area Histograms
+
+![](images/01-classification/s046-1.png){fig-align="center" .r-stretch}
+
+## Signature Plots
+
+![](images/01-classification/s047-1.png){fig-align="center" .r-stretch}
+
+## Signature Refinement Methods
+
+Refine training area boundaries
+
+Add/delete training areas
+
+Modify classification scheme/merge signatures
+
+## Merge Signatures
+
+![](images/01-classification/s049-1.png){fig-align="center" .r-stretch}
+
+## Merge Signatures
+
+![](images/01-classification/s050-1.png){fig-align="center" .r-stretch}
+
+## \5. Assign Pixels to Classes
+
+Each pixel is independently compared to each signature relative to the selected classification criteria, or “decision rule”
+
+Pixels that satisfy the criteria for a class signature are assigned to that class
+
+![](images/01-classification/s051-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## Classification “Decision Rules”
+
+*Parametric:* image is classified based on a statistical representation of the data derived from the training area signatures; all image pixels are classified Parametric classifiers are “comprehensive”; they assign every pixel in an image to a class (regardless of how well that pixel fits into the classification scheme)
+
+*Non-parametric:* pixels are classified as objects in feature space; only those pixels within the feature space object are classified
+
+## Decision Rules in Spectral Feature Space
+
+![](images/01-classification/s053-1.jpg){fig-align="center" style="max-height:53vh"}
+![](images/01-classification/s053-2.jpg){fig-align="center" style="max-height:53vh"}
+![](images/01-classification/s053-3.jpg){fig-align="center" style="max-height:53vh"}
+
+Minimum Distance Maximum Likelihood Parallelpiped to Means
+
+## Unsupervised classification, The computer or algorithm automatically group pixels with similar spectral characteristics (means, standard deviations, covariance matrices, correlation matrices, etc.) into unique
+
+***Supervised classification .* Identify known a priori through a combination of fieldwork, map analysis, and personal experience as *training sites*; the spectral characteristics of these sites are used to train the classification algorithm for eventual land- clusters according to some statistically cover mapping of the remainder of the determined criteria. The analyst then image. Every pixel both within and outside re-labels and combines the spectral the training sites is then evaluated and clusters into information classes. assigned to the class of which it has the highest likelihood of being a member.
+
+![](images/01-classification/s054-1.png){fig-align="center" style="max-height:54vh"}
+![](images/01-classification/s054-2.jpg){fig-align="center" style="max-height:54vh"}
+
+## Sources of Errors
+
+Acquisition Data Processing
+
+(Geometric Aspects, Sensor Systems, (Geometric Rectification, Platforms, Radiometric Rectification, Ground Control, Data conversion) Scene Considerations)
+
+Implementation
+
+Decision Making
+
+*x*(*i*,*j*)=*d*(*y*(*i*,*j*))*e*(*i*,*j*) +
+
+Data Conversion
+
+(Raster to Vector
+
+Final Product Presentation Error Assessment
+
+Vector to Raster) (Sampling Spatial Error Error Matrix Thematic Error Locational Accuracy…)
+
+![](images/01-classification/s055-1.png){fig-align="center" style="max-height:30vh"}
+![](images/01-classification/s055-2.png){fig-align="center" style="max-height:30vh"}
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://doi.org/10.3390/rs11222616>
+:::
+::: {.column width="60%"}
+![](images/01-classification/s056-1.jpg){fig-align="center"}
+:::
+::::
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+<https://doi.org/10.3390/rs11222616>
+:::
+::: {.column width="60%"}
+![](images/01-classification/s057-1.jpg){fig-align="center"}
+:::
+::::
+
+## Hard vs. Fuzzy Classification
+
+- Supervised and unsupervised classification algorithms typically use hard classification logic to produce a classification map that consists of hard, discrete categories (e.g., forest, agriculture).
+- Fuzzy classification logic, takes into account the heterogeneous and imprecise nature (mix pixels) of the real world. Proportion of the m classes within a pixel (e.g., 10% bare soil, 10% shrub, 80% forest). Fuzzy classification schemes are not currently standardized.
+
+![](images/01-classification/s058-1.png){fig-align="center" style="max-height:57vh"}
+
+## Pixel-based vs. Object-oriented Classification
+
+:::: {.columns}
+::: {.column width="45%"}
+- Processing the entire scene pixel by pixel. This is commonly referred to as per-pixel (pixel-based) classification.
+- Object-oriented classification techniques allow the analyst to decompose the scene into many relatively homogenous image objects (referred to as patches or segments) using a multi-resolution image segmentation process. Object-oriented classificationbasedonimage segmentationis oftenusedforthe analysisofhigh-spatial-resolution imagery (e.g., 1 x 1 m Space Imaging IKONOS and 0.61 x 0.61 m Digital Globe QuickBird)
+:::
+::: {.column width="55%"}
+![](images/01-classification/s059-1.jpg){fig-align="center"}
+:::
+::::
+
+## Classification – Final Thoughts
+
+- Classifications are never complete -- they end when time and money run out
+- Classification is iterative -- it’s tough to get it right the first few iterations
+- Consider a hybrid classification -- part supervised, part unsupervised
+- Manual Classification and/or Editing is not cheating!
+
+![](images/01-classification/s060-1.jpg){fig-align="center" style="max-height:52vh"}
+
+## Land Cover
+
+![](images/01-classification/s061-1.jpg){fig-align="center" .r-stretch}
+
+## Ecosystem extent
+
+![](images/01-classification/s062-1.jpg){fig-align="center" .r-stretch}
+
+## Ecosystem services – Carbon storage
+
+![](images/01-classification/s063-1.jpg){fig-align="center" .r-stretch}
+
+## Example of translation IPCC – Level 1
+
+![](images/01-classification/s064-1.jpg){fig-align="center" .r-stretch}
+
+## Landscape Ecological Assessment…
+
+…Landscap Mosaic to identify natural/anthropic impacts
+
+The Landscape Mosaic is a tri-polar classification of a location accounting for the relative contributions of three prevalent land cover types, i.e., Agriculture, Natural, Developed in the window surrounding that location. It provides a **landscape perspective of anthropic threats** posed by agriculture and urban development, and the spatial- temporal shifting of the landscape mosaic indicates landscapes where anthropic intensity has changed.
+
+![](images/01-classification/s065-1.jpg){fig-align="center" style="max-height:60vh"}
+
+## LM - 19 classes
+
+![](images/01-classification/s066-1.jpg){fig-align="center" .r-stretch}
+
+## LM – Startification layers
+
+![](images/01-classification/s067-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s067-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s067-3.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s067-4.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s067-5.jpg){fig-align="center" style="max-height:60vh"}
+![](images/01-classification/s067-6.jpg){fig-align="center" style="max-height:60vh"}
+
+Agriculture Developed Natural
+
+Diversity Anthropic intensity Naturality
+
+## {.notitle}
+
+:::: {.columns}
+::: {.column width="40%"}
+gregory.giuliani@unige.ch gregory.giuliani@unepgrid.ch <http://www.unige.ch/envirospace/people/giuliani/>
+:::
+::: {.column width="60%"}
+![](images/01-classification/s068-1.jpg){fig-align="center"}
+:::
+::::

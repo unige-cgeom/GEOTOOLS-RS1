@@ -1,0 +1,16 @@
+<!-- GEOTOOLS-RS : bouton de téléchargement PowerPoint dans le bandeau des diapositives -->
+<script>
+window.addEventListener("load", function () {
+  var footer = document.querySelector(".reveal .footer");
+  if (!footer) return;
+  var path = window.location.pathname;
+  if (!/\.html$/.test(path)) { path = path.replace(/\/?$/, "/index.html"); }
+  var a = document.createElement("a");
+  a.className = "geotools-dl";
+  a.href = path.replace(/\.html$/, ".pptx");
+  a.setAttribute("download", "");
+  a.title = "Télécharger ces diapositives au format PowerPoint";
+  a.textContent = "⬇ PowerPoint";
+  footer.appendChild(a);
+});
+</script>

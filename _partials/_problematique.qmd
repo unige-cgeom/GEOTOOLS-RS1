@@ -1,0 +1,3 @@
+::: {.callout-important title="Problématique des travaux pratiques" icon=false}
+Ces travaux pratiques ont pour but de répondre à la problématique suivante : **« Un des objectifs du canton de Genève est de promouvoir les espaces végétalisés et les zones naturelles en milieu urbain. Quelle proportion du territoire était recouverte en 2021 par des zones naturelles ? »**
+:::

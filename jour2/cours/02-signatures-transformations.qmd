@@ -1,0 +1,391 @@
+---
+title: "Signatures spectrales et transformations multispectrales"
+author: "Grégory Giuliani"
+categories: ["Jour 2", "Cours"]
+format:
+  geotools-revealjs:
+    title-slide-attributes:
+      data-background-image: "images/02-signatures-transformations/s001-1.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.35"
+    footer: "GEOTOOLS-RS · Jour 2 · Signatures spectrales et transformations multispectrales"
+  geotools-pptx: default
+---
+
+<!-- Converti automatiquement depuis : 2.GEOTOOLS-RS_Signatures_et transformations_spectrales_2026.pdf -->
+
+## {.notitle}
+
+GEOTOOLS-RS
+
+(T406034)
+
+Signatures spectrales Transformations multispectrales
+
+*Karin Allenbach*
+
+*Adapté et présenté par Gregory Giuliani*
+
+Basé sur : Régis Caloz et Claude Collet - Précis de télédétection vol.3 , Traitements numériques d’images de télédétection PUQ/AUF
+
+## L’image
+
+- L’image est une **représentation numérique** de la réalité.
+- Information brute composée
+  - d’une mesure de **luminance** et
+  - d’un **positionnement** des unités d’observations
+- 2 paramètres intrinsèques
+  - Le ton
+  - La texture
+
+Matrice bi-dimensionnelle
+
+![](images/02-signatures-transformations/s003-1.png){fig-align="center" style="max-height:30vh"}
+
+## Le ton exprime la mesure de l’intensité de l’énergie émise par le pixel (en niveau de gris).
+
+![](images/02-signatures-transformations/s004-1.png){fig-align="center" style="max-height:25vh"}
+![](images/02-signatures-transformations/s004-2.png){fig-align="center" style="max-height:25vh"}
+![](images/02-signatures-transformations/s004-3.png){fig-align="center" style="max-height:25vh"}
+![](images/02-signatures-transformations/s004-4.png){fig-align="center" style="max-height:25vh"}
+
+## La texture se rapporte à l’effet visuel que produit une surface (ensemble de pixels contigus) présentant une
+
+variation locale de tons de gris, mais suggérant une certaine homogénéité sur l’ensemble.
+
+![](images/02-signatures-transformations/s005-1.jpg){fig-align="center" style="max-height:56vh"}
+
+## Approche pixel vs zonale (objet)
+
+- La prise en considération de plusieurs **pixels** **contigus** pour définir la texture introduit une **dimension spatiale qui tient compte du** **voisinage,** cette notion est absente dans le cas de l’analyse de la luminance seule.
+- Cette nuance (analyse de plusieurs pixels adjacents au lieu de pixels isolés) est ce qui distingue les 2 procédures de classification d’image;
+  - approche **pixel**
+  - l’approche **objet** (**OBIA :** Object-based Image Analysis)
+
+## Perception de l’image
+
+L’image est perçue:
+
+- une **mesure physique** des luminances spectrales (tenter de déduire les paramètres physiques, accorder un sens quantitatif)
+- une **population statistique** porteuse d’information de luminance (paramètres biophysiques déduit sont interprétés en termes relatifs (prise en considération des variations, sans rechercher les valeurs absolues)
+
+## Descripteurs statistiques
+
+**Evaluer la qualité et la richesse informative de l’image**
+
+**Descripteurs graphiques :**
+
+- histogramme
+
+**Descripteurs numériques de position et de dispersion :**
+
+- moyenne, médiane, mode(s)
+  - min, max
+  - écart-type
+
+## Descripteurs statistiques
+
+**Evaluer la qualité et la richesse informative de l’image**
+
+- **Desc. graphiques**: histogramme
+  - **Desc. Numériques de position et de** **dispersion:** moyenne, médiane, modes, min, max, écart-type
+  - **Indice:** entropie (complexité de l’image)
+
+## Histogramme des niveaux de gris
+
+![](images/02-signatures-transformations/s010-1.png){fig-align="center" style="max-height:30vh"}
+
+- Distribution des teintes de gris dans une bande spectrale
+- Exprime la dynamique de l’image (ou l’état de contrastage)
+- La dynamique est un bon indicateur de la capacité qu’offre une image dans l’extraction de classes spectrales
+- Pics = modes (laisse présager l’existence d’une classe thématique)
+
+## Dynamique étendue/étroite de l’image
+
+![](images/02-signatures-transformations/s011-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s011-2.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s011-3.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s011-4.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s011-5.png){fig-align="center" style="max-height:60vh"}
+
+(état de contrastage)
+
+Histogramme cumulé histogramme
+
+Pixels (Fréquence)
+
+Niveaux de gris
+
+## Modes
+
+![](images/02-signatures-transformations/s012-1.png){fig-align="center"}
+
+## {.notitle}
+
+= Pouvoir de réflexion ou d’émission des objets en fonction de la longueur d’onde
+
+Signature spectrale du sol, de la végétation et de l’eau, et superposition des bandes spectrales Landsat 8 (Source: <https://seos-project.eu/> ) Outil interactif: <https://landsat.usgs.gov/spectral-characteristics-viewer>
+
+![](images/02-signatures-transformations/s013-1.jpg){fig-align="center" style="max-height:58vh"}
+
+## Influence
+
+- Courbes de réflectance dépendent:
+  - **Résolution spectrale**
+    - Signature continue (capteur à hte résol. spectrale)
+    - Signature discrète (capteur à faible résol. Spectrale)
+  - **Résolution spatiale**
+
+## Végétation
+
+Facteurs d’influence sur le pouvoir réflecteur:
+
+- Structure de la feuille (interne, en surface, H2O, CHL.)
+  - Géométrie de la feuille (orientation, inclinaison)
+  - Assemblage des feuilles (recouvrement, disposition)
+  - Structure de la canopée (lisse, rugueuse…)
+
+Autres facteurs:
+
+- Angle de prise de vue
+  - Influence du sol (forêt clairsemée ou dégradée)
+
+## Propriétés optiques des feuilles
+
+![](images/02-signatures-transformations/s016-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s016-2.jpg){fig-align="center" style="max-height:60vh"}
+
+Source: <http://gsp.humboldt.edu/OLM/Courses/GSP_216_Online/lesson2-1/vegetation.html>
+
+## Variation de la signature spectrale en fonction du type de végétation
+
+![](images/02-signatures-transformations/s017-1.jpg){fig-align="center" style="max-height:60vh"}
+
+[Source: https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-](https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-vegetation/proprietes.html) [vegetation/proprietes.html](https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-vegetation/proprietes.html)
+
+## Variation de la signature spectrale en
+
+fonction de son état physiologique
+
+[Source: https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-](https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-vegetation/proprietes.html) [vegetation/proprietes.html](https://e-cours.univ-paris1.fr/modules/uved/envcal/html/vegetation/caracteristique-vegetation/proprietes.html)
+
+![](images/02-signatures-transformations/s018-1.png){fig-align="center" style="max-height:53vh"}
+
+## Sols
+
+Facteurs les plus influents:
+
+- Structure (teneur en sable, argile, limon)
+    - Texture (sol lisse, rugueux)
+    - Humidité
+
+Réflectance d’un sol selon son taux d’humidité ***(GDTA 1991)*** Réflectances de différents types de sols
+
+*Source : Girard M.C. et Girard C.M., 1989*
+
+![](images/02-signatures-transformations/s019-1.png){fig-align="center" style="max-height:56vh"}
+![](images/02-signatures-transformations/s019-2.png){fig-align="center" style="max-height:56vh"}
+
+## Roches
+
+Composition physico-chimique (type de minéraux, granulométrie, etc.) Patine qui les recouvre (résulte de l’altération des roches par la pluie, le vent, la température)
+
+***Bonn & Rochon 1992***
+
+![](images/02-signatures-transformations/s020-1.png){fig-align="center" style="max-height:42vh"}
+
+## Eau
+
+Réflectance de l’eau selon la concentration chlorophyllienne ***(Bonn & Rochon 1992)***
+
+![](images/02-signatures-transformations/s021-1.png){fig-align="center" style="max-height:60vh"}
+
+## Neige
+
+Réflectance de la neige selon la granulométrie des cristaux ***(Bonn & Rochon 1992)***
+
+![](images/02-signatures-transformations/s022-1.png){fig-align="center" style="max-height:60vh"}
+
+## Transformations multispectrales
+
+Objectifs:
+
+- convertir les valeurs des bandes (luminance, réflectance, DN) en **variables thématiques**
+  - **indicateurs synthétiques** (description d’un phénomène)
+  - **réduction du nombre de données** (réduire la redondance de l’information)
+
+## Transformations multi-spectrales
+
+Catégories de traitement:
+
+- Indices
+- Transformations orthogonales
+  - Tasseled-cap
+  - Analyse en composantes principales (ACP)
+
+## Importance des bandes R et IR
+
+- Observation des plus grands écarts de réflectance entre la végétation et les sols
+- Le canal PIR possède la plus grande variance
+- Interprétation aisée des bandes R et PIR en termes d’occupation du sol
+- Bandes R et IR présentes sur pratiquement tous les capteurs optiques, comparaisons possibles entre différentes sources d’images
+
+## Scatterogramme R/PIR
+
+![](images/02-signatures-transformations/s026-1.jpg){fig-align="center" .r-stretch}
+
+## Indice (néo-canaux)
+
+Combinaison arithmétique (addition, soustraction, multiplication, division) de bandes spectrales produisant une **variable thématique** fortement corrélée avec une caractéristique de l’objet observé (par ex. quantité de biomasse, teneur en eau, densité de bâti, …).
+
+## Indice idéal {.smaller}
+
+- [Une sensibilité élevée au phénomène étudié](https://awesome-ee-spectral-indices.readthedocs.io/)
+- [Une faible dépendance aux autres facteurs](https://awesome-ee-spectral-indices.readthedocs.io/) [influents (conditions atmosphériques,](https://awesome-ee-spectral-indices.readthedocs.io/) [d’éclairement, topographiques, …)](https://awesome-ee-spectral-indices.readthedocs.io/)
+
+[Beaucoup d’indices disponibles, pour](https://awesome-ee-spectral-indices.readthedocs.io/) [l’étude de la végétation, des sols (bâti), de](https://awesome-ee-spectral-indices.readthedocs.io/) [l’eau](https://awesome-ee-spectral-indices.readthedocs.io/) [=> voir le site Awesome Spectral Indices](https://awesome-ee-spectral-indices.readthedocs.io/)
+
+<https://awesome-ee-spectral-indices.readthedocs.io/>
+
+::: {.source}
+Une sensibilité élevée au phénomène étudiéUne faible dépendance aux autres facteurs influents (conditions atmosphériques, d’éclairement, topographiques, …)Beaucoup d’indices disponibles, pour l’étude de la végétation, des sols (bâti), de l’eau=> voir le site Awesome Spectral Indices <https://awesome-ee-spectral-indices.readthedocs.io/>
+:::
+
+## {.notitle}
+
+![](images/02-signatures-transformations/s029-1.png){fig-align="center" .r-stretch}
+
+## Indices de végétation
+
+- Objectifs:
+  - Estimation de la couverture et de la masse végétales
+  - Description de l’état phénologique
+  - Prévision de récoltes
+  - Evolution de la couverture végétale (déforestation, changement climatique)
+
+## Indices de végétation
+
+Exemples
+
+PIR/Rouge NDVI PVI (PIR-R)/(R+PIR) (distance à la droite des sols)
+
+![](images/02-signatures-transformations/s031-1.png){fig-align="center" style="max-height:40vh"}
+![](images/02-signatures-transformations/s031-2.png){fig-align="center" style="max-height:40vh"}
+
+## Normalized Difference Vegetation Index (NDVI)
+
+NDVI=(PIR-R)/ (PIR+R)
+
+- Valeurs théoriques (-1 et 1)
+- Le plus utilisé
+- Normalisation par la somme des 2 bandes tend à réduire les effets d’éclairement ou de pente
+- Relation de type exponentielle à la densité de biomasse (sensibilité intéressante pour les couverts peu denses)
+- Sensible aux conditions atmosphériques
+
+## Analyse multi-temporelle avec NDVI
+
+L’indice est sensible aux effets atmosphériques Interprétation des variations:
+
+- Soit une évolution réelle de la végétation
+- Soit une modification des conditions atmosphériques
+- Soit les 2 à la fois
+
+## NDVI juin 1995
+
+**NDVI juillet 1988** **NDVI juillet 1984**
+
+Rouge Vert Bleu
+
+Synthèse additive des couleurs
+
+![](images/02-signatures-transformations/s034-1.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s034-2.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s034-3.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s034-4.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s034-5.jpg){fig-align="center" style="max-height:60vh"}
+
+## Soil Adjusted Vegetation Index (SAVI)
+
+Indice de végétation avec compensation des effets de sol (recouvrement partiel par la végétation)
+
+SAVI=\[(PIR-R)/ (PIR+R+L)\]\*(1+L)
+
+L=1 pour une faible densité de végétation L=0.5 pour une densité moyenne L=0.25 pour une faible densité
+
+## Normalized difference water index (NDWI)
+
+**NDWI Xu** **NDWI McFeeters**
+
+![](images/02-signatures-transformations/s036-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s036-2.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s036-3.png){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s036-4.png){fig-align="center" style="max-height:60vh"}
+
+## Normalized Difference Built-Up Index (NDBI)
+
+![](images/02-signatures-transformations/s037-1.jpg){fig-align="center" style="max-height:40vh"}
+![](images/02-signatures-transformations/s037-2.png){fig-align="center" style="max-height:40vh"}
+
+## Tasseled Cap Model
+
+Transformation orthogonale (rotation axes) Nouveau système d’axes dont chacun peut être interprété dans un sens thématique (basé sur les variables biophysiques de la végétation et des sols)
+
+![](images/02-signatures-transformations/s038-1.png){fig-align="center" style="max-height:46vh"}
+
+## Néo-canaux Tasseled-cap
+
+![](images/02-signatures-transformations/s039-1.png){fig-align="center" style="max-height:40vh"}
+
+Brightness (brillance des Greeness (verdure de la Moisture (humidité) sols) végétation)
+
+## Composition colorée
+
+des canaux Tasseled-cap
+
+R: Brightness V: Greeness B: Moisture
+
+![](images/02-signatures-transformations/s040-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s040-2.jpg){fig-align="center" style="max-height:60vh"}
+
+## L’analyse en composantes principales (ACP)
+
+Nouveau système d’axes porteur d’informations spectrales non corrélées entre elles Direction des axes est donnée par les variances max. des luminances observées Suppression des redondances A priori aucun sens thématique 1ère CP: structure de l’image (grand ensemble) 2ème CP: mise en évidence des variations spectrales
+
+## Néo-canaux ACP
+
+![](images/02-signatures-transformations/s042-1.png){fig-align="center" style="max-height:40vh"}
+
+Composante Principale 1 Composante Principale 2Composante Principale 3 (62%) (28%) (8%)
+
+**98% de l’information est résumé dans les 3 premières ACP**
+
+## Composition colorée des canaux ACP
+
+![](images/02-signatures-transformations/s043-1.jpg){fig-align="center" style="max-height:60vh"}
+![](images/02-signatures-transformations/s043-2.jpg){fig-align="center" style="max-height:60vh"}
+
+Rouge: CP1 Vert: CP2 Bleu: CP3
+
+Synthèse additive des couleurs
+
+## Applications
+
+- Compression de l’image (3 premières CP contiennent >90% de l’information)
+- Rehaussement – réduction du bruit (lignage, parasites se concentrent dans les CP suivantes de manière croissante)
+- Choix des zones d’échantillonnage
+- Fusion d’image (remplacer la 1ère CP par la bande panchromatique)
+
+## Conclusion
+
+![](images/02-signatures-transformations/s045-1.png){fig-align="center" style="max-height:30vh"}
+
+- Techniques et analyses d’images
+  - Analyses des histogrammes
+  - Identification des signatures spectrales
+  - Création de néo-canaux (indices, tasseled-cap, ACP) **Comprendre, extraire, exploiter** au mieux toute l’information spectrale contenue dans une scène. **Mise en évidence des phénomènes** qui nous intéressent + **Orienter nos choix** pour la dernière étape: la classification d’image
+
+## {.notitle}
+
+Merci beaucoup pour votre attention!
+
+![](images/02-signatures-transformations/s046-1.jpg){fig-align="center" style="max-height:30vh"}
